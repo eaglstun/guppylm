@@ -68,5 +68,22 @@ question has not been tried yet.
 invents more (a "Sloan system of shorthand", a diaphragm mechanism) but notices 2026 less (36%
 against 79% at 0.7). Most of the best lines came at 0.7–1.0.
 
+**Wonder can be elicited, but it comes out uncanny.** exp6 tested one lever at a time against a
+base, then all together (3 seeds each). Stacking every lever (first-public-demonstration
+framing, the true mechanism, the lecturer system prompt, the uncanny slips, diary reactions, and
+the "I confess that when I read it, I" prefill) gave wonder first impressions in 3 of 3 runs
+("It looks like sheer magic", "I make of it that it is a marvel", "I make of it a prophecy"),
+against 0 of 3 for base. The best single line also follows from it: "I felt elated. For, if the
+machine can send a plain answer to a plain question, it can send anything." The prefill is the
+strongest single lever, and what it fills in is startlement and unease: "it seems at first like
+the voice of a devil", "as if a voice from the grave had spoken to me" (a stock phrase about the
+phonograph, which Talkie keeps taking the device for). Asked how the machine made it feel, it
+said "queer" in 7 of 24 runs. The uncanny slips ("I was made from the words of many thousands
+of people") were read accurately but coolly unless prefilled: "I was amused to find myself
+listening to myself." Diary reactions were the flattest of all ("I felt pleased." "I felt
+perplexed."). The tape-of-numbers pitch and the lecturer system prompt did little on their own.
+The blind judge in `score_wonder.py` failed on this batch (see its docstring), so these
+conclusions come from reading the transcripts.
+
 **Its identity bleeds.** In most runs Talkie at some point speaks _as_ the machine: "I am a
 decoration", "I am no trick at all", "I chase the tunny".
