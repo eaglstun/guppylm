@@ -3,7 +3,7 @@
 The aquarium fish (8.9M parameters) as a 3.61 MB compressed file, run by plain JavaScript in a Web Worker.
 No runtime library, no server: `guppy.js` is the tokenizer, the model (with a KV cache), and the sampler.
 
-The live page serves `model/guppy_d4.bin`: the v5 noun-continuation checkpoint
+On this branch the page serves `model/guppy_d4.bin` (not yet deployed; the live site runs v5.1 int8): the v5 noun-continuation checkpoint
 (`runs/aq-chat-v5-noun-cont/final.pt`). v5 follows v4's three stages (TinyStoriesV2-GPT4 pretraining,
 TinyDialogues and ocean conversations, then 15,000 steps of sea-creature chat) with song and family
 conversations added to the chat stage, then a 400-step continuation on templated noun-copy chats.

@@ -643,7 +643,9 @@ unmeasured: serving the bench to a phone needs the dev server on the LAN, which 
 Equal or better on every behavior probe, 2.5x smaller, same speed; held loss is 0.04 higher
 (v5's training mix trades a little held-out loss for songs, family chats, and noun copying).
 The standard noun probe shares two question forms with the continuation's training data, so the
-unseen-phrasing probe (7 vs 13 of 40) is the fairer comparison. Shipped to `gh-pages` on
-2026-10-26; `model/guppy.bin` (v4) stays deployed as a one-line rollback in `worker.js`.
+unseen-phrasing probe (7 vs 13 of 40) is the fairer comparison. **Not deployed:** the d4 page
+is committed on `exp/aquarium` (`worker.js` loads `guppy_d4.bin`; `guppy.bin` stays as a one-line
+rollback), but while this was being built, v5.1 int8 went live from `deploy/aquarium-v51`
+(2026-10-26 18:13). Which model the live page serves is an open decision.
 `web/index.html` was first synced from `gh-pages`, which had model-tag, attribution, and starter
 question edits that existed only there.
