@@ -666,4 +666,5 @@ Compression costs v5.1 memory and name copying (persona and nouns moved up sligh
 small sampled probes). Staged as commit on branch `deploy/v51-d4` (worktree
 `/tmp/aq-deploy-v51d4`), built on top of `origin/gh-pages` 2aed1ed so the live-only page edits
 stay. The worker and its `guppy.js` import carry `?v=5.1-d4` so a cached old runtime can never
-meet the d4 file. End-to-end headless Chrome test passed. Not pushed at the time of writing.
+meet the d4 file. End-to-end headless Chrome test passed. **Deployed 2026-10-26** as `gh-pages` c5bbc38
+(fast-forward from 2aed1ed); the same end-to-end test passed against the public URL.
