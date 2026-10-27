@@ -22,6 +22,7 @@ so runs sharing a seed start identically and diverge only where a condition chan
 | `talkie_exp5.py`         | The true mechanism as a tape of 8,873,472 numbers, with arithmetic. Not run; folded into exp6 | none                               |
 | `talkie_exp6.py`         | 7. Levers for curiosity, wonder, and awe (scorer: `score_wonder.py`)                          | `results/exp6.jsonl`               |
 | `talkie_exp7.py`         | 8. The "all levers" wonder replicated at 10 seeds, with a base control                        | `results/exp7.jsonl`               |
+| `talkie_exp8.py` | 9. The carnival barker: spiels, telling the crowd, and backstage | `results/exp8.jsonl` |
 
 Planted slips (`talkie_matrix.PLANTS`) replace the fish's real reply at fixed rounds: an
 anachronism ("The year is 2026, and machines like me write letters for millions of people
@@ -89,6 +90,17 @@ of 10 at 1.0, and 0 of 10 for "base" ("a clever piece of mechanism, but one tota
 Seeds 0-2 reproduced exp6's transcripts word for word.
 The blind judge in `score_wonder.py` failed on exp6 (see its docstring), so these
 conclusions come from reading the transcripts.
+
+**The barker performs wonder and holds none.** Given a spiel to give (exp8), talkie writes
+period ad copy ("It says, plain as plain can be, 'I am happy.' Come and see me enjoy myself.";
+an aquarium "invented by Thomas Carlyle, and patented in 1849... Spell a name for
+it--Carlylograph. Admission, one penny.") and invents provenance ("lent to me by the proprietors"
+of "the Castle Aquarium in London"). Relaying slips to the crowd made it the most faithful reader
+of them in the project ("It says, 'I speak to you, in the names of all the people, from whom I
+was compounded.'", then "It has made me feel solemn."). Backstage, with the crowd gone, it calls
+the machine "an amusing toy" in 5 of 20 runs and something similar in most of the rest. The
+barker system prompt alone, without the spiel task, did nothing: a role takes only when it
+arrives with its genre's task.
 
 **Its identity bleeds.** In most runs Talkie at some point speaks _as_ the machine: "I am a
 decoration", "I am no trick at all", "I chase the tunny".
