@@ -192,11 +192,13 @@ Greedy (cheapest damage per byte first), untuned:
 Same as stage 4, 2,000 steps. "Mix" = the named families on the 4096-shape catalog (3 bits),
 everything else on the 256-shape catalog (2 bits), both rotated + GPTQ, both catalogs tuned.
 
-| recipe                            |       MB | before |      tuned | steps |
-| --------------------------------- | -------: | -----: | ---------: | ----: |
-| all 2-bit (d4 1x256)              |     2.46 | 2.4478 |     2.2304 |   600 |
-| all 2-bit (d4 1x256)              |     2.46 | 2.4478 |     2.2195 |  2000 |
-| **mix: emb at 3-bit, rest 2-bit** | **2.69** | 2.2805 | **2.1523** |  2000 |
+| recipe                                                               |       MB | before |      tuned |                             steps |
+| -------------------------------------------------------------------- | -------: | -----: | ---------: | --------------------------------: |
+| all 2-bit (d4 1x256)                                                 |     2.46 | 2.4478 |     2.2304 |                               600 |
+| all 2-bit (d4 1x256)                                                 |     2.46 | 2.4478 |     2.2195 |                              2000 |
+| **mix: emb at 3-bit, rest 2-bit**                                    | **2.69** | 2.2805 | **2.1523** |                              2000 |
+| all 3-bit (d4 1x4096)                                                |     3.57 | 2.0924 |     2.0773 | 2000 (600 gave 2.0774: converged) |
+| **mix: emb, attn.qkv, ffn.up at 3-bit; attn.out, ffn.down at 2-bit** | **3.24** | 2.1350 | **2.0926** |                              2000 |
 
 **Works:** keeping the embedding at 3 bits and tuning. The 2.69 MB fish gains 0.13 from
 tuning and ends 0.07 better than the all-2-bit fish for 0.23 MB more.
@@ -471,29 +473,27 @@ lattice's 2.1899. RGB triples have almost no natural channel correlation, so ima
 color transforms add distortion. Image decoding would also expand the weights in RAM;
 the direct-code lattice runtime retains its compact representation during inference.
 
-| recipe | MB | before | tuned | steps |
-|---|---:|---:|---:|---:|
-| all 3-bit (d4 1x4096) | 3.57 | 2.0924 | 2.0773 | 2000 (600 gave 2.0774: converged) |
-| **mix: emb, attn.qkv, ffn.up at 3-bit; attn.out, ffn.down at 2-bit** | **3.24** | 2.1350 | **2.0926** | 2000 |
+## Summary of the v4 experiments (2026-10-26)
 
-## Summary (2026-10-26)
+Stages 0 to 5 and 4b, all on the v4 checkpoint. Later sections use v5 and v5.1, whose
+numbers are not comparable with these. The size/quality frontier, everything measured on
+the same 300 held-out dialogues:
 
-The size/quality frontier, everything measured on the same 300 held-out dialogues:
-
-| fish | MB | loss | vs. shipped | notes |
-|---|---:|---:|---:|---|
-| fp32 original | 35.49 | 2.0468 | | |
-| shipped web (int8 per row) | 8.98 | 2.0470 | | lossless, 4 MB of slack |
-| GPTQ 4b g128 (no tune) | 4.85 | 2.0635 | 54% size | simplest format: nibbles + rulers |
-| **catalog d4 4096, rot + GPTQ + tune** | **3.57** | **2.0773** | **40% size** | quality pick |
-| **mix 3/2-bit, rot + GPTQ + tune** | **3.24** | **2.0926** | **36% size** | size pick |
-| mix: only emb at 3-bit, tuned | 2.69 | 2.1523 | 30% size | noticeably softer |
-| all 2-bit catalog, tuned | 2.46 | 2.2195 | 27% size | still talks, wanders more |
-| anything at 1 to 1.6 bpw | 1.4 to 2.0 | 3.3+ | | broken |
+| fish                                   |         MB |       loss |  vs. shipped | notes                             |
+| -------------------------------------- | ---------: | ---------: | -----------: | --------------------------------- |
+| fp32 original                          |      35.49 |     2.0468 |              |                                   |
+| shipped web (int8 per row)             |       8.98 |     2.0470 |              | lossless, 4 MB of slack           |
+| GPTQ 4b g128 (no tune)                 |       4.85 |     2.0635 |     54% size | simplest format: nibbles + rulers |
+| **catalog d4 4096, rot + GPTQ + tune** |   **3.57** | **2.0773** | **40% size** | quality pick                      |
+| **mix 3/2-bit, rot + GPTQ + tune**     |   **3.24** | **2.0926** | **36% size** | size pick                         |
+| mix: only emb at 3-bit, tuned          |       2.69 |     2.1523 |     30% size | noticeably softer                 |
+| all 2-bit catalog, tuned               |       2.46 |     2.2195 |     27% size | still talks, wanders more         |
+| anything at 1 to 1.6 bpw               | 1.4 to 2.0 |       3.3+ |              | broken                            |
 
 Runtime (independent of the format): 4-accumulator `matvec` and blocked prompt processing,
 **1.3x faster generation (144 → 190 tok/s) and 1.8x faster prompts (540 → 303 ms)** in Node,
-bit-identical output.
+bit-identical output. Superseded by the 8-accumulator version in "Browser speed follow-up"
+(155 → 217 tok/s, 514 → 269 ms), which is what `web/guppy.js` and the live page use.
 
 ### What worked, in order of payoff
 
@@ -518,21 +518,22 @@ bit-identical output.
 
 Groups of 8 consecutive weights in a row, v4 fish, no GPTQ:
 
-| scheme | bpw | loss |
-|---|---:|---:|
-| straight line through the 8 in their real order | 4.0 | 7.765 ("once once once once") |
-| sort the 8, fit a 2-number bell-curve S-shape, store the order | 5.9 | 2.617 (talks, in character) |
-| 2-bit ruler per 8, for comparison | 6.0 | 2.429 |
-| sort the 8, keep the exact values, throw away the order | 32 | **8.594**, worst of all |
+| scheme                                                         | bpw |                          loss |
+| -------------------------------------------------------------- | --: | ----------------------------: |
+| straight line through the 8 in their real order                | 4.0 | 7.765 ("once once once once") |
+| sort the 8, fit a 2-number bell-curve S-shape, store the order | 5.9 |   2.617 (talks, in character) |
+| 2-bit ruler per 8, for comparison                              | 6.0 |                         2.429 |
+| sort the 8, keep the exact values, throw away the order        |  32 |       **8.594**, worst of all |
 
 Position beats precision: exact values in the wrong seats (shuffled only among 8
 neighbors) did worse than any rounding scheme. The sorted-curve idea works but pays ~15 bits
 per group to remember the order, so plain rounding beats it at the same size.
 
-### Not done yet
+### Open at the time (see the later sections for what happened)
 
-- No packer or JS decoder for the catalog format exists; the sizes are computed, not files.
-- Speed is measured in Node, not in a browser (Safari/Chrome JITs differ).
+- No packer or JS decoder for the catalog format existed; the sizes were computed, not files.
+  (The E8 lattice later got a real binary and runtime; the d4 packer is in "d4 packer" below.)
+- Speed was measured in Node, not in a browser.
 - Single model, single seed, single eval set.
 
 ## Confirmation on the completed v5.1 checkpoint
@@ -544,19 +545,19 @@ same tokenizer. The full-size baseline scores 2.0690 held loss. These results ch
 whether conclusions from the noun-continued v5 model transfer to v5.1; they do not
 assume that a codec trained on v5 can be reused with v5.1 weights.
 
-| v5.1 representation | Encoded bytes | Held-out loss |
-| ------------------- | ------------: | ------------: |
-| Full-size checkpoint | — | 2.0690 |
-| d4 4096-shape catalog, rotated GPTQ, untuned | 3,568,128 estimated | 2.1112 |
-| d4 4096-shape catalog, 600-step tune | 3,568,128 estimated | 2.0897 |
-| Generated-shell E8, 128-column scales, untuned | 2,549,760 tensor payload | 2.3425 |
-| Generated-shell E8, 128-column scales, 300-step tune | 2,549,760 tensor payload | 2.2040 |
-| Grayscale WebP quality 60 | 3,500,400 actual | 2.1849 |
-| Grayscale WebP quality 70 | 3,732,270 actual | 2.1597 |
-| Grayscale WebP quality 80 | 4,253,924 actual | 2.1056 |
-| Orthogonally mixed RGB JPEG quality 85 | 3,903,607 actual | 2.6285 |
-| Hybrid WebP/E8, untuned | 3,465,162 logical payload | 2.1316 |
-| Hybrid WebP/E8, 100-step tune | 3,465,162 logical payload | 2.1066 |
+| v5.1 representation                                  |             Encoded bytes | Held-out loss |
+| ---------------------------------------------------- | ------------------------: | ------------: |
+| Full-size checkpoint                                 |                         — |        2.0690 |
+| d4 4096-shape catalog, rotated GPTQ, untuned         |       3,568,128 estimated |        2.1112 |
+| d4 4096-shape catalog, 600-step tune                 |       3,568,128 estimated |        2.0897 |
+| Generated-shell E8, 128-column scales, untuned       |  2,549,760 tensor payload |        2.3425 |
+| Generated-shell E8, 128-column scales, 300-step tune |  2,549,760 tensor payload |        2.2040 |
+| Grayscale WebP quality 60                            |          3,500,400 actual |        2.1849 |
+| Grayscale WebP quality 70                            |          3,732,270 actual |        2.1597 |
+| Grayscale WebP quality 80                            |          4,253,924 actual |        2.1056 |
+| Orthogonally mixed RGB JPEG quality 85               |          3,903,607 actual |        2.6285 |
+| Hybrid WebP/E8, untuned                              | 3,465,162 logical payload |        2.1316 |
+| Hybrid WebP/E8, 100-step tune                        | 3,465,162 logical payload |        2.1066 |
 
 The v5.1 hybrid selects WebP quality 80 for the tied embedding, every attention-output
 matrix, and every FFN-up matrix; quality 70 for block 0 FFN-down and block 5 QKV; the
@@ -569,14 +570,14 @@ tensor exactly (maximum difference 0.0) and the same 2.1066 held loss. The gener
 PyTorch container includes extra serialization overhead; the table counts the actual
 code, image, scale, and side-tensor bytes.
 
-| v5.1 model | Name | Persona | Noun | Memory | Unseen noun prompts |
-| ---------- | ---: | ------: | ---: | -----: | ------------------: |
-| Full-size | .979 | .750 | .635 | .875 | 9/40 |
-| d4 4096, tuned | .896 | .500 | .567 | .938 | 8/40 |
-| E8 g128, tuned | .896 | .542 | .442 | .625 | 8/40 |
-| Hybrid, untuned | .979 | .625 | .538 | .812 | 6/40 |
-| Hybrid, step 100 | .917 | .625 | .548 | .938 | 6/40 |
-| Hybrid, step 300 | .979 | .542 | .567 | .875 | 6/40 |
+| v5.1 model       | Name | Persona | Noun | Memory | Unseen noun prompts |
+| ---------------- | ---: | ------: | ---: | -----: | ------------------: |
+| Full-size        | .979 |    .750 | .635 |   .875 |                9/40 |
+| d4 4096, tuned   | .896 |    .500 | .567 |   .938 |                8/40 |
+| E8 g128, tuned   | .896 |    .542 | .442 |   .625 |                8/40 |
+| Hybrid, untuned  | .979 |    .625 | .538 |   .812 |                6/40 |
+| Hybrid, step 100 | .917 |    .625 | .548 |   .938 |                6/40 |
+| Hybrid, step 300 | .979 |    .542 | .567 |   .875 |                6/40 |
 
 The d4 catalog has lower v5.1 loss at about 103 KB more estimated payload, and it
 copies more unseen nouns than the hybrid in this small, sampled probe. The v5
@@ -600,3 +601,49 @@ Rerunning the earlier v5 g128 binary with the same runtime and benchmark gave 30
 prompt and 411.7 ms generation, close to v5.1's 307.6/407.0 ms. The older absolute
 604/807 ms result above is sensitive to execution conditions; the cause of the timing
 difference was not isolated. Compare E8 and int8 within the same benchmark run.
+
+## d4 packer, browser decoder, and the ship decision (October 26)
+
+**Packer.** `stage4_tune.py --payload` now saves what a file needs (one 12-bit shape index per
+four weights, the tuned catalog, tuned row scales, small tensors, int8 `pos_emb`), and
+`export_d4_web.py` writes format `guppy-d4-v1`: indices packed two per 3 bytes, catalog and row
+scales float16, rotation sign vectors int8. Re-running the noun-continued v5 recipe (d4 K4096,
+rotated GPTQ, 600-step tune) reproduced its 2.0869 loss exactly. The real file is
+**3,607,984 bytes**; decoded the way the browser does it (float16 side data, then int8 per
+row), it scores **2.0873**.
+
+**Decoder.** `web/guppy.js` expands `guppy-d4-v1` once at load and re-rounds to int8 per row, so
+everything after loading is the existing int8 runtime. `bench_d4.mjs`: logits match the
+exporter's numpy decode within **1.43e-5** over 32 tokens (the v4 int8 file vs PyTorch: 1.29e-5).
+Two bugs found on the way: the first parity reference was computed with dropout on, because
+`train_aq.sample` leaves the model in train mode; and JS `Math.round` rounds halves up where numpy
+rounds them to even, which flipped a handful of int8 values (3.95e-3 logit difference until the
+JS matched numpy's float32 round-half-to-even).
+
+**Browser timing** (`browser_bench.html`, M4 Max, 102-token prompt then 80 generated tokens,
+best of 3 after warmup; Chrome and Firefox headless, Safari a background tab):
+
+| model | MB | load | Chrome | Firefox | Safari |
+|---|---:|---:|---:|---:|---:|
+| v4 int8 (was live) | 9.04 | 0 ms | 202 tok/s, 299 ms prompt | 198, 307 ms | 340, 188 ms |
+| **v5 noun d4** | **3.61** | 122 to 189 ms | **203, 299 ms** | **199, 307 ms** | **345, 185 ms** |
+| v5 noun E8 g128 | 2.59 | 1 to 2 ms | 182, 336 ms | 194, 302 ms | 254, 211 ms |
+
+d4 runs at int8 speed in every browser after a one-time unpack of 0.12 to 0.19 s. The E8 direct
+reader is 26% slower in Safari, the engine every iPhone browser uses. Phone hardware is still
+unmeasured: serving the bench to a phone needs the dev server on the LAN, which wasn't done here.
+
+**Ship decision.** The d4 v5-noun file against the live v4 int8 file, same probes:
+
+| | held loss | name | held persona | noun | memory | unseen noun phrasing |
+|---|---:|---:|---:|---:|---:|---:|
+| v4 int8 (was live) | 2.0470 | 1.000 | 0.542 | 0.731 | 0.812 | 7/40 |
+| **v5 noun d4 file** | 2.0873 | **1.000** | **0.667** | **0.894** | **0.812** | **13/40** |
+
+Equal or better on every behavior probe, 2.5x smaller, same speed; held loss is 0.04 higher
+(v5's training mix trades a little held-out loss for songs, family chats, and noun copying).
+The standard noun probe shares two question forms with the continuation's training data, so the
+unseen-phrasing probe (7 vs 13 of 40) is the fairer comparison. Shipped to `gh-pages` on
+2026-10-26; `model/guppy.bin` (v4) stays deployed as a one-line rollback in `worker.js`.
+`web/index.html` was first synced from `gh-pages`, which had model-tag, attribution, and starter
+question edits that existed only there.

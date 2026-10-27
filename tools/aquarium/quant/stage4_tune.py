@@ -18,7 +18,7 @@ import os
 import numpy as np
 import torch
 import torch.nn.functional as F
-from quantlib import (D, FIXED_BYTES, SD, TARGETS, base_sd, calib_batches, cfg, encode_chat, gptq, gptq_vq, hessians,
+from quantlib import (CKPT, D, FIXED_BYTES, SD, TARGETS, base_sd, calib_batches, cfg, encode_chat, gptq, gptq_vq, hessians,
                       load_dialogues, model_from, pad, record, residual_catalogs, scalar_bytes, tok, vq_bytes)
 from stage1_scalar import rotations
 from torch.func import functional_call
@@ -36,6 +36,7 @@ ap.add_argument("--steps", type=int, default=600)
 ap.add_argument("--batch", type=int, default=8)
 ap.add_argument("--lr", type=float, default=2e-3)
 ap.add_argument("--tag", default="")
+ap.add_argument("--payload", help="vq, one catalog, rotated: also save codes + catalog for export_d4_web.py")
 a = ap.parse_args()
 rot_tag = " +rot" if a.rot else ""
 if a.mode == "scalar":
@@ -157,3 +158,22 @@ record(name + f" +tune{a.steps}", final, nbytes)
 final["lm_head.weight"] = final["tok_emb.weight"]
 torch.save({"model": final, "config": vars(cfg), "quant_config": dict(vars(a))}, os.path.join(os.path.dirname(__file__), "..", "..", "..", "runs",
                                                                  "quant", name.replace(" ", "_") + ".pt"))
+
+if a.payload:
+    # Everything a packed file needs, nothing expanded: one shape index per 4 weights,
+    # the tuned catalog, each row's tuned scale, and the small tensors. pos_emb is the
+    # same int8-per-row rounding as base_sd(), stored as codes + scales.
+    assert a.mode == "vq" and a.rot and a.stages == 1 and not a.hi_k
+    pos = SD["pos_emb.weight"].float()
+    pos_scale = pos.abs().amax(1, keepdim=True).clamp_min(1e-12) / 127
+    torch.save({
+        "format": "d4", "config": vars(cfg), "d": a.a, "K": a.b, "rotation_seed": 0, "rotation_block": 128,
+        "catalog": cats["lo"][0].detach().clone(),
+        "codes": {k: frozen[k][1][0].to(torch.int16) for k in TARGETS},
+        "row_scale": {k: (rs[k] * torch.exp(logrow[k])).detach().squeeze(1) for k in TARGETS},
+        "small": {k: v.detach().clone() for k, v in small.items()},
+        "pos_codes": torch.round(pos / pos_scale).clamp(-127, 127).to(torch.int8),
+        "pos_scales": pos_scale.squeeze(1),
+        "source_ckpt": CKPT,
+    }, a.payload)
+    print(f"payload -> {a.payload}")

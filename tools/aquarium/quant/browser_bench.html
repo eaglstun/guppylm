@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- Browser timing for the aquarium weight formats. Serve the REPOSITORY ROOT, then open
+     http://<host>:8766/tools/aquarium/quant/browser_bench.html (works from a phone on the LAN).
+       python3 -m http.server 8766 --bind 0.0.0.0
+     Each model: download, load (d4 unpacks to int8 here), a 102-token prompt, 80 generated
+     tokens. Best of 3 after a warmup run. Results also go to console.log as JSON. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aquarium bench</title>
+<style>
+  body { font: 15px/1.4 system-ui, sans-serif; margin: 16px; background: #fff; color: #111; }
+  table { border-collapse: collapse; margin-top: 12px; }
+  td, th { padding: 4px 10px; border-bottom: 1px solid #ccc; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  button { font-size: 16px; padding: 8px 16px; }
+</style>
+<h1>Aquarium bench</h1>
+<p id="ua"></p>
+<button id="go">Run</button> <span id="status"></span>
+<table id="out"><tr><th>model</th><th>MB</th><th>download ms</th><th>load ms</th><th>prompt ms</th><th>tok/s</th></tr></table>
+<script type="module">
+import { Tokenizer, Guppy } from "../../../web/guppy.js";
+import { GuppyE8 } from "../../../web/guppy_e8p.js";
+
+const MODELS = [
+  ["v4 int8 (live)", "../../../web/model/guppy.bin", Guppy],
+  ["v5-noun d4 (3.6 MB)", "../../../web/model/guppy_d4.bin", Guppy],
+  ["v5-noun E8 g128 (direct codes)", "../../../web/model/guppy_e8_g128.bin", GuppyE8],
+];
+const $ = id => document.getElementById(id);
+$("ua").textContent = navigator.userAgent;
+const SYS = "You are Pebble, a hermit crab who lives in a sandy tide pool. You are careful and practical. You like to collect shells and talk about the tide.";
+const USER = "Hello Pebble! I am a curious seagull. What is a toaster, and have you ever seen one? Tell me about your favorite shell and the tide pool where you live.";
+const tick = () => new Promise(r => setTimeout(r, 0));
+
+async function bench(label, url, Cls, tok) {
+  let t0 = performance.now();
+  const buf = await (await fetch(url, { cache: "no-store" })).arrayBuffer();
+  const download = performance.now() - t0;
+  const ids = tok.chat(SYS, [{ role: "user", content: USER }]);
+  let load = 1e9, prompt = 1e9, gen = 1e9;
+  for (let rep = 0; rep < 4; rep++) {
+    await tick();
+    t0 = performance.now(); const m = new Cls(buf); const l = performance.now() - t0;
+    t0 = performance.now(); m.prefill(ids); const p = performance.now() - t0;
+    let pos = ids.length;
+    t0 = performance.now(); for (let n = 0; n < 80; n++) m.step(42, pos++, true); const g = performance.now() - t0;
+    if (rep) { load = Math.min(load, l); prompt = Math.min(prompt, p); gen = Math.min(gen, g); }
+  }
+  return { label, MB: +(buf.byteLength / 1e6).toFixed(2), download: Math.round(download), load: Math.round(load),
+           prompt: Math.round(prompt), promptTokens: ids.length, tokPerSec: Math.round(80000 / gen) };
+}
+
+$("go").onclick = async () => {
+  $("go").disabled = true;
+  const tok = new Tokenizer(await (await fetch("../../../web/model/tokenizer.json")).json());
+  const all = [];
+  for (const [label, url, Cls] of MODELS) {
+    $("status").textContent = `running ${label}...`;
+    await tick();
+    const r = await bench(label, url, Cls, tok);
+    all.push(r);
+    $("out").insertAdjacentHTML("beforeend",
+      `<tr><td>${r.label}</td><td>${r.MB}</td><td>${r.download}</td><td>${r.load}</td><td>${r.prompt}</td><td>${r.tokPerSec}</td></tr>`);
+  }
+  $("status").textContent = "done";
+  console.log("AQUARIUM_BENCH " + JSON.stringify({ ua: navigator.userAgent, results: all }));
+  window.BENCH = all;
+  // the dev server's access log is the result channel for browsers without DevTools access
+  fetch("?result=" + encodeURIComponent(JSON.stringify({ ua: navigator.userAgent, results: all }))).catch(() => {});
+  $("go").disabled = false;
+};
+if (location.search.includes("auto")) $("go").onclick();
+</script>
