@@ -12,6 +12,7 @@ runs/
 !docs/*.json
 !web/model/guppy_e8.bin
 !web/model/guppy_e8_g128.bin
+!web/model/guppy_d4.bin
 
 # ── Python ──────────────────────────────────────────────────
 venv/

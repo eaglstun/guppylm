@@ -6,7 +6,7 @@ let tok, model;
 async function load() {
   const [tj, wb] = await Promise.all([
     fetch("model/tokenizer.json").then(r => r.json()),
-    fetch("model/guppy.bin").then(r => r.arrayBuffer()),
+    fetch("model/guppy_d4.bin").then(r => r.arrayBuffer()),  // v5 noun, d4; model/guppy.bin is the v4 int8 fallback
   ]);
   tok = new Tokenizer(tj);
   model = new Guppy(wb);
