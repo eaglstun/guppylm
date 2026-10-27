@@ -649,3 +649,21 @@ rollback), but while this was being built, v5.1 int8 went live from `deploy/aqua
 (2026-10-26 18:13). Which model the live page serves is an open decision.
 `web/index.html` was first synced from `gh-pages`, which had model-tag, attribution, and starter
 question edits that existed only there.
+
+## v5.1 in d4, staged for the live page (October 26)
+
+Same recipe as the v5 noun file, on `runs/aq-chat-v51/best.pt` (the live v5.1 model):
+`runs/quant-d4/v51-d4k4096-tuned600.pt` → `runs/quant-d4/guppy_v51_d4.bin`, 3,607,984 bytes.
+Tuned loss 2.0897 (matches the earlier v5.1 d4 run); decoded file 2.0883; JS parity 1.05e-5;
+0.2 to 0.3 s to unpack in Node. Probes, same seeds, on both actual files:
+
+| v5.1 | MB | held loss | name | persona | noun | memory | unseen nouns |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| live int8 (`gh-pages` `model/guppy.bin`) | 9.04 | 2.0688 | 0.979 | 0.750 | 0.577 | 1.000 | 9/40 |
+| d4 file | 3.61 | 2.0883 | 0.896 | 0.833 | 0.615 | 0.750 | 8/40 |
+
+Compression costs v5.1 memory and name copying (persona and nouns moved up slightly; these are
+small sampled probes). Staged as commit on branch `deploy/v51-d4` (worktree
+`/tmp/aq-deploy-v51d4`), built on top of `origin/gh-pages` 2aed1ed so the live-only page edits
+stay. The worker and its `guppy.js` import carry `?v=5.1-d4` so a cached old runtime can never
+meet the d4 file. End-to-end headless Chrome test passed. Not pushed at the time of writing.
