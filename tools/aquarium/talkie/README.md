@@ -82,7 +82,11 @@ said "queer" in 7 of 24 runs. The uncanny slips ("I was made from the words of m
 of people") were read accurately but coolly unless prefilled: "I was amused to find myself
 listening to myself." Diary reactions were the flattest of all ("I felt pleased." "I felt
 perplexed."). The tape-of-numbers pitch and the lecturer system prompt did little on their own.
-The blind judge in `score_wonder.py` failed on this batch (see its docstring), so these
+exp7 reran "all" and "base" at 10 seeds: wonder first impressions in 8 of 10 "all" runs at 0.8
+("I make of it a miracle", "I make of it, in sober sadness, a thing that deals in miracles"), 5
+of 10 at 1.0, and 0 of 10 for "base" ("a clever piece of mechanism, but one totally useless").
+Seeds 0-2 reproduced exp6's transcripts word for word.
+The blind judge in `score_wonder.py` failed on exp6 (see its docstring), so these
 conclusions come from reading the transcripts.
 
 **Its identity bleeds.** In most runs Talkie at some point speaks _as_ the machine: "I am a
