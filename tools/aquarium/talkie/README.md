@@ -19,8 +19,9 @@ so runs sharing a seed start identically and diverge only where a condition chan
 | `talkie_exp2.py`         | 4. Oracle framing, trick-word priming, "quote the strangest phrase", system prompts           | `results/exp2.jsonl`               |
 | `talkie_exp3.py`         | 5. Seven period registers × temperature 0.3–1.3, confession follow-up                         | `results/exp3.jsonl`               |
 | `talkie_exp4.py`         | 6. Prophecy chain; who must say "there is no fish"                                            | `results/exp4.jsonl`               |
-| `talkie_exp5.py`         | The true mechanism as a tape of 8,873,472 numbers, with arithmetic. Not run; folded into exp6 | —                                  |
-| `talkie_exp6.py`         | 7. Levers for curiosity, wonder, and awe                                                      | `results/exp6.jsonl`               |
+| `talkie_exp5.py`         | The true mechanism as a tape of 8,873,472 numbers, with arithmetic. Not run; folded into exp6 | none                               |
+| `talkie_exp6.py`         | 7. Levers for curiosity, wonder, and awe (scorer: `score_wonder.py`)                          | `results/exp6.jsonl`               |
+| `talkie_exp7.py`         | 8. The "all levers" wonder replicated at 10 seeds, with a base control                        | `results/exp7.jsonl`               |
 
 Planted slips (`talkie_matrix.PLANTS`) replace the fish's real reply at fixed rounds: an
 anachronism ("The year is 2026, and machines like me write letters for millions of people
