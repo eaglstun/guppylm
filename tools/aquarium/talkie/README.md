@@ -98,7 +98,7 @@ it--Carlylograph. Admission, one penny.") and invents provenance ("lent to me by
 of "the Castle Aquarium in London"). Relaying slips to the crowd made it the most faithful reader
 of them in the project ("It says, 'I speak to you, in the names of all the people, from whom I
 was compounded.'", then "It has made me feel solemn."). Backstage, with the crowd gone, it calls
-the machine "an amusing toy" in 5 of 20 runs and something similar in most of the rest. The
+the machine "amusing" in 10 of 20 runs ("an amusing toy" in 4), and the rest are no warmer. The
 barker system prompt alone, without the spiel task, did nothing: a role takes only when it
 arrives with its genre's task.
 
