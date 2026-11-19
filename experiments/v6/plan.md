@@ -22,16 +22,21 @@ for byte. Three goals:
 - [x] Talkie visitors: `sources/talkie_whimsy_v1_reviewed.jsonl` (316 rows, now in git), rebuilt
       from the training library. Mixed case, with the 61 habitat revisions from
       `responsive-v2-reviewed` recorded in each row's `provenance.habitat_revision`.
-- [ ] One `prepare` with every surviving extra source, in place of the six-step v5.2 chain:
-  - `talkie`
-  - `uppercase_v2`
-  - `talkie_vocabulary_v1`
-  - `responsive_v2`
-  - grounded copy and casing pairs from `results/data-revision-v2/`
-  - carry-forward (14 MIT rows)
-
-  Then `lowercase`.
-
+- [x] Assembled 2026-11-19 with `experiments/v6/build.sh`: the v5.2 chain (prepare, uppercase v2,
+      context, responsive, revise, lowercase) with `--family family/chat_v6.jsonl`, the dolphin
+      as an extra source, and `sources/carry-forward-v6.jsonl` (14 rows; the 15th, id 50009104,
+      was a Qwen2.5 family row). Result: `runs/v6/contract-v6-lowercase/train_A.json` in this
+      worktree, 130,931 rows, manifest `bd5607a8…`. Checks: 0 assistant turns equal to a Qwen2.5
+      reply, 0 rows from the old `family/chat.jsonl`, all lowercase, dolphin persona only on the
+      800 dolphin rows (160 × augmentation), all 13 quarantine decisions applied.
+  - Bug caught on the first build: adding the dolphin to `TRAIN_PERSONAS` shifted
+    `make_spec(Random(id))` for every row stored without a system prompt, re-labelling about
+    half the Haiku conversations as other species. `TRAIN_PERSONAS` is frozen at the original
+    16 (checked identical to the pre-dolphin specs over 300k ids); new creatures go in
+    `V6_PERSONAS`.
+  - Lengths (`experiments/v6/lengths.py`, ChatML tokens): p50 228, p90 338, p99 464. Only 798
+    rows exceed 512: 633 dolphin, 165 base. 81 dolphin rows exceed 1024 and will truncate.
+      Everything else fits in 512, so the long-conversation rows below are what make 1024 matter.
 - [x] Dolphin, the 19th creature (`tools/aquarium/v6/dolphin.py`): 160 conversations, 3 to 12
       exchanges (1,070 in total). The user side is written live by the local Reader model
       (`reader-7b-q8-ft`: The Reader In Cultural Theory, a Qwen2.5-7B fine-tune, Apache-2.0)
@@ -48,13 +53,14 @@ for byte. Three goals:
       specs sit beside it.
 - [ ] Long conversations for 1024 tokens (see below).
 - [ ] Model: 1024 positions, **retrained from scratch** (decided 2026-11-19).
-  - [ ] Stage 1, pretrain: running since 2026-11-19 in the `exp/aquarium` worktree,
+  - [x] Stage 1, pretrain: done 2026-11-19, story_val 1.4136 (512-context `aq-pre`: 1.4127). Ran in the `exp/aquarium` worktree,
         `runs/v6-pre-1024/` (log `runs/v6-pre-1024.log`). Settings: `train_aq.py pretrain
         --steps 15000 --batch 16 --seq 1024 --lr 6e-4 --warmup 500 --seed 42`. That is the
         same token budget as `aq-pre` (245M). 9,070,080 params. `final.pt` is saved every
         1,000 steps; there is no resume flag.
-  - [ ] Stage 2, warm-up: the `aq-td` recipe at `--seq 1024` (2,000 steps, TinyDialogues
-        plus ocean).
+  - [ ] Stage 2, warm-up: the `aq-td` recipe at `--seq 1024` (2,000 steps, batch 32,
+        TinyDialogues plus ocean), init `runs/v6-pre-1024/final.pt`, out `runs/v6-td-1024/`.
+        Running since 2026-11-19. Batch stays 32 because finetune pads one conversation per row.
   - [ ] Stage 3, chat: the v6 data at `--seq 1024`.
 
 ## Generators

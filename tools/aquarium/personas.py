@@ -47,7 +47,12 @@ PERSONAS = {
                       "fierce and fast, and you can see amazing colors"),
 }
 EVAL_PERSONAS = {"narwhal", "mantis_shrimp"}
-TRAIN_PERSONAS = sorted(set(PERSONAS) - EVAL_PERSONAS)
+# Frozen at the original 16. make_spec seeds rng.choice over this list with each row's id to
+# rebuild the system prompt of rows stored without one (haiku, dialogues), and family/song
+# spec ids come from its order. Adding a creature here silently re-assigns thousands of
+# existing conversations to different species. New creatures go in V6_PERSONAS instead.
+TRAIN_PERSONAS = sorted(set(PERSONAS) - EVAL_PERSONAS - {"dolphin"})
+V6_PERSONAS = ["dolphin"]
 
 NAMES = """
 Pebble Bubbles Finn Coral Splash Nemo Marina Kelp Pearl Sandy Ripple Wave Sunny Blue

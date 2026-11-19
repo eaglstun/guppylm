@@ -69,6 +69,8 @@ def main():
                     help="Train-only jsonl file or directory in the data_aq row format (repeatable).")
     ap.add_argument("--frozen-eval", type=Path,
                     help="Earlier contract directory whose contract and eval-split rows must be identical.")
+    ap.add_argument("--family", default="family/chat.jsonl",
+                    help="Family file inside --data. v6 uses family/chat_v6.jsonl (Qwen3 only).")
     ap.add_argument("--seq", type=int, default=512, help="Sequence length for token-share accounting.")
     a = ap.parse_args()
     if a.cap < 1 or not 0 <= a.copy_share <= .1:
@@ -81,7 +83,7 @@ def main():
     legacy.SELFNAME_POOL.update(legacy.load_selfname_pool())
     sources = [(a.data / "dialogues.jsonl", "base")]
     sources += [(p, "haiku") for p in sorted((a.data / "haiku").glob("out_*.jsonl"))]
-    sources += [(a.data / s / "chat.jsonl", s) for s in ("songs", "family")]
+    sources += [(a.data / "songs" / "chat.jsonl", "songs"), (a.data / a.family, "family")]
     inputs, rejected, rows = {}, [], []
     for path, source in sources:
         rs, bad = read_source(path, source)

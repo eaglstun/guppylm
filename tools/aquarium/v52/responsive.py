@@ -63,7 +63,9 @@ def paired_rows(scenarios):
     return result
 
 
-def build(base, out, scenarios_path=SCENARIOS, decisions_path=DECISIONS):
+def build(base, out, scenarios_path=SCENARIOS, decisions_path=DECISIONS, allow_absent=False):
+    """allow_absent: a reviewed row missing from this train set needs no removal (v6, whose
+    base sample differs). A row that is present but changed still fails."""
     if out.exists():
         raise ValueError(f'Refusing to overwrite {out}')
     original, base_hash, metadata = read_manifest(base / 'train_A.json', 'train')
@@ -71,8 +73,12 @@ def build(base, out, scenarios_path=SCENARIOS, decisions_path=DECISIONS):
     contract = json.loads((base / 'contract.json').read_text())
     decisions = json.loads(decisions_path.read_text())
     index = {r['uid']: r for r in original}
+    absent = []
     for decision in decisions:
         row = index.get(decision['uid'])
+        if row is None and allow_absent:
+            absent.append(decision['uid'])
+            continue
         if row is None or row['parent_id'] != decision['parent_id'] or digest([row['system'], row['turns']]) != decision['content_sha256']:
             raise ValueError(f"Stale quarantine decision: {decision['uid']}")
     parents = {d['parent_id'] for d in decisions}
@@ -126,7 +132,7 @@ def build(base, out, scenarios_path=SCENARIOS, decisions_path=DECISIONS):
                  'removed_by_reason': dict(collections.Counter(r['reason'] for r in removed)),
                  'trimmed_rows': len(trimmed), 'trimmed_turns': sum(len(r['changes']) for r in trimmed),
                  'categories': dict(collections.Counter(s['category'] for s in scenarios)),
-                 'frozen': frozen, 'manifest_sha256': new_hash,
+                 'frozen': frozen, 'manifest_sha256': new_hash, 'absent_decisions': absent,
                  'removed': removed, 'trimmed': trimmed}
         (stage / 'revision-audit.json').write_text(json.dumps(audit, indent=2) + '\n')
         stage.rename(out)
@@ -137,8 +143,10 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--base', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
+    p.add_argument('--allow-absent', action='store_true',
+                   help='Skip quarantine decisions whose row is not in this train set (recorded in the audit).')
     a = p.parse_args()
-    print(json.dumps(build(a.base, a.out), indent=2))
+    print(json.dumps(build(a.base, a.out, allow_absent=a.allow_absent), indent=2))
 
 
 if __name__ == '__main__':
