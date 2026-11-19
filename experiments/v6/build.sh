@@ -13,7 +13,7 @@ py() { uv run --offline --python 3.10 --with torch==2.14.1 --with tokenizers==0.
 # 1. Splits, curation v3, and train-only extras. Vocabulary rows join here rather than in a
 #    separate pass; responsive (step 4) removes them again, as it did in v5.2.
 py -m tools.aquarium.v52.prepare --data "$AQ/data_aq" --out $R/contract-v6-prepare \
-  --family family/chat_v6.jsonl --seq 1024 \
+  --family family/chat_v6.jsonl --seq 1024 --visitor-name-guard \
   --extra-source talkie=experiments/v6/sources/talkie_whimsy_v1_reviewed.jsonl \
   --extra-source talkie_vocabulary=tools/aquarium/v52/rewrites/talkie_vocabulary_v1.jsonl \
   --extra-source dolphin=experiments/v6/sources/dolphin_v1_reviewed.jsonl \

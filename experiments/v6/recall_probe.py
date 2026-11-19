@@ -9,7 +9,7 @@ Forced choice, teacher-forced. Each probe conversation is:
     creature: "yes! your name is ___."  <- each of 8 candidates; the highest log-prob wins
 
 Chance is 1/8. Every candidate is the target equally often, so a model's prior preference for
-one name cancels out of the accuracy. The "untold" control asks without ever saying the name.
+one name cancels out of the accuracy. The "untold" controls ask without ever giving the fact.
 Held-out personas (narwhal, mantis shrimp) and names absent from every training name list.
 
     uv run --offline --python 3.10 --with torch==2.14.1 --with tokenizers==0.23.3 --with numpy==2.2.6 \
@@ -40,7 +40,7 @@ COLORS = ["teal", "orange", "green", "silver", "red", "yellow", "pink", "brown"]
 GREETINGS = ["hello there! i am {c}. it is nice to meet you.", "oh, a visitor! i am {c}. welcome to my home.",
              "hi! i am {c}. i was just resting in the water."]
 COLOR_REPLIES = ["oh, how lovely! i like colors too.", "what a nice thing to know! the sea has many colors.",
-                 "that is a happy color. thank you for telling me."]
+                 "thank you for telling me."]
 ASK = {"name": ["do you remember my name?", "what is my name?", "can you say my name?"],
        "color": ["do you remember what my favorite color is?", "what is my favorite color?"]}
 ANSWER = {"name": "yes! your name is {x}.", "color": "yes! your favorite color is {x}."}
@@ -60,24 +60,35 @@ def filler_pairs(dev, banned):
     return pairs
 
 
+def balanced(rng, pool, n):
+    """Each candidate is the target equally often, in random order."""
+    out = (pool * (n // len(pool) + 1))[:n]
+    rng.shuffle(out)
+    return out
+
+
 def items(dev, fillers, seed=6201, per=48):
+    """Persona, creature name, visitor name and color are drawn independently per item (v1
+    cycled them on one index, which let a name prior line up with the target)."""
     rng = random.Random(seed)
     out = []
     for f in fillers:
-        for kind in ("name", "color", "untold"):
+        for kind in ("name", "color", "untold_name", "untold_color"):
+            names, colors = balanced(rng, NAMES, per), balanced(rng, COLORS, per)
             for j in range(per):
-                persona = sorted(P.EVAL_PERSONAS)[j % 2]
-                cname = P.EVAL_NAMES[j % len(P.EVAL_NAMES)]
+                persona = rng.choice(sorted(P.EVAL_PERSONAS))
+                cname = rng.choice(P.EVAL_NAMES)
                 system = P.system_prompt(rng, persona, cname).lower()
-                name, color = NAMES[j % 8], COLORS[(j * 3 + 1) % 8]
-                first = "hi! who are you?" if kind == "untold" else f"hi! my name is {name}. who are you?"
+                name, color = names[j], colors[j]
+                first = "hi! who are you?" if kind == "untold_name" else f"hi! my name is {name}. who are you?"
+                second = "i like the sea a lot." if kind == "untold_color" else f"my favorite color is {color}."
                 turns = [{"role": "user", "content": first},
                          {"role": "assistant", "content": rng.choice(GREETINGS).format(c=cname)},
-                         {"role": "user", "content": f"my favorite color is {color}."},
-                         {"role": "assistant", "content": rng.choice(COLOR_REPLIES)}]
+                         {"role": "user", "content": second},
+                         {"role": "assistant", "content": COLOR_REPLIES[2] if kind == "untold_color" else rng.choice(COLOR_REPLIES)}]
                 for u, a in rng.sample(dev, f):
                     turns += [{"role": "user", "content": u}, {"role": "assistant", "content": a}]
-                q = "name" if kind == "untold" else kind
+                q = "name" if "name" in kind else "color"
                 turns.append({"role": "user", "content": rng.choice(ASK[q])})
                 out.append({"kind": kind, "fillers": f, "system": system, "turns": turns, "q": q,
                             "target": name if q == "name" else color})
