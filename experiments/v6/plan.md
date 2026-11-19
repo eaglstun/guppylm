@@ -70,6 +70,13 @@ for byte. Three goals:
     last said: p10 380, p50 579, p90 789 tokens; 1,044 (83%) beyond 432, the 512 model's
     prompt window. Rows: p50 832 tokens; 62 exceed 1024, and 33 recall answers fall past
     1024 and are truncated in training.
+- [ ] Stage 3 with long rows: `runs/v6-long/` (built `R=runs/v6-long zsh experiments/v6/build.sh`),
+      133,847 rows, manifest `4c63300f…`. 588 of the 632 long rows survive curation (44 hit
+      the 8-gram assistant cap); the first build kept only 240 because the templated memory
+      questions hit `user_turn_cap` (fixed by rewording them, `eaf304d`). Rows over 512 tokens:
+      3,728 (baseline set: 798). Same checks as the baseline set: 0 Qwen2.5 replies, 0 old
+      family rows, all lowercase. Training `runs/v6-long/chat/` with the baseline's recipe,
+      started 2026-11-19.
 - [ ] Stage 3 baseline: the current v6 set (no long rows) from `runs/v6-td-1024/best.pt`,
       15,000 steps at `--seq 1024`, `runs/v6/chat-baseline/` in this worktree. A reference for
       what the long rows add.
