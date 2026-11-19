@@ -30,7 +30,15 @@ for byte. Three goals:
   Then `lowercase`.
 
 - [ ] Long conversations for 1024 tokens (see below).
-- [ ] Model: 1024 positions (see below).
+- [ ] Model: 1024 positions, **retrained from scratch** (decided 2026-11-19).
+  - [ ] Stage 1, pretrain: running since 2026-11-19 in the `exp/aquarium` worktree,
+        `runs/v6-pre-1024/` (log `runs/v6-pre-1024.log`). Settings: `train_aq.py pretrain
+        --steps 15000 --batch 16 --seq 1024 --lr 6e-4 --warmup 500 --seed 42`. That is the
+        same token budget as `aq-pre` (245M). 9,070,080 params. `final.pt` is saved every
+        1,000 steps; there is no resume flag.
+  - [ ] Stage 2, warm-up: the `aq-td` recipe at `--seq 1024` (2,000 steps, TinyDialogues
+        plus ocean).
+  - [ ] Stage 3, chat: the v6 data at `--seq 1024`.
 
 ## Generators
 
