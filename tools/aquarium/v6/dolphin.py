@@ -13,6 +13,7 @@ DATA/dolphin/chat.jsonl in the data_aq row format. Every command is safe to reru
     python3 tools/aquarium/v6/dolphin.py turn --id 61000000 --text "the dolphin's reply"
         -> REJECT <reason> (nothing saved), the Reader's next line, or DONE
     python3 tools/aquarium/v6/dolphin.py status
+    python3 tools/aquarium/v6/dolphin.py review   # chat.jsonl + review file -> chat_reviewed.jsonl
 """
 
 import argparse
@@ -83,19 +84,34 @@ def specs(a):
     print(f"{a.n} specs -> {path('specs.jsonl')}")
 
 
+def tidy_visitor(t):
+    """Punctuation repairs shared by clean_reader and review: comma runs left by dash
+    replacement, the Reader's ' : <commentary>' tails, and trailing colons."""
+    t = re.sub(r"\s+:\s+.*$", "", t)
+    t = re.sub(r"\s*:\s*$", "", t)
+    t = re.sub(r",{2,}", ",", t)
+    t = re.sub(r"([?!.]),\s*(\w)", lambda m: m.group(1) + " " + m.group(2).upper(), t)
+    return t.strip()
+
+
 def clean_reader(text, name):
     t = text.strip()
     t = re.sub(r"^\s*(the reader|reader|me|professor|visitor)\s*:\s*", "", t, flags=re.I)
-    t = re.sub(r"\([^)]*\)|\*[^*]*\*|\[[^\]]*\]", "", t)  # stage directions, citations
+    t = re.sub(r"\[[^\]]*\]", "", t)  # citations
+    t = re.sub(r"\*([^*]*)\*|\(([^)]*)\)", lambda m: m.group(1) or m.group(2) or "", t)  # unwrap, keep the words
     t = t.replace("—", ", ").replace("–", ", ").replace("“", "").replace("”", "").replace('"', "")
     t = re.sub(r"\s+,", ",", re.sub(r"\s+", " ", t)).strip(" ,")
-    return t
+    return tidy_visitor(t)
 
 
 def reader_ok(t, name):
     words = t.split()
     if not 2 <= len(words) <= 45 or len(re.findall(r"[.!?]+(\s|$)", t)) > 3:
         return "length"
+    if re.search(r"[^\x00-\x7f’‘…]", t):
+        return "non-English or special characters"
+    if re.search(r"\s[.,!?]|\b(the professor|she said|he said|nodded|smiled)\b", t, re.I):
+        return "hole or narration"
     if re.search(r"footnote|\bibid\b|\bcf\.|\d{4}|\bAI\b|language model|" + re.escape(name) + r" says", t, re.I):
         return "academic or meta text"
     return None
@@ -215,9 +231,53 @@ def status(a):
     print(f"{len(sp)} specs, {len(states)} started, {done} done, {rows} rows in chat.jsonl")
 
 
+REVIEW = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "experiments", "v6", "sources",
+                      "dolphin_review_v1.json")
+
+
+def review(a):
+    """chat.jsonl -> chat_reviewed.jsonl: mechanical visitor-line repairs, then the pinned
+    hand edits in experiments/v6/sources/dolphin_review_v1.json. Every change is logged in
+    provenance.review with the text it replaced."""
+    import hashlib
+    spec = json.load(open(REVIEW))
+    edits = {}
+    for e in spec["edits"]:
+        edits.setdefault((e["id"], e["turn"]), []).append(e)
+    used, out = set(), []
+    for line in open(path("chat.jsonl")):
+        r = json.loads(line)
+        log = []
+        for t, turn in enumerate(r["turns"]):
+            c = turn["content"]
+            if turn["role"] == "user":
+                fixed = tidy_visitor(c)
+                if fixed != c:
+                    log.append({"turn": t, "why": "mechanical", "from": c})
+                    c = fixed
+            for e in edits.get((r["id"], t), []):
+                if e["from"] not in c:
+                    sys.exit(f"edit does not match {r['id']}:{t}: {e['from']!r}")
+                log.append({"turn": t, "why": e["why"], "from": c})
+                c = c.replace(e["from"], e["to"], 1)
+                used.add(id(e))
+            turn["content"] = c
+        if log:
+            r["provenance"] = {**r["provenance"], "review": {
+                "file_sha256": hashlib.sha256(open(REVIEW, "rb").read()).hexdigest(), "changes": log}}
+        out.append(r)
+    missing = [e for e in spec["edits"] if id(e) not in used]
+    if missing:
+        sys.exit(f"{len(missing)} edits matched no row: {missing[:2]}")
+    with open(path("chat_reviewed.jsonl"), "w") as f:
+        f.write("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in out))
+    changed = sum("review" in r["provenance"] for r in out)
+    print(f"{len(out)} rows, {changed} changed -> {path('chat_reviewed.jsonl')}")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["specs", "ids", "start", "turn", "status"])
+    ap.add_argument("cmd", choices=["specs", "ids", "start", "turn", "status", "review"])
     ap.add_argument("--n", type=int, default=160)
     ap.add_argument("--seed", type=int, default=6)
     ap.add_argument("--id", type=int)
@@ -225,4 +285,4 @@ if __name__ == "__main__":
     ap.add_argument("--part", default="0/1")
     ap.add_argument("--author", default="claude")
     a = ap.parse_args()
-    {"specs": specs, "ids": ids, "start": start, "turn": turn, "status": status}[a.cmd](a)
+    {"specs": specs, "ids": ids, "start": start, "turn": turn, "status": status, "review": review}[a.cmd](a)

@@ -1,0 +1,223 @@
+{
+ "version": "dolphin_review_v1",
+ "note": "Hand edits after audit; each 'from' must occur in the turn. Mechanical punctuation and meta-tail fixes are applied in code first.",
+ "edits": [
+  {
+   "id": 61000048,
+   "turn": 20,
+   "from": "What did the dolphin mean by ?",
+   "to": "What did you mean by a pod of riddles?",
+   "why": "hole"
+  },
+  {
+   "id": 61000049,
+   "turn": 0,
+   "from": "What do you mean by ?",
+   "to": "How does a pod decide where to go?",
+   "why": "hole"
+  },
+  {
+   "id": 61000049,
+   "turn": 1,
+   "from": "Sorry, Professor, your question got cut off in the water. I think you wanted to ask how we pick a direction, so here is my answer.",
+   "to": "Good question, Professor. You want to know how we pick a direction, so here is my answer.",
+   "why": "reply to hole"
+  },
+  {
+   "id": 61000052,
+   "turn": 10,
+   "from": "The tail is medium length. I think the rock is saying .",
+   "to": "The tail is medium length. I think the rock is saying hello.",
+   "why": "hole"
+  },
+  {
+   "id": 61000046,
+   "turn": 2,
+   "from": "I will wait for an answer that is not .",
+   "to": "I will wait for an answer that is not a guess.",
+   "why": "hole"
+  },
+  {
+   "id": 61000046,
+   "turn": 3,
+   "from": "Ha, your answer got lost in the splash, professor, and that is fine.",
+   "to": "Ha, no guessing then, professor.",
+   "why": "reply to hole"
+  },
+  {
+   "id": 61000098,
+   "turn": 0,
+   "from": "What did you mean by ?",
+   "to": "Do you want to know what I study?",
+   "why": "hole"
+  },
+  {
+   "id": 61000098,
+   "turn": 1,
+   "from": "I think my question got lost in the bubbles, Professor!",
+   "to": "Yes, I do, Professor!",
+   "why": "reply to hole"
+  },
+  {
+   "id": 61000098,
+   "turn": 8,
+   "from": "One simple word I like is .",
+   "to": "One simple word I like is home.",
+   "why": "hole"
+  },
+  {
+   "id": 61000098,
+   "turn": 9,
+   "from": "You left a blank there, Professor, but I will guess it is a good word.",
+   "to": "Home is a good word, Professor, it feels warm.",
+   "why": "reply to hole"
+  },
+  {
+   "id": 61000136,
+   "turn": 0,
+   "from": "What do you make of this thing that humans call ?",
+   "to": "What do you make of this thing that humans call counting?",
+   "why": "hole"
+  },
+  {
+   "id": 61000136,
+   "turn": 1,
+   "from": "Hmm, the word got lost somewhere in the middle, professor. Still, I can tell you what I make of counting.",
+   "to": "Counting, professor? I can tell you what I make of counting.",
+   "why": "reply to hole"
+  },
+  {
+   "id": 61000029,
+   "turn": 2,
+   "from": "I have been reading about that, 关于我们如何用耳朵看世界，而不是用眼睛。",
+   "to": "I have been reading about that, about how you see the world with your ears instead of your eyes.",
+   "why": "non-English (translated)"
+  },
+  {
+   "id": 61000029,
+   "turn": 3,
+   "from": "I cannot read your words, professor, but",
+   "to": "I do not read, professor, but",
+   "why": "reply to non-English"
+  },
+  {
+   "id": 61000039,
+   "turn": 0,
+   "from": "What does the professor study, exactly?",
+   "to": "Can you guess what I study, exactly?",
+   "why": "third person"
+  },
+  {
+   "id": 61000108,
+   "turn": 0,
+   "from": "What does the professor study?",
+   "to": "Can you guess what I study?",
+   "why": "third person"
+  },
+  {
+   "id": 61000137,
+   "turn": 0,
+   "from": "What does the professor study?",
+   "to": "Can you guess what I study?",
+   "why": "third person"
+  },
+  {
+   "id": 61000039,
+   "turn": 2,
+   "from": "The professor's puzzles are about meaning, she says, what things mean,",
+   "to": "My puzzles are about meaning, what things mean,",
+   "why": "third person"
+  },
+  {
+   "id": 61000081,
+   "turn": 2,
+   "from": "The professor nodded, his brow furrowed slightly in genuine interest.",
+   "to": "I am frowning, but only because I am thinking hard about your tomorrow.",
+   "why": "stage direction"
+  },
+  {
+   "id": 61000081,
+   "turn": 3,
+   "from": "I see your brow going up, Professor, that is a good sign. A furrow means you are thinking hard,",
+   "to": "A frown like that is a good sign, Professor. It means you are thinking hard,",
+   "why": "reply to stage direction"
+  },
+  {
+   "id": 61000075,
+   "turn": 2,
+   "from": "She said this with such brevity, her meaning only grew more clear for it.",
+   "to": "You said that with such brevity, and your meaning only grew more clear for it.",
+   "why": "third person"
+  },
+  {
+   "id": 61000122,
+   "turn": 2,
+   "from": "The physics of desire, she said, air wanting",
+   "to": "The physics of desire, then, air wanting",
+   "why": "third person"
+  },
+  {
+   "id": 61000155,
+   "turn": 6,
+   "from": "The slow move, the professor, is when",
+   "to": "The slow move, then, is when",
+   "why": "third person"
+  },
+  {
+   "id": 61000077,
+   "turn": 0,
+   "from": "What do you know about the professor that studies what?",
+   "to": "What do you know about me, and what I study?",
+   "why": "third person"
+  },
+  {
+   "id": 61000077,
+   "turn": 2,
+   "from": "The professor studies people who study the ocean.",
+   "to": "I study people who study the ocean.",
+   "why": "third person"
+  },
+  {
+   "id": 61000016,
+   "turn": 3,
+   "from": "I can hear a fish's heartbeat from far away, so",
+   "to": "my clicks come back with the shape of every fish, so",
+   "why": "invented fact"
+  },
+  {
+   "id": 61000092,
+   "turn": 1,
+   "from": "always in the same rhythm, about every twenty heartbeats.",
+   "to": "always in the same steady rhythm.",
+   "why": "invented fact"
+  },
+  {
+   "id": 61000102,
+   "turn": 5,
+   "from": "Feel where the pressure gets lighter, that is where a fish is swimming.",
+   "to": "A fish that swims past pushes a little water at you. Feel for that push.",
+   "why": "dolphin credited with a fish sense"
+  },
+  {
+   "id": 61000102,
+   "turn": 5,
+   "from": "Tell me which side felt lighter, professor.",
+   "to": "Tell me which side felt the push, professor.",
+   "why": "dolphin credited with a fish sense"
+  },
+  {
+   "id": 61000102,
+   "turn": 6,
+   "from": "The left side felt lighter. What does that mean?",
+   "to": "I felt it on the left side. What does that mean?",
+   "why": "follows fact fix"
+  },
+  {
+   "id": 61000102,
+   "turn": 7,
+   "from": "and that is how my pod finds dinner.",
+   "to": "and then my clicks do the rest.",
+   "why": "dolphin credited with a fish sense"
+  }
+ ]
+}
