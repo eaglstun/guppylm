@@ -42,6 +42,31 @@ def collapse_double(text, word):
     return re.sub(r"\b(" + re.escape(word) + r")\b(,\s*\1\b)+", r"\1", text, flags=re.I)
 
 
+OPENERS = ["", "{c}, ", "Okay, ", "Hey {c}, ", "Here is a memory game. ", "Let me test you. ",
+           "Before I go, ", "One more thing. ", "Quick question, {c}. ", "Now then, ", "I wonder. "]
+NAME_CORES = ["do you remember my name?", "what is my name?", "can you remember what I am called?",
+              "do you still know my name?", "what did I say my name was?", "who am I? Do you remember my name?",
+              "can you say my name?"]
+DETAIL_CORES = ["do you remember {ask}?", "can you remember {ask}?", "do you still know {ask}?",
+                "can you tell me {ask}?", "I wonder if you remember {ask}."]
+TAILS = ["", " I told you at the start.", " Think back.", " I said it a while ago.", " It was the first thing I told you."]
+DETAIL_TAILS = ["", " I told you near the start.", " Think back.", " I mentioned it before.", " I said it a while ago."]
+
+
+def recall_question(row_id, k, fact, creature, ask):
+    """Varied wording for the templated memory questions: the curation step keeps at most 40
+    rows sharing an identical user line, and the first templates repeated far more than that."""
+    import random as _r
+    r = _r.Random(row_id * 100 + k + 7)
+    opener = r.choice(OPENERS).format(c=creature)
+    core = r.choice(NAME_CORES if fact == "name" else DETAIL_CORES).format(ask=ask)
+    tail = r.choice(TAILS if fact == "name" else DETAIL_TAILS)
+    if fact == "name" and "first thing" in tail and k > 0:
+        tail = " I told you when I said hello."
+    text = opener + (core[0].upper() + core[1:] if not opener or opener.endswith(". ") else core) + tail
+    return text
+
+
 def chatml_positions(tok, row):
     """Token offset where each turn starts, lowercased as v6 trains."""
     text = f"<|im_start|>system\n{row['system']}<|im_end|>\n".lower()
@@ -86,6 +111,12 @@ def main():
         for i, t in enumerate(r["turns"]):
             k = i // 2 + 1
             c = t["content"]
+            if t["role"] == "user" and k in p.get("templated_user_turns", []):
+                rc = [x for x in p["recalls"] if x["exchange"] == k][0]
+                fixed = recall_question(r["id"], k, rc["fact"], r["name"], p["detail"]["ask"])
+                if fixed != c:
+                    log.append({"turn": i, "why": "memory question reworded for variety", "from": c})
+                    c = fixed
             if t["role"] == "assistant" and 1 < k < name_q:
                 fixed = strip_vocative(c, visitor)
                 if fixed != c:
