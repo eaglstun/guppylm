@@ -1,0 +1,65 @@
+# Aquarium v6: new data, 1024-token context
+
+v6 replaces the lost v5.2 training set with new data instead of trying to reproduce it byte
+for byte. Three goals:
+
+- Every generated row can be published under MIT. That means no Qwen2.5, and no output
+  from Apple's on-device model.
+- Conversations long enough to use a 1024-token context.
+- Keep the v5.2 additions that survive in git.
+
+## Status (2026-11-19)
+
+- [x] Rebuild check: today's `prepare` reproduces the recorded contract-v3 `train_A`
+      (`0979b47f…`). The v5.2 builders are deterministic, and `data_aq` inputs match
+      `audit-v3.json`.
+- [ ] Family, Qwen-free: finish the Qwen3-1.7B half (`--part 0/2`, about 775 specs) and
+      merge into a **new** `family/chat_v6.jsonl`. `chat.jsonl` stays as the recorded v5
+      to v5.2 input.
+- [ ] Talkie visitors: rebuild `chat_reviewed.jsonl` from the 316 base rows in the
+      training library (lines 1 to 316 all survive; written as
+      `json.dumps(row, ensure_ascii=False)` per line, keys `id` through `provenance`).
+- [ ] One `prepare` with every surviving extra source, in place of the six-step v5.2 chain:
+  - `talkie`
+  - `uppercase_v2`
+  - `talkie_vocabulary_v1`
+  - `responsive_v2`
+  - grounded copy and casing pairs from `results/data-revision-v2/`
+  - carry-forward (14 MIT rows)
+
+  Then `lowercase`.
+
+- [ ] Long conversations for 1024 tokens (see below).
+- [ ] Model: 1024 positions (see below).
+
+## Generators
+
+| Allowed                              | Not allowed                    |
+| ------------------------------------ | ------------------------------ |
+| Claude (Haiku agents, in-session)    | Qwen2.5-3B (research license)  |
+| Qwen3 family via Ollama (Apache-2.0) | Apple Foundation Models (`fm`) |
+| talkie-1930 (Apache-2.0)             |                                |
+
+The macOS license (`/Library/Documentation/License.lpdf`, Apple Intelligence section,
+clause xii) forbids using output from Apple's Artificial Intelligence features "to train,
+fine-tune, or improve another artificial intelligence model". `fm` is fine for trying
+prompts or chatting, but never as a source of training rows or as a judge that filters
+them.
+
+## 1024-token context
+
+At 512 tokens, the v5.2 release set truncated 140 `base` rows, and the browser keeps 432
+prompt tokens. Longer context only helps if the data has longer conversations, so v6 needs
+new long-form rows: 6 to 12 exchanges, callbacks to earlier turns, and memory that has to
+reach back past 512 tokens. Measure the token-length distribution of the assembled set
+before and after adding them.
+
+The model needs `pos_emb` grown from 512 to 1024 rows. There are two ways:
+
+1. **Retrain from scratch at `--seq 1024`**: TinyStories pretrain, `aq-td`, then chat. This
+   is the clean option and costs the most.
+2. **Extend v5.x**: copy or interpolate positions 512 to 1023 from the trained table, then
+   continue at `--seq 1024`. This is cheaper. Its quality on long-range recall is unproven.
+
+Decide after the data is assembled. Either way, these also change: `config.max_seq_len`, the
+web runtime's history window (`max_seq_len - maxNew`), and the exporters' `pos_emb` size.
