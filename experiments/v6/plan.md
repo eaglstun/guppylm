@@ -11,14 +11,14 @@ for byte. Three goals:
 ## Status (2026-11-19)
 
 - [x] Rebuild check: today's `prepare` reproduces the recorded contract-v3 `train_A`
-      (`0979b47f…`). The v5.2 builders are deterministic, and `data_aq` inputs match
+      (`0979b47f…`), and `contract-v3` reproduces candidates A, B and C. The v5.2 builders are deterministic, and `data_aq` inputs match
       `audit-v3.json`.
 - [ ] Family, Qwen-free: finish the Qwen3-1.7B half (`--part 0/2`, about 775 specs) and
       merge into a **new** `family/chat_v6.jsonl`. `chat.jsonl` stays as the recorded v5
       to v5.2 input.
-- [ ] Talkie visitors: rebuild `chat_reviewed.jsonl` from the 316 base rows in the
-      training library (lines 1 to 316 all survive; written as
-      `json.dumps(row, ensure_ascii=False)` per line, keys `id` through `provenance`).
+- [x] Talkie visitors: `sources/talkie_whimsy_v1_reviewed.jsonl` (316 rows, now in git), rebuilt
+      from the training library. Mixed case, with the 61 habitat revisions from
+      `responsive-v2-reviewed` recorded in each row's `provenance.habitat_revision`.
 - [ ] One `prepare` with every surviving extra source, in place of the six-step v5.2 chain:
   - `talkie`
   - `uppercase_v2`
