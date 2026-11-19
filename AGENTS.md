@@ -106,11 +106,24 @@ commands are in `experiments/v52/*.md` (start with `commands.md`):
 The builders refuse to overwrite existing output. Use the pinned environment:
 `uv run --python 3.10 --with torch==2.14.1 --with tokenizers==0.23.3 --with numpy==2.2.6`.
 
-## Rebuild status
+## Rebuild status (superseded by v6)
 
 Track progress in `experiments/v52/rebuild.md` on `rebuild/v52-data`. The goal is to recreate
 `contract-lowercase-v1-reviewed` and confirm it against `f847cbc9…` and the recorded per-source
 counts. Then build a Qwen-free variant for a full, MIT-clean publish.
+
+## Apple Foundation Models (`fm`) cannot generate training data
+
+macOS 27 ships `fm`, a CLI for Apple's on-device model. Its terms defer to the macOS license.
+The Apple Intelligence section of that license (`/Library/Documentation/License.lpdf`,
+clause xii) forbids using its output "to train, fine-tune, or improve another artificial
+intelligence model". Use `fm` for chatting or trying prompts only. Never use it to write,
+rewrite, or screen training rows.
+
+## Next version: v6
+
+The user chose to stop reproducing v5.2 byte for byte. Instead, build new data and bump the
+version. The plan and status live in `experiments/v6/plan.md`.
 
 ## Goal: 1024-token context
 
