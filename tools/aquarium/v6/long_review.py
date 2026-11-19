@@ -75,6 +75,12 @@ def main():
             dropped["detail never stated"] += 1
             continue
         visitor, key = p["visitor"], p["detail"]["key"]
+        wrong = [v for v in lg.VISITOR_NAMES if v != visitor and v != r["name"]
+                 and any(re.search(r"(?:^|,\s*)" + v + r"\s*[,.!?]|\b(?:I'm|I am|name is|called|you are)\s+" + v + r"\b",
+                                   t["content"]) for t in r["turns"])]
+        if wrong:
+            dropped["another visitor's name used: " + ",".join(wrong)] += 1
+            continue
         name_q = [rc["exchange"] for rc in p["recalls"] if rc["fact"] == "name"][0]
         log = []
         for i, t in enumerate(r["turns"]):
