@@ -129,8 +129,11 @@ def exchange_task(spec, k):
     if k == 2:
         return (f"Answer what {spec['name']} said, then tell them this about yourself: {d['say']}.",
                 {"present": [d["key"]]})
+    later = [rc["exchange"] for rc in spec["recalls"] if rc["fact"] == "detail"][0]
+    hide = [v.lower()] + ([d["key"]] if k < later else [])
     return (f"Keep chatting about {spec['topic']} or whatever {spec['name']} just said. "
-            f"Do not say your name again.", {"absent": [v.lower()]})
+            f"Do not say your name again" + (f" and do not mention {d['key']} again." if k < later else "."),
+            {"absent": hide})
 
 
 def reader_brief(spec):
@@ -149,6 +152,21 @@ STOP = set("what how many which where who is was are am i my me in with of the a
 def cue_words(ask):
     """Content words of a recall question; the Reader's line must use one, so it asks the right thing."""
     return [w for w in re.findall(r"[a-z]+", ask.lower()) if w not in STOP]
+
+
+SYNONYMS = {"afraid": ["scared", "scare", "fear", "frighten"], "scared": ["afraid", "scare", "fear", "frighten"],
+            "learning": ["learn", "practic"], "brought": ["bring", "with me", "carry", "carrying"],
+            "scar": ["mark"], "live": ["home", "living"], "sleep": ["bed", "sleeping"]}
+
+
+def states_detail(line, detail):
+    """The key word and at least one cue (or synonym) from the recall question appear."""
+    low = line.lower()
+    if not re.search(r"\b" + re.escape(detail["key"]), low):
+        return False
+    cues = cue_words(detail["ask"])
+    cues += [x for c in cues for x in SYNONYMS.get(c, [])]
+    return any(re.search(r"\b" + re.escape(w), low) for w in cues)
 
 
 def check(line, rule):
@@ -198,9 +216,9 @@ def reader_line(spec, turns):
     if turns:
         msgs[-1]["content"] += f"\n\n(Your next line. {task})"
     last = None
-    for attempt in range(8):
+    for attempt in range(16):
         body = {"model": dl.READER, "stream": False, "think": False, "messages": msgs,
-                "options": {"temperature": 0.8 + 0.05 * attempt, "num_predict": 120, "seed": spec["id"] * 100 + k * 10 + attempt}}
+                "options": {"temperature": min(1.1, 0.8 + 0.05 * attempt), "num_predict": 120, "seed": spec["id"] * 100 + k * 10 + attempt}}
         req = urllib.request.Request(dl.URL, json.dumps(body).encode(), {"Content-Type": "application/json"})
         raw = json.loads(urllib.request.urlopen(req, timeout=600).read())["message"]["content"]
         line = dl.clean_reader(raw, spec["name"])
@@ -208,8 +226,14 @@ def reader_line(spec, turns):
         if not last and re.search(r"^\s*" + re.escape(spec["name"]) + r"\s*:", line):
             last = "speaker label"
         if not last:
+            if k == 2 and not states_detail(line, spec["detail"]):
+                # The Reader mentioned the key word without stating the fact (thunder, but not
+                # scared of it). Add the fact verbatim so the later recall is fair.
+                say = spec["detail"]["say"]
+                line = line.rstrip() + " " + say[0].upper() + say[1:] + "."
+                return line, f"{attempt}+detail"
             return line, attempt
-    sys.exit(f"Reader failed 8 times for {spec['id']} exchange {k} ({last})")
+    sys.exit(f"Reader failed 16 times for {spec['id']} exchange {k} ({last})")
 
 
 def creature_reject(text, spec, k):
@@ -227,6 +251,15 @@ def creature_reject(text, spec, k):
         return "do not recite the trait list from the system prompt"
     if any(ord(c) > 0x2019 and c not in "…" for c in t):
         return "plain text only, no emoji or special symbols"
+    low = t.lower()
+    for rc in spec["recalls"]:
+        # Between the introduction and the memory question, the fact stays unsaid, so the
+        # answer has to come from far back rather than from the last few lines.
+        intro = 1 if rc["fact"] == "name" else 2
+        word = spec["visitor"].lower() if rc["fact"] == "name" else spec["detail"]["key"]
+        if intro < k < rc["exchange"] and re.search(r"\b" + re.escape(word) + r"\b", low):
+            return (f"do not say {word!r} yet; it is saved for a memory question later "
+                    + ("(do not call the visitor by name)" if rc["fact"] == "name" else "(talk about something else)"))
     for rc in spec["recalls"]:
         if rc["exchange"] == k:
             want = spec["visitor"].lower() if rc["fact"] == "name" else spec["detail"]["key"]
