@@ -29,6 +29,12 @@ for byte. Three goals:
 
   Then `lowercase`.
 
+- [ ] Dolphin, the 19th creature (`tools/aquarium/v6/dolphin.py`): 160 conversations, 3 to 12
+      exchanges (1,070 in total). The user side is written live by the local Reader model
+      (`reader-7b-q8-ft`: The Reader In Cultural Theory, a Qwen2.5-7B fine-tune, Apache-2.0)
+      as a visiting professor. Claude writes the dolphin (8 Haiku agents of 20 each, plus one
+      in-session pilot). Output goes to `data_aq/dolphin/chat.jsonl`. The web
+      `personas.json` and the page's creature list need a dolphin entry before v6 ships.
 - [ ] Long conversations for 1024 tokens (see below).
 - [ ] Model: 1024 positions, **retrained from scratch** (decided 2026-11-19).
   - [ ] Stage 1, pretrain: running since 2026-11-19 in the `exp/aquarium` worktree,
