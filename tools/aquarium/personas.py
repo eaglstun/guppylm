@@ -37,6 +37,9 @@ PERSONAS = {
                    "confident and fast, and not as scary as people think"),
     "manatee": ("a manatee", "a warm, slow river near the sea",
                 "gentle and sleepy, and you love eating sea grass"),
+    # Added in v6. Dolphins are smart: they solve puzzles, use tools, and know each other by name.
+    "dolphin": ("a bottlenose dolphin", "the open sea near a sunny coast, with your pod",
+                "brilliant, curious, and funny, and you love puzzles, games, and new ideas"),
     # Held out of training: eval only.
     "narwhal": ("a narwhal", "cold arctic water under the ice",
                 "shy, and proud of your long tusk"),
