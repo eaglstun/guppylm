@@ -147,3 +147,25 @@ personas, chance 0.125). Outputs: `runs/v6/probe/baseline_and_td.json`, `runs/v6
   model answered "you brought a red kite today" where the baseline said "a ribbon". Both answered
   "do you remember my name?" with their own name. The long model misspelled "quilliam" twice in
   its first turn. Two chats prove nothing either way.
+
+## Probe v2 and the visitor-name collision (2026-11-19)
+
+Probe v1 cycled persona, creature name, visitor name and color on one index, which inflated the
+"untold" control. v2 draws them independently with balanced targets, adds an untold-color
+control, 96 items per cell (`runs/v6-long/probe_v2.json`). Both controls now sit at chance.
+Color recall, 2–12 fillers: baseline 0.26, 0.24, 0.17, 0.14, 0.10, 0.13; long 0.34, 0.35, 0.43,
+0.37, 0.34, 0.33 (CIs separate from 6 fillers on). Names: both 100%; long margin flat (~22).
+
+Bug found while chasing "do you remember my name?" -> "yes, i am quilliam": the v5.2 `memory`
+copy prepends a made-up visitor name to turn 1 and asks for it at the end, even when the visitor
+already introduced themselves. In 86 long memory rows that trained "you are dev" mid-conversation
+and "you are sunnyford" at the end, and ~250 other rows gave the visitor two names. The same
+collision is in ~160 base/haiku/family rows (inherited from v5.2). `prepare --visitor-name-guard`
+(commit `688f2ba`, off by default so the v5.2 rebuild is untouched) swaps the fact to
+color/number/friend for rows with a self-introduction. Rebuilt as `runs/v6-guard` (same row counts,
+identical dev rows); 0 injected visitor names remain on long rows. Stage 3 retraining in
+`runs/v6-guard/chat` with the unchanged recipe.
+
+Still open: the "i am quilliam" reply to "do you remember my name?" is not taught by wrong answers
+(training replies to name questions say "you are X" in >99% of rows); re-check after the guarded run.
+The misspelled "quilliiam" needs a bigger read.
