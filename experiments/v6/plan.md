@@ -123,3 +123,27 @@ The model needs `pos_emb` grown from 512 to 1024 rows. There are two ways:
 
 Decide after the data is assembled. Either way, these also change: `config.max_seq_len`, the
 web runtime's history window (`max_seq_len - maxNew`), and the exporters' `pos_emb` size.
+
+## Stage 3 results (2026-11-19)
+
+Same recipe for both (init `v6-td-1024/best.pt`, 15,000 steps, seq 1024, seed 42); only the training set differs.
+
+| run | train set | dev | base | haiku | songs | family | historical | story |
+|---|---|---|---|---|---|---|---|---|
+| `runs/v6/chat-baseline` | no long rows (`bd5607a8…`) | 1.832 | 1.682 | 2.037 | 2.104 | 1.540 | 2.106 | 2.033 |
+| `runs/v6-long/chat` | + 588 long ×5 (`4c63300f…`) | 1.826 | 1.679 | 2.023 | 2.108 | 1.540 | 2.099 | 2.021 |
+
+Recall probe (`experiments/v6/recall_probe.py`, forced choice of 8, 48 items per cell, held-out
+personas, chance 0.125). Outputs: `runs/v6/probe/baseline_and_td.json`, `runs/v6-long/probe.json`.
+
+- Name: both stage 3 models 100% out to ~850 tokens back (stage 2 is 25% by ~490). Mean margin
+  baseline 19.3 → 14.1 nats from 0 to 12 fillers; long run 22.7 → 21.8, i.e. flat with distance.
+- Color: baseline 0.10–0.27, at chance even with no filler; mean margin −1.8 to −2.6. Long run
+  0.24–0.40, margin −1.5 at 0 fillers then ≈0 from 2 to 12. Pooled over 2–12 fillers ≈0.32 vs ≈0.18.
+  Caveat: the long run's "untold" control also rose (0.10–0.25 vs 0.10–0.19), which is a
+  probe-design correlation (items cycle names and personas with the same index), so read the
+  color gain against its margins more than its accuracies.
+- Samples (`runs/v6-long/samples/talk.txt`, two scripted chats per model, one seed): the long
+  model answered "you brought a red kite today" where the baseline said "a ribbon". Both answered
+  "do you remember my name?" with their own name. The long model misspelled "quilliam" twice in
+  its first turn. Two chats prove nothing either way.
