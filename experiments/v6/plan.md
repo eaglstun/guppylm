@@ -58,9 +58,10 @@ for byte. Three goals:
         --steps 15000 --batch 16 --seq 1024 --lr 6e-4 --warmup 500 --seed 42`. That is the
         same token budget as `aq-pre` (245M). 9,070,080 params. `final.pt` is saved every
         1,000 steps; there is no resume flag.
-  - [ ] Stage 2, warm-up: the `aq-td` recipe at `--seq 1024` (2,000 steps, batch 32,
+  - [x] Stage 2, warm-up: the `aq-td` recipe at `--seq 1024` (2,000 steps, batch 32,
         TinyDialogues plus ocean), init `runs/v6-pre-1024/final.pt`, out `runs/v6-td-1024/`.
-        Running since 2026-11-19. Batch stays 32 because finetune pads one conversation per row.
+        Done 2026-11-19 at step 2,000: chat_val 2.327, held-out personas 3.276, story_val 1.500
+        (512 `aq-td`: 2.288, 3.269, 1.542). Batch stays 32 because finetune pads one conversation per row.
   - [ ] Stage 3, chat: the v6 data at `--seq 1024`.
 
 ## Generators
