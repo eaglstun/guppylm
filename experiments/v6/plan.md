@@ -169,3 +169,8 @@ identical dev rows); 0 injected visitor names remain on long rows. Stage 3 retra
 Still open: the "i am quilliam" reply to "do you remember my name?" is not taught by wrong answers
 (training replies to name questions say "you are X" in >99% of rows); re-check after the guarded run.
 The misspelled "quilliiam" needs a bigger read.
+
+Own-name spelling (`runs/v6-long/samples/selfspell.py`, 60 sampled "hi! who are you?" replies per
+model, held-out personas and names): baseline 36 correct / 14 misspelled / 10 no name; long 38 / 12 / 10.
+Mostly "tuppence" -> "tuppin/tuppleton/tuppot" and "zephyrine" -> "zephal". Shared by both models, so
+not caused by the long rows; it is copying rare held-out names out of the system prompt.
