@@ -265,6 +265,8 @@ def creature_reject(text, spec, k):
             want = spec["visitor"].lower() if rc["fact"] == "name" else spec["detail"]["key"]
             if not re.search(r"\b" + re.escape(want) + r"\b", t.lower()):
                 return f"this is a memory question: the answer must say {want!r} (look back at the start)"
+            if len(re.findall(r"\b" + re.escape(want) + r"\b", t.lower())) > 1:
+                return f"say {want!r} only once in this answer"
     return None
 
 
