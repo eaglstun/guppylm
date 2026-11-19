@@ -51,14 +51,25 @@ for byte. Three goals:
       a lateral-line sense). Edits are pinned in `sources/dolphin_review_v1.json`
       (`dolphin.py review`). Use **`sources/dolphin_v1_reviewed.jsonl`**; the raw file and
       specs sit beside it.
-- [ ] Long conversations for 1024 tokens (`tools/aquarium/v6/long.py`, started 2026-11-19):
-      640 specs, 40 per training creature, 8 to 12 exchanges, 35% creature visitors. The
-      visitor (the Reader) gives a name in exchange 1 and a detail in exchange 2; two late
-      exchanges ask the creature to recall them. Recall questions are templated (the Reader
-      would not stay on the fact; provenance lists the templated turns) and the creature's
-      answer must contain the fact. Pilot 62000000: 727 tokens, recalls reach back about 460
-      and 520 tokens. Haiku agents in waves of 8, 20 ids each (`ids --part k/32`). Output
-      `data_aq/long/chat.jsonl`.
+- [x] Long conversations for 1024 tokens (`tools/aquarium/v6/long.py`), done 2026-11-19:
+      640 written by 32 Haiku agents (20 each) with the Reader as visitor; 632 kept after
+      `long_review.py`. Use **`sources/long_v1_reviewed.jsonl`** (raw and specs beside it).
+  - Design: 8 to 12 exchanges, 40 per training creature. The visitor gives a name in exchange
+    1 and a detail in exchange 2; two late memory questions ask for them. The questions are
+    templated (the Reader drifted off the fact it was told to ask about) and the creature's
+    answer must contain the fact, once.
+  - Fixed during the run: an off-by-one in the answer check; the Reader mentioning the key
+    word without stating the fact (the detail sentence is now appended); the creature and
+    Reader repeating the name or detail before the question, which made the recall a copy
+    from a few lines up (now rejected on both sides); a reply asking about the detail itself,
+    which left the Reader no legal answer (now a REJECT telling the writer to change subject).
+  - Review: vocative names before the name question stripped from 144 rows, doubled answers
+    collapsed, 7 rows dropped where the detail was never stated, 1 dropped by hand (wrong
+    visitor name, `sources/long_drop_v1.json`).
+  - Result: all 1,264 recalls answered with the fact. Distance back to where the fact was
+    last said: p10 380, p50 579, p90 789 tokens; 1,044 (83%) beyond 432, the 512 model's
+    prompt window. Rows: p50 832 tokens; 62 exceed 1024, and 33 recall answers fall past
+    1024 and are truncated in training.
 - [ ] Stage 3 baseline: the current v6 set (no long rows) from `runs/v6-td-1024/best.pt`,
       15,000 steps at `--seq 1024`, `runs/v6/chat-baseline/` in this worktree. A reference for
       what the long rows add.
