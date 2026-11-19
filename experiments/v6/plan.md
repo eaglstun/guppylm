@@ -51,7 +51,17 @@ for byte. Three goals:
       a lateral-line sense). Edits are pinned in `sources/dolphin_review_v1.json`
       (`dolphin.py review`). Use **`sources/dolphin_v1_reviewed.jsonl`**; the raw file and
       specs sit beside it.
-- [ ] Long conversations for 1024 tokens (see below).
+- [ ] Long conversations for 1024 tokens (`tools/aquarium/v6/long.py`, started 2026-11-19):
+      640 specs, 40 per training creature, 8 to 12 exchanges, 35% creature visitors. The
+      visitor (the Reader) gives a name in exchange 1 and a detail in exchange 2; two late
+      exchanges ask the creature to recall them. Recall questions are templated (the Reader
+      would not stay on the fact; provenance lists the templated turns) and the creature's
+      answer must contain the fact. Pilot 62000000: 727 tokens, recalls reach back about 460
+      and 520 tokens. Haiku agents in waves of 8, 20 ids each (`ids --part k/32`). Output
+      `data_aq/long/chat.jsonl`.
+- [ ] Stage 3 baseline: the current v6 set (no long rows) from `runs/v6-td-1024/best.pt`,
+      15,000 steps at `--seq 1024`, `runs/v6/chat-baseline/` in this worktree. A reference for
+      what the long rows add.
 - [ ] Model: 1024 positions, **retrained from scratch** (decided 2026-11-19).
   - [x] Stage 1, pretrain: done 2026-11-19, story_val 1.4136 (512-context `aq-pre`: 1.4127). Ran in the `exp/aquarium` worktree,
         `runs/v6-pre-1024/` (log `runs/v6-pre-1024.log`). Settings: `train_aq.py pretrain
