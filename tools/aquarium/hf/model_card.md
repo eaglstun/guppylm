@@ -9,6 +9,9 @@ tags:
   - tiny-llm
   - from-scratch
   - text-generation
+  - built-with-qwen
+datasets:
+  - postpostmodern/aquarium-chat
 pipeline_tag: text-generation
 ---
 
@@ -74,6 +77,17 @@ the last 432 prompt tokens so an 80-token reply fits.
    pool (15% of examples). Lowercase development loss fell from 3.276 to 1.812.
 
 Every chat stage kept a share of TinyStories windows so the fish could still tell a story.
+
+The chat data that survives is at [postpostmodern/aquarium-chat](https://huggingface.co/datasets/postpostmodern/aquarium-chat).
+The full v5.2 training set was lost; that dataset holds its sources and a sample of it.
+
+## Built with Qwen
+
+Some of the friends-and-family conversations in stages 3 to 5 were written by Qwen2.5-3B:
+1,572 of 3,157, about half of that subset. Qwen2.5-3B is licensed under the Qwen RESEARCH LICENSE
+AGREEMENT, Copyright (c) Alibaba Cloud. All Rights Reserved. Those rows are published
+separately in the dataset's `qwen25_research` config, under that license. The rest of the
+generated data came from Claude (mostly Haiku), Qwen3 models (Apache-2.0), and talkie-1930 (Apache-2.0).
 
 ## About these weights
 
