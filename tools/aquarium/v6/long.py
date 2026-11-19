@@ -200,6 +200,10 @@ def recall_line(spec, k):
     return None
 
 
+class ReaderStuck(Exception):
+    pass
+
+
 def reader_line(spec, turns):
     import urllib.request
     k = len(turns) // 2 + 1
@@ -233,7 +237,7 @@ def reader_line(spec, turns):
                 line = line.rstrip() + " " + say[0].upper() + say[1:] + "."
                 return line, f"{attempt}+detail"
             return line, attempt
-    sys.exit(f"Reader failed 16 times for {spec['id']} exchange {k} ({last})")
+    raise ReaderStuck(last)
 
 
 def creature_reject(text, spec, k):
@@ -339,7 +343,13 @@ def turn(a):
         finish(st, spec)
         print("DONE")
         return
-    line, tries = reader_line(spec, st["turns"])
+    try:
+        line, tries = reader_line(spec, st["turns"])
+    except ReaderStuck as e:
+        # Usually the reply invites the visitor to repeat a fact saved for a memory question.
+        print(f"REJECT the visitor could not answer without repeating something saved for later ({e}). "
+              "Rewrite your reply so it moves to a new subject and asks about something else.")
+        return
     st["turns"].append({"role": "user", "content": line})
     st["retries"].append(tries)
     save(st)
