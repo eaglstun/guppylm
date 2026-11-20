@@ -174,3 +174,24 @@ Own-name spelling (`runs/v6-long/samples/selfspell.py`, 60 sampled "hi! who are 
 model, held-out personas and names): baseline 36 correct / 14 misspelled / 10 no name; long 38 / 12 / 10.
 Mostly "tuppence" -> "tuppin/tuppleton/tuppot" and "zephyrine" -> "zephal". Shared by both models, so
 not caused by the long rows; it is copying rare held-out names out of the system prompt.
+
+## Guarded run (`runs/v6-guard/chat`, 2026-11-19)
+
+| run | dev | base | haiku | songs | family | historical | story |
+|---|---|---|---|---|---|---|---|
+| baseline | 1.832 | 1.682 | 2.037 | 2.104 | 1.540 | 2.106 | 2.033 |
+| long | 1.826 | 1.679 | 2.023 | 2.108 | 1.540 | 2.099 | 2.021 |
+| long + guard | 1.827 | 1.680 | 2.024 | 2.103 | 1.553 | 2.101 | 2.020 |
+
+Color recall (probe v2, 2–12 fillers): 0.30, 0.30, 0.34, 0.31, 0.29, 0.29; intervals overlap the
+unguarded long run (0.33–0.43) and sit above the baseline. Names 100%, margin ~22 flat.
+Own-name spelling 39 / 12 / 9 (same as the others).
+
+"do you remember my name?" after 1–5 fillers, 48 sampled replies each (`runs/v6-guard/remember_name.py`;
+the buckets are regex, so a few are misfiled): baseline names the visitor 16, introduces itself 29;
+long 44 / 4; guard 43 / 5. The quirk was the baseline's; the long conversations fixed it, and the
+earlier two-chat read had caught the long model on an unlucky sample. The guard does not change it.
+
+Candidate: `runs/v6-guard/chat/model/best.pt`. It is not measurably better than the unguarded long
+run (one seed each, so differences of this size are noise), but its data has no contradictory
+visitor names.
