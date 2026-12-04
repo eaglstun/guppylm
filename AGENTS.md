@@ -6,7 +6,7 @@ are not in the code and were expensive to learn. Keep it current when they chang
 ## What this repo is
 
 A fork of [arman-bd/guppylm](https://github.com/arman-bd/guppylm), a tiny fish-chat language
-model. The active work is **Aquarium**: an 8.9M-parameter, 18-creature roleplay model trained
+model. The active work is **Aquarium**: a 9.07M-parameter, 19-creature roleplay model (v6; 8.9M and 18 creatures through v5.2) trained
 in stages (TinyStories pretraining, `aq-td` warm-up, sea-creature chat). It runs in the
 browser at https://eaglstun.github.io/guppylm/.
 
