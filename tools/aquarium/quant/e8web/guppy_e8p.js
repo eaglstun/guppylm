@@ -1,6 +1,6 @@
 // Experimental direct-code Guppy runtime. Weights stay as 16-bit codes for
 // eight values; a 512 KiB table expands one code inside each matrix multiply.
-import { Guppy, Tokenizer } from './guppy.js';
+import { Guppy, Tokenizer } from '../../../../web/guppy.js';
 export { Tokenizer };
 
 function half(h) {

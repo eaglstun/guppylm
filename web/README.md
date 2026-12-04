@@ -88,12 +88,12 @@ they do not establish v5.1 or phone WebView speed.
 
 ## Experimental compressed reader: eight-weight codes
 
-`guppy_e8p.js` reads `model/guppy_e8.bin` (2,495,360 bytes) or
-`model/guppy_e8_g128.bin` (2,590,080 bytes) as 16-bit codes for eight-weight
+`tools/aquarium/quant/e8web/guppy_e8p.js` reads `guppy_e8.bin` (2,495,360 bytes) or
+`guppy_e8_g128.bin` (2,590,080 bytes) beside it as 16-bit codes for eight-weight
 chunks. It retains compressed weights in memory, using a 512 KiB lookup table
 and fast Hadamard transforms. The tracked binaries came from a v5
-noun-continuation experiment. The live page now loads the lowercase int8 file through
-`guppy.js`; this reader is a standalone experiment.
+noun-continuation experiment and are not served with the page; this reader is a
+standalone experiment.
 
 Run `node tools/aquarium/quant/bench_e8p_runtime.mjs` from the repository root
 to compare a compressed payload with an int8 export of the **same decoded
