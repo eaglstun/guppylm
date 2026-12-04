@@ -402,7 +402,7 @@ table, versus 8.73 MB for int8 weights/scales. With block Hadamard transforms, t
 code path took roughly 1.3–1.4× the int8 matrix-sweep time across two runs. This is not a
 full browser-generation benchmark.
 
-The standalone direct-code `web/guppy_e8p.js` runtime now reads a compact binary without
+The standalone direct-code `tools/aquarium/quant/e8web/guppy_e8p.js` (formerly `web/guppy_e8p.js`) runtime now reads a compact binary without
 expanding target matrices to int8. `export_e8p_web.py` produced 2,495,360-byte (per-row)
 and 2,590,080-byte (g128) binaries. A precomputed 512 KiB lookup table turns each 16-bit
 chunk code into eight small lattice coordinates; fast block-128 Hadamards rotate each

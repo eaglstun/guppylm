@@ -1,0 +1,4 @@
+{"note": "Long conversations dropped by hand at review (tools/aquarium/v6/long_review.py).",
+ "drop": [
+  {"id": 62000125, "why": "creature calls the visitor Tara by the wrong name, Kit, and the visitor plays along"}
+ ]}

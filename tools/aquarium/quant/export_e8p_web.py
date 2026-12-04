@@ -1,7 +1,7 @@
 """Export the clean E8-inspired payload into a browser-readable binary.
 
     .venv/bin/python tools/aquarium/quant/export_e8p_web.py \
-      runs/quant-e8p/generated-rot-gptq-tuned.pt web/model/guppy_e8.bin
+      runs/quant-e8p/generated-rot-gptq-tuned.pt tools/aquarium/quant/e8web/guppy_e8.bin
 
 The weight codes stay uint16. This file contains no expanded weight matrices.
 """

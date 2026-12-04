@@ -1,0 +1,12 @@
+{
+  "version": "6.0",
+  "checkpoint_sha256": "0bd43650858e9b3622713c3d6fbed8541241edddf2b68f5d602246dc01c4ffb7",
+  "model_sha256": "f2e53534d4da1de84be2675e06b4a3a2b5837d139937a06ac5f47dde2edd8e05",
+  "tokenizer_sha256": "29c79eb81aa9108b4f52fcd63e43a5e1d5aaefb0a5881b98a96e499c5fafc629",
+  "model_bytes": 9240980,
+  "format": "per-row int8",
+  "model_input_case": "lowercase",
+  "max_seq_len": 1024,
+  "training_steps": 14000,
+  "training_manifest_sha256": "a6a7459f383a52da270de15a3f62a7064ab03c52f49450d869685e5ec63be599"
+}

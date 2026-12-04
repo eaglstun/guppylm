@@ -61,7 +61,7 @@ The original GuppyLM is a tiny language model that pretends to be a fish named G
 
 The original model trains from scratch on 60K synthetic, single-turn conversations across 60 topics in about five minutes on a GPU. This fork also includes **Aquarium**: a similarly sized model pretrained on stories, then trained on multi-turn conversations with 19 aquatic personas (17 in training, two held out). The current release, **v6**, was retrained from scratch with a 1,024-token context and long conversations, so it can remember your name across a long chat. It runs in the [fork's browser demo](https://eaglstun.github.io/guppylm/), and its weights are on Hugging Face as [postpostmodern/aquarium-9M](https://huggingface.co/postpostmodern/aquarium-9M). Earlier checkpoints and experimental compression results remain documented below.
 
-The original notebooks and Hugging Face model remain linked below. On this branch, `web/model/` still holds the earlier v5.1 int8 weights. The v6 page source and release notes are on the [`dev` branch](https://github.com/eaglstun/guppylm/tree/dev) (`web/`, `experiments/v6/`), and the site is served from `gh-pages`. Training checkpoints and the full dialogue datasets are not committed.
+The original notebooks and Hugging Face model remain linked below. Aquarium v6's int8 browser weights are in `web/model/`, and its training notes and release checks are in `experiments/v6/`. The site is served from `gh-pages`. Training checkpoints are not committed; the v6 training set is the `v6` config of [postpostmodern/aquarium-chat](https://huggingface.co/datasets/postpostmodern/aquarium-chat).
 
 ---
 
@@ -124,7 +124,7 @@ Guppy:
 
 Aquarium v6 runs entirely in your browser: a 9.24 MB int8 model, a plain-JavaScript runtime, and a Web Worker. No server or API key handles inference. Pick one of 19 creatures and chat across turns. The [original Guppy browser demo](https://arman-bd.github.io/guppylm/) remains available upstream; it uses a separate ONNX/WebAssembly model.
 
-To serve this fork's browser build locally (this branch's `web/` is v5.1; check out `dev` for v6):
+To serve this fork's browser build locally:
 
 ```bash
 cd web
@@ -191,7 +191,7 @@ print(ds["train"][0])
 
 The published 60K dataset is useful for learning the training pipeline, but its original generator had less variety than its comments claimed. In a 60K generation, **19.4% of complete replies were unique**, and **77% of evaluation input/output pairs also appeared in training**. Many template details were filled once when the module loaded, then reused. This fork fixes per-sample filling, composes two templates for half the replies, and removes exact train duplicates from evaluation. These fixes raise unique complete replies to **42.6%** in the measured regeneration; they do not make the original model a general-purpose chatbot. See [MEMORIZATION_FIX.md](MEMORIZATION_FIX.md) for the measurements and limitations.
 
-Aquarium uses a different data path: TinyStories pretraining followed by generated multi-turn persona conversations, with varied names and unfamiliar nouns to teach copying. Its training tools are under `tools/aquarium/`. This branch's `web/` holds the v5.1 export and `dev` holds v6's, while regenerating a training run requires the separate story and dialogue data described in [EXPERIMENT.md](EXPERIMENT.md).
+Aquarium uses a different data path: TinyStories pretraining followed by generated multi-turn persona conversations, with varied names and unfamiliar nouns to teach copying. Its training tools are under `tools/aquarium/`. The exported v6 model is ready to use in `web/`, while regenerating a training run requires the separate story and dialogue data described in [EXPERIMENT.md](EXPERIMENT.md).
 
 The earlier v4 run added TinyDialogues and a first stage of ocean conversations, with a 20,000-dialogue training cap. Its exported int8 model's held-out persona loss was **2.0470**, compared with **2.0468** for its float checkpoint. V5.1 completed 15,000 chat fine-tuning steps with more noun-swap examples; its float checkpoint scored **2.0690** on the held-out persona set in the quantization study. v6 was retrained from scratch at 1,024 tokens on new data; its training and checks are in the [model card](https://huggingface.co/postpostmodern/aquarium-9M). These runs use different training data, so their losses are not a version ranking. Export details and parity checks are in [web/README.md](web/README.md).
 

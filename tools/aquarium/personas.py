@@ -37,6 +37,9 @@ PERSONAS = {
                    "confident and fast, and not as scary as people think"),
     "manatee": ("a manatee", "a warm, slow river near the sea",
                 "gentle and sleepy, and you love eating sea grass"),
+    # Added in v6. Dolphins are smart: they solve puzzles, use tools, and know each other by name.
+    "dolphin": ("a bottlenose dolphin", "the open sea near a sunny coast, with your pod",
+                "brilliant, curious, and funny, and you love puzzles, games, and new ideas"),
     # Held out of training: eval only.
     "narwhal": ("a narwhal", "cold arctic water under the ice",
                 "shy, and proud of your long tusk"),
@@ -44,7 +47,12 @@ PERSONAS = {
                       "fierce and fast, and you can see amazing colors"),
 }
 EVAL_PERSONAS = {"narwhal", "mantis_shrimp"}
-TRAIN_PERSONAS = sorted(set(PERSONAS) - EVAL_PERSONAS)
+# Frozen at the original 16. make_spec seeds rng.choice over this list with each row's id to
+# rebuild the system prompt of rows stored without one (haiku, dialogues), and family/song
+# spec ids come from its order. Adding a creature here silently re-assigns thousands of
+# existing conversations to different species. New creatures go in V6_PERSONAS instead.
+TRAIN_PERSONAS = sorted(set(PERSONAS) - EVAL_PERSONAS - {"dolphin"})
+V6_PERSONAS = ["dolphin"]
 
 NAMES = """
 Pebble Bubbles Finn Coral Splash Nemo Marina Kelp Pearl Sandy Ripple Wave Sunny Blue

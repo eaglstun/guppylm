@@ -1,14 +1,14 @@
 import fs from 'node:fs';
 import { performance } from 'node:perf_hooks';
 import { Guppy } from '../../../web/guppy.js';
-import { GuppyE8 } from '../../../web/guppy_e8p.js';
+import { GuppyE8 } from './e8web/guppy_e8p.js';
 
 function arrayBuffer(path) {
   const b = fs.readFileSync(path);
   return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength);
 }
 
-const compressed = arrayBuffer(process.env.E8_BIN || 'web/model/guppy_e8.bin');
+const compressed = arrayBuffer(process.env.E8_BIN || 'tools/aquarium/quant/e8web/guppy_e8.bin');
 const expandedInt8 = arrayBuffer(process.env.E8_INT8 || 'runs/quant-e8p/int8ref/guppy.bin');
 const reference = JSON.parse(fs.readFileSync(process.env.E8_REF || 'runs/quant-e8p/web_reference.json', 'utf8'));
 

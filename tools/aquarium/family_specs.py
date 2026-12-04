@@ -5,6 +5,7 @@
     python3 tools/aquarium/family_specs.py gen --model qwen2.5:3b --part 0/2 --out data_aq/family/out_qwen25-3b.jsonl
     python3 tools/aquarium/family_specs.py gen --model qwen3:1.7b --part 1/2 --out data_aq/family/out_qwen3-1.7b.jsonl
     python3 tools/aquarium/family_specs.py merge     # out_*.jsonl -> data_aq/family/chat.jsonl
+    python3 tools/aquarium/family_specs.py merge --to chat_v6.jsonl   # v6: Qwen3 only, chat.jsonl untouched
 
 Plain talk, no verse: the small models that couldn't rhyme (see song_specs.py) do fine here.
 """
@@ -127,10 +128,12 @@ def gen(a):
     print(f"{a.model}: {ok}/{len(rows)} valid in {el:.0f}s, {len(rows) / el * 60:.1f} convs/min, {toks / el:.0f} tok/s")
 
 
-def merge():
+def merge(to="chat.jsonl"):
     spec = {json.loads(l)["id"]: json.loads(l) for l in open(os.path.join(D, "specs.jsonl"))}
     rows, bad, seen = [], 0, set()
     for p in sorted(glob.glob(os.path.join(D, "out_*.jsonl"))):
+        if ".before-" in p:  # backups taken before extending a file
+            continue
         for line in open(p):
             d = json.loads(line)
             s = spec.get(d.get("id"))
@@ -140,10 +143,10 @@ def merge():
             seen.add(d["id"])
             rows.append({**{k: s[k] for k in ("id", "persona", "name", "user_kind", "partner", "thing", "system")},
                          "turns": d["turns"], "source": os.path.basename(p)})
-    with open(os.path.join(D, "chat.jsonl"), "w") as f:
+    with open(os.path.join(D, to), "w") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")
-    print(f"{len(rows):,} family chats -> chat.jsonl, {bad} rejected")
+    print(f"{len(rows):,} family chats -> {to}, {bad} rejected")
 
 
 if __name__ == "__main__":
@@ -153,6 +156,7 @@ if __name__ == "__main__":
     ap.add_argument("--out")
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--sample", type=int)
+    ap.add_argument("--to", default="chat.jsonl", help="merge output name inside data_aq/family")
     ap.add_argument("--part", help="k/n: every nth spec starting at k, to split the work between models")
     a = ap.parse_args()
-    {"specs": specs, "merge": merge}.get(a.cmd, lambda: gen(a))()
+    {"specs": specs, "merge": lambda: merge(a.to)}.get(a.cmd, lambda: gen(a))()

@@ -36,6 +36,38 @@ def token_shares(rows, tok, legacy, seq=512):
     return {k: {**v, "target_share": v["target_tokens"] / max(1, total)} for k, v in sorted(out.items())}
 
 
+# A visitor introducing themselves: "I'm Dev", "my name is Dr. Sarah", "call me Kit".
+SELF_INTRO = re.compile(r"\b(?:I'm|I am|[Mm]y name is|[Mm]y name's|[Cc]all me)\s+(?:Dr\.\s+)?[A-Z][a-z]+")
+OTHER_FACTS = ["color", "number", "friend"]
+
+
+def introduces(row):
+    return any(t["role"] == "user" and SELF_INTRO.search(t["content"]) for t in row["turns"])
+
+
+def remembered_guarded(legacy, row, rng):
+    """legacy.remembered, but a visitor who already said their name is never handed a second
+    one: the memory fact becomes a color, number, or friend instead. The rng draws match
+    legacy.remembered for rows the guard does not touch."""
+    kind = rng.choice(["name", "color", "number", "friend"])
+    if kind == "name" and introduces(row):
+        kind = rng.choice(OTHER_FACTS)
+    return legacy.remembered(row, rng, kind=kind)
+
+
+def asked_name_guarded(legacy, row, rng):
+    """legacy.asked_name with the same guard on its optional stated name."""
+    options = legacy.SELFNAME_POOL.get(row.get("persona"))
+    if not options:
+        return row
+    if rng.random() < 1 / 3:
+        row = legacy.remembered(row, rng, kind=rng.choice(OTHER_FACTS) if introduces(row) else "name")
+    t = rng.choice(options)
+    turns = [dict(x) for x in row["turns"]]
+    return {**row, "turns": turns + [{"role": "user", "content": t["question"]},
+                                     {"role": "assistant", "content": t["answer"].replace("{V}", row["name"])}]}
+
+
 def rows_digest(rows):
     return digest(rows)
 
@@ -69,7 +101,12 @@ def main():
                     help="Train-only jsonl file or directory in the data_aq row format (repeatable).")
     ap.add_argument("--frozen-eval", type=Path,
                     help="Earlier contract directory whose contract and eval-split rows must be identical.")
+    ap.add_argument("--family", default="family/chat.jsonl",
+                    help="Family file inside --data. v6 uses family/chat_v6.jsonl (Qwen3 only).")
     ap.add_argument("--seq", type=int, default=512, help="Sequence length for token-share accounting.")
+    ap.add_argument("--visitor-name-guard", action="store_true",
+                    help="v6: memory/selfname copies never give a visitor who already introduced "
+                         "themselves a second name (v5.2 did, e.g. 'My name is Sunnyford. Hi, I'm Dev').")
     a = ap.parse_args()
     if a.cap < 1 or not 0 <= a.copy_share <= .1:
         ap.error("cap must be positive; bounded copy share must be in [0, .1]")
@@ -81,7 +118,7 @@ def main():
     legacy.SELFNAME_POOL.update(legacy.load_selfname_pool())
     sources = [(a.data / "dialogues.jsonl", "base")]
     sources += [(p, "haiku") for p in sorted((a.data / "haiku").glob("out_*.jsonl"))]
-    sources += [(a.data / s / "chat.jsonl", s) for s in ("songs", "family")]
+    sources += [(a.data / "songs" / "chat.jsonl", "songs"), (a.data / a.family, "family")]
     inputs, rejected, rows = {}, [], []
     for path, source in sources:
         rs, bad = read_source(path, source)
@@ -150,6 +187,7 @@ def main():
                          + [Path(__file__).with_name("rewrites") / n for n in curation_config.get("rewrites", [])]},
                 "cap": a.cap, "contract_sha256": digest(contract), "curation": curation_config,
                 "extra_sources": sorted(extra_report),
+                **({"visitor_name_guard": True} if a.visitor_name_guard else {}),
                 "warning": "New development split was exposed to historical v5/v5.1 training. Not a locked test."}
     eval_rows = {"development": development, "historical": historical, "compression_development": compression_dev}
     frozen = check_frozen_eval(a.frozen_eval, eval_rows, contract) if a.frozen_eval else None
@@ -183,8 +221,10 @@ def main():
         train = list(base)
         ops = [("rename", 2, legacy.renamed, base),
                ("noun", noun_copies, legacy.noun_swapped, [r for r in base if r.get("thing")]),
-               ("memory", 1, lambda r, g: legacy.remembered(legacy.renamed(r, g), g), base),
-               ("selfname", 1, lambda r, g: legacy.asked_name(legacy.renamed(r, g), g), base)]
+               ("memory", 1, (lambda r, g: remembered_guarded(legacy, legacy.renamed(r, g), g)) if a.visitor_name_guard
+                else (lambda r, g: legacy.remembered(legacy.renamed(r, g), g)), base),
+               ("selfname", 1, (lambda r, g: asked_name_guarded(legacy, legacy.renamed(r, g), g)) if a.visitor_name_guard
+                else (lambda r, g: legacy.asked_name(legacy.renamed(r, g), g)), base)]
         for kind, copies, fn, parents in ops:
             # Independent streams keep memory/name rows identical between A and B.
             prng = random.Random(digest([a.seed, kind]))

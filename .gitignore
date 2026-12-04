@@ -11,8 +11,8 @@ runs/
 # ── Allow web/ assets for GitHub Pages ──────────────────────
 !docs/*.onnx
 !docs/*.json
-!web/model/guppy_e8.bin
-!web/model/guppy_e8_g128.bin
+!tools/aquarium/quant/e8web/guppy_e8.bin
+!tools/aquarium/quant/e8web/guppy_e8_g128.bin
 
 # ── Python ──────────────────────────────────────────────────
 venv/
