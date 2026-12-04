@@ -132,7 +132,10 @@ version. The plan and status live in `experiments/v6/plan.md`.
   parented on the previous gh-pages commit, so the push was a fast-forward: `git commit-tree
   <rev>:web -p origin/gh-pages`, then push that commit to `refs/heads/gh-pages`.
 - Model: `runs/v6-guard/chat/model/best.pt` in the rebuild worktree (step 14,000, sha256
-  `0bd43650…`). It is the **only copy** of the v6 float weights; `runs/` is gitignored. Back it up.
+  `0bd43650…`). Backed up 2026-12-03, with `final.pt`, the exact training set
+  (`contract-v6-lowercase`) and the init chain (`v6-pre-1024`, `v6-td-1024`), to iCloud Drive
+  `Aquarium backups/v6.0/` (`SHA256SUMS` inside). Time Machine is not a backup here: its last
+  run was 2026-09-24, and it skips `~/Documents/backups`.
 - Release checks live in `experiments/v6/release/` (parity, int8 cost, read sheet, context
   window, Python/JS `fit_chat` agreement). Long chats keep the system prompt and drop whole old
   exchanges, in both `web/guppy.js` and the HF `chat.py`.
