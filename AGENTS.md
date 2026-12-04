@@ -60,7 +60,8 @@ What survived:
   `guppy.js` token for token.
 - Dataset: [postpostmodern/aquarium-chat](https://huggingface.co/datasets/postpostmodern/aquarium-chat).
   Source corpora plus training-library samples. Built by
-  `tools/aquarium/export_hf_dataset.py OUT --ref dev`. It is **not** the full v5.2 set yet.
+  `tools/aquarium/export_hf_dataset.py OUT --ref dev`. Its v5.2 configs are samples (the full
+  v5.2 set was lost); its `v6` config is the complete v6 training set.
 - The default local HF token ("Macbook") is read-only. The stored "Macbook Write" token
   publishes; the user approved using it for these repos. Read it with
   `huggingface_hub.utils.get_stored_tokens()["Macbook Write"]` and pass it per call. Do not
@@ -141,7 +142,11 @@ version. The plan and status live in `experiments/v6/plan.md`.
   exchanges, in both `web/guppy.js` and the HF `chat.py`.
 - On Hugging Face since commit `9285c791`, tag `v6.0`: the real float weights, built with
   `export_hf.py web/model OUT --float <best.pt>` into `runs/v6-release/hf/`. The v6 training
-  set is not published.
+  set is the `v6` config of aquarium-chat (dataset commit `3785c8b9`), built with
+  `export_hf_dataset.py OUT --ref dev --v6 runs/v6-guard/contract-v6-lowercase`, run from the
+  exp/aquarium worktree because it reads `data_aq/` from the working directory. It refuses to
+  build if any v6 reply repeats a Qwen2.5-3B one. Rebuilding `model.safetensors` changes its
+  bytes (header key order) but not its tensors; don't re-upload it for that.
 
 ## Goal: 1024-token context (done in v6)
 
