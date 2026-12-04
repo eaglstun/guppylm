@@ -8,8 +8,8 @@ Qwen2.5-3B family rows replaced by Qwen3-1.7B ones, plus a dolphin and long conv
 set is here in full as the `v6` config: every row the v6 release trained on.
 
 Code: [eaglstun/guppylm](https://github.com/eaglstun/guppylm). The generators and builders are
-in `tools/aquarium/`, and the v6 plan and release checks in `experiments/v6/`, on the
-[`dev` branch](https://github.com/eaglstun/guppylm/tree/dev).
+in [`tools/aquarium/`](https://github.com/eaglstun/guppylm/tree/main/tools/aquarium), and the v6 plan and release checks in
+[`experiments/v6/`](https://github.com/eaglstun/guppylm/tree/main/experiments/v6).
 
 **The v5.2 configs are not the complete v5.2 training set.** The full 131,618-row lowercase training set for
 v5.2 was deleted along with a temporary working directory. What remains is listed below:
