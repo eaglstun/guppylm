@@ -27,7 +27,7 @@ This is the model behind the [live Aquarium page](https://eaglstun.github.io/gup
 runs it in a browser Web Worker with plain JavaScript. It grew out of
 [GuppyLM](https://github.com/arman-bd/guppylm) by arman-bd and uses the same small
 transformer at a longer context. The code, training tools, and v6 release notes are at
-[eaglstun/guppylm](https://github.com/eaglstun/guppylm) (`dev` branch).
+[eaglstun/guppylm](https://github.com/eaglstun/guppylm).
 
 ## Quick start
 
