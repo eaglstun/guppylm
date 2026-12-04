@@ -217,4 +217,5 @@ Context window (`fitChat`, `window.mjs` -> `window.json`): the browser keeps the
 and drops whole old exchanges down to 75% of the 944-token room, with a monotonic `skip` in the
 worker. Over the 14 of 30 turns past the window: 2,101 prefill tokens vs 13,216 for the old
 left-trim, which also lost the system prompt on all 14. Chrome: 1.5–3 s per ordinary turn,
-~17 s on the two drop turns. The HF `chat.py` still left-trims.
+~17 s on the two drop turns. The HF `chat.py` has the same rule (`fit_chat`); `fit_cases.mjs` + `fit_check.py` check
+the two give identical ids on 121 cases.

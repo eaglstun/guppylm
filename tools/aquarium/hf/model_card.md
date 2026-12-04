@@ -63,8 +63,9 @@ what do your clicks tell you, echo?<|im_end|>
 
 The system template and all 19 creatures (species, habitat, traits) are in `personas.json`.
 `narwhal` and `mantis_shrimp` were held out of chat training as unseen personas. Sample with
-temperature 0.7 and top-k 40, and stop at `<|im_end|>` or after 80 tokens. The browser keeps
-the last 944 prompt tokens so an 80-token reply fits.
+temperature 0.7 and top-k 40, and stop at `<|im_end|>` or after 80 tokens. Chats longer than
+944 prompt tokens (1,024 minus the reply) keep the system prompt and drop the oldest
+exchanges; `fit_chat` in `chat.py` does this the same way the browser does.
 
 ## Training
 

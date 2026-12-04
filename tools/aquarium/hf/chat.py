@@ -98,10 +98,42 @@ def prompt_ids(tok, system, turns):
     return ids + [IM_START] + tok.encode("assistant\n").ids
 
 
+def fit_chat(tok, system, turns, room, skip=0, low=None):
+    """Prompt ids for a chat that may not fit in `room` tokens; returns (ids, skip).
+
+    The system prompt always stays; the oldest turns go whole, so the kept history starts on
+    a user turn. Once anything has to go, enough goes to get under `low` (75% of room), and
+    `skip`, the number of turns already dropped, never moves backwards: pass the returned
+    value back in on the next turn. A single turn too long to fit keeps the system prompt and
+    the end of that turn. Same rules as fitChat in the browser's guppy.js."""
+    low = int(room * 0.75) if low is None else low
+    nl = tok.encode("\n").ids
+    head = [IM_START] + tok.encode("system\n" + system.lower()).ids + [IM_END] + nl
+    open_ = [IM_START] + tok.encode("assistant\n").ids
+    segs = [[IM_START] + tok.encode(t["role"] + "\n").ids + tok.encode(t["content"].lower()).ids + [IM_END] + nl
+            for t in turns]
+
+    def size(s):
+        return len(head) + len(open_) + sum(len(g) for g in segs[s:])
+
+    last = len(turns) - 1
+    skip = max(0, min(skip, last))
+    if skip < last and size(skip) > room:
+        skip += 1
+        while skip < last and (turns[skip]["role"] != "user" or size(skip) > low):
+            skip += 1
+    ids = head + [i for g in segs[skip:] for i in g] + open_
+    if len(ids) > room:
+        ids = head + ids[len(ids) - (room - len(head)):]
+    return ids, skip
+
+
 @torch.no_grad()
-def reply(model, tok, system, turns, max_new=80, temperature=0.7, top_k=40):
+def reply(model, tok, system, turns, max_new=80, temperature=0.7, top_k=40, skip=0):
+    """Sample the fish's next line. `skip` is fit_chat's turn count for long chats."""
     room = model.config["max_seq_len"] - max_new
-    idx = torch.tensor([prompt_ids(tok, system, turns)[-room:]])
+    ids, _ = fit_chat(tok, system, turns, room, skip)
+    idx = torch.tensor([ids])
     new = []
     for _ in range(max_new):
         logits = model(idx)[0, -1]
@@ -135,14 +167,15 @@ def main():
     p = P["personas"][a.creature]
     system = P["template"].format(name=a.name, species=p["species"], habitat=p["habitat"], traits=p["traits"])
     print(f"[{system}]\n(ctrl-d to leave)\n")
-    turns = []
+    turns, skip, room = [], 0, model.config["max_seq_len"] - 80
     while True:
         try:
             user = input("you> ")
         except EOFError:
             break
         turns.append({"role": "user", "content": user})
-        r = reply(model, tok, system, turns, temperature=a.temperature)
+        skip = fit_chat(tok, system, turns, room, skip)[1]
+        r = reply(model, tok, system, turns, temperature=a.temperature, skip=skip)
         turns.append({"role": "assistant", "content": r})
         print(f"{a.name.lower()}> {r}")
 
