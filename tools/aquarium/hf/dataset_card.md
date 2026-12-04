@@ -1,8 +1,11 @@
 # Aquarium chat data
 
 Synthetic conversations with sea creatures, written to teach an 8.9M-parameter model to play
-a fish. This is the training data behind [postpostmodern/aquarium-9M](https://huggingface.co/postpostmodern/aquarium-9M)
-and the [live Aquarium page](https://eaglstun.github.io/guppylm/), as far as it survives.
+a fish. This is the training data behind Aquarium v5.2 (tag `v5.2-lowercase-600` of
+[postpostmodern/aquarium-9M](https://huggingface.co/postpostmodern/aquarium-9M)), as far as it survives.
+The current model, v6, was trained on a new set built from the same source corpora, with the
+Qwen2.5-3B family rows replaced by Qwen3-1.7B ones, plus a dolphin and long conversations. That
+set is not published here yet.
 
 **This is not the complete v5.2 training set.** The full 131,618-row lowercase training set for
 v5.2 was deleted along with a temporary working directory. What remains is listed below:
