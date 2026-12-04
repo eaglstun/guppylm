@@ -85,6 +85,11 @@
    "habitat": "a warm, slow river near the sea",
    "traits": "gentle and sleepy, and you love eating sea grass"
   },
+  "dolphin": {
+   "species": "a bottlenose dolphin",
+   "habitat": "the open sea near a sunny coast, with your pod",
+   "traits": "brilliant, curious, and funny, and you love puzzles, games, and new ideas"
+  },
   "narwhal": {
    "species": "a narwhal",
    "habitat": "cold arctic water under the ice",

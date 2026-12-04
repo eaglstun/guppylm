@@ -1,10 +1,12 @@
 """Build the Hugging Face folder for an Aquarium release from its browser int8 file.
 
-    python3 tools/aquarium/export_hf.py SRC OUT
+    python3 tools/aquarium/export_hf.py SRC OUT [--float CKPT]
 
 SRC holds the files the live page serves (guppy.bin, tokenizer.json, personas.json,
-release.json). The v5.2 float checkpoint no longer exists, so the published float weights
-are the int8 rows times their per-row scales: the same numbers the browser computes with.
+release.json). With --float, model.safetensors holds that training checkpoint's weights
+(v6 on); its SHA-256 must match release.json's checkpoint_sha256. Without it, the weights
+are the int8 rows times their per-row scales, the same numbers the browser computes with
+(v5.2, whose float checkpoint was lost).
 Writes model.safetensors, config.json, tokenizer.json, personas.json, release.json,
 web/guppy.bin, chat.py, and README.md (from hf/model_card.md).
 """
@@ -50,12 +52,18 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("src")
     ap.add_argument("out")
+    ap.add_argument("--float", dest="float_ckpt", help="publish this checkpoint's float weights")
     a = ap.parse_args()
     release = json.load(open(os.path.join(a.src, "release.json")))
     for f, key in (("guppy.bin", "model_sha256"), ("tokenizer.json", "tokenizer_sha256")):
         assert sha(os.path.join(a.src, f)) == release[key], f"{f} does not match release.json"
 
     config, sd = read_bin(os.path.join(a.src, "guppy.bin"))
+    if a.float_ckpt:
+        assert sha(a.float_ckpt) == release["checkpoint_sha256"], "checkpoint does not match release.json"
+        ck = torch.load(a.float_ckpt, map_location="cpu", weights_only=False)
+        assert ck["config"] == config, "checkpoint config differs from guppy.bin"
+        sd = {k: v.float().contiguous() for k, v in ck["model"].items() if k != "lm_head.weight"}
     sys.path.insert(0, os.path.join(HERE, "hf"))
     from chat import Aquarium  # noqa: E402
     Aquarium(config).load_state_dict(sd)  # strict: every tensor present and shaped right

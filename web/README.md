@@ -1,37 +1,46 @@
 # Aquarium in the browser
 
-The [live Aquarium page](https://eaglstun.github.io/guppylm/) runs the 8.9M-parameter
-**Aquarium v5.2 lowercase** fish in a Web Worker. The 9,042,320-byte (9.04 MB)
-model uses conventional per-row int8 weights. Inference stays in the browser.
+The [live Aquarium page](https://eaglstun.github.io/guppylm/) runs the 9.1M-parameter
+**Aquarium v6** fish in a Web Worker. The 9,240,980-byte (9.24 MB) model uses
+conventional per-row int8 weights. Inference stays in the browser.
 
-## Current model: lowercase continuation
+## Current model: v6, 1,024-token context
 
-This is the completed 600-step lowercase continuation of vocabulary-A, using
-131,618 lowercase dialogue rows and a small lowercase TinyStories replay pool.
-It retains reviewed examples from earlier experiments. User messages remain as
-typed on screen; a copy of system and conversation history is lowercased for the
-model. The fish is playful and imperfect; this release makes no general quality
-claim over earlier checkpoints. See [training and conversation samples](../experiments/v52/lowercase-screen.md).
+v6 was retrained from scratch with 1,024 positions: TinyStories pretraining, the
+`aq-td` warm-up, then 15,000 chat steps (the release is the step-14,000 `best.pt`
+of `runs/v6-guard/chat`). Its data is new and every generator allows release: none of
+the research-licensed Qwen2.5-3B family rows that v5 to v5.2 used. It adds a 19th creature (the dolphin) and 588 long conversations
+whose late questions ask for the visitor's name or something said hundreds of
+tokens earlier. See [the v6 plan](../experiments/v6/plan.md) for the data and probe
+results, and the [read sheet](../experiments/v6/release/read.md) for sampled chats.
 
-[release.json](model/release.json) records the exact checkpoint, model and tokenizer
-hashes. Six browser-runtime checks matched the int8-rounded Python checkpoint's
-prompt tokenization and 24 greedy output tokens per prompt, with maximum initial
-logit difference 0.0000151. A Node-adapted worker check over local HTTP verified
-loading, inference, lowercase output for the test prompt, and unchanged visitor
-text. No interactive browser was available for this release check; phone timing
-has not been measured.
+Long chats now keep the last 944 tokens (1,024 minus an 80-token reply), up from
+432. The model recalls names across that span; recall of other details (a color, an
+object) is weak. Visitor text stays as typed on screen; the model reads a lowercase copy.
+
+[release.json](model/release.json) records the checkpoint, model and tokenizer hashes.
+Eight browser-runtime checks ([parity.json](../experiments/v6/release/parity.json))
+match the int8-rounded Python checkpoint's tokenization and greedy output token for
+token, including a 685-token conversation that uses positions past 512; maximum
+initial logit difference 0.0000148. In Node on an M4 Max, decoding takes 5 ms per
+token with a short prompt and 9 ms near the full window; prefilling a full 935-token
+window takes about 4.4 s. Phone timing has not been measured.
 
 ```sh
-python3 tools/aquarium/export_web.py runs/v52/lowercase-screen/model/final.pt \
-  --tokenizer runs/v52/contract-lowercase-v1-reviewed/data/tokenizer.json --out web/model
-cd web
-python3 -m http.server 8765
+python3 tools/aquarium/export_web.py runs/v6-guard/chat/model/best.pt \
+  --tokenizer runs/v6-release/tokenizer.json --out web/model
+node experiments/v6/release/verify.mjs   # after experiments/v6/release/reference.py
+cd web && python3 -m http.server 8765
 ```
 
-The published site is served from the `gh-pages` branch. The previous d4 decoder
-and its published v5.1 binary remain available there for rollback; the new worker
-loads `guppy.bin?v=5.2-lowercase-600`. Runtime and worker URLs are also versioned.
-The source lives in `dev` and PR #5; publishing the site does not merge that PR.
+The published site is served from the `gh-pages` branch. The worker loads
+`guppy.bin?v=6.0`; runtime and worker URLs are versioned too.
+
+## Previous release: v5.2 lowercase
+
+v5.2 was a 600-step lowercase continuation at 512 tokens, trained on 131,618 rows
+that included Qwen2.5-3B family conversations. Its float checkpoint was lost; the
+int8 file (`1be18da5…`) is on Hugging Face as tag `v5.2-lowercase-600`.
 
 ## Previous release: v5.1
 

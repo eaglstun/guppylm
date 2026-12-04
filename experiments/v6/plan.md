@@ -195,3 +195,20 @@ earlier two-chat read had caught the long model on an unlucky sample. The guard 
 Candidate: `runs/v6-guard/chat/model/best.pt`. It is not measurably better than the unguarded long
 run (one seed each, so differences of this size are noise), but its data has no contradictory
 visitor names.
+
+## Release prep (2026-12-03)
+
+Version `6.0`: `runs/v6-guard/chat/model/best.pt` (step 14,000, `0bd43650…`), exported with
+`export_web.py` to `web/model/guppy.bin` (`f2e53534…`, 9,240,980 bytes, `pos_emb` 1024 rows).
+Everything is in `experiments/v6/release/`:
+
+- `reference.py` + `verify.mjs` -> `parity.json`: 8 cases, including the dolphin, a held-out
+  narwhal and a 685-token conversation; greedy tokens identical, max logit error 1.5e-5.
+- `int8_cost.py`: dev loss 1.8265 float, 1.8269 int8.
+- `read.mjs` -> `read.md`: one sampled chat per room plus two long memory chats. Names recalled
+  at ~600 tokens; the umbrella color was not.
+- `dolphin-art.txt`: recipe for `web/art/room-dolphin.webp`.
+
+Page: 19 rooms, dolphin "Echo", version strings `6.0`, footer and `web/README.md` rewritten.
+Hugging Face: `export_hf.py --float` publishes the real float weights; the card is rewritten
+for v6. Built locally to `runs/v6-release/hf/`; nothing published.

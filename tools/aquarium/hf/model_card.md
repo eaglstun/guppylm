@@ -9,17 +9,19 @@ tags:
   - tiny-llm
   - from-scratch
   - text-generation
-  - built-with-qwen
 datasets:
   - postpostmodern/aquarium-chat
 pipeline_tag: text-generation
 ---
 
-# Aquarium v5.2 (lowercase)
+# Aquarium v6
 
-An 8.9M-parameter language model that plays a sea creature: a guppy, an octopus, a narwhal,
-or one of 15 others. Give it a name and talk to it through the glass. It answers in short
+A 9.1M-parameter language model that plays a sea creature: a guppy, an octopus, a dolphin,
+or one of 16 others. Give it a name and talk to it through the glass. It answers in short
 lowercase sentences, it drifts, and it makes things up. That is the point.
+
+v6 was retrained from scratch with a 1,024-token context, twice v5.2's, on new data with long
+conversations, so it can remember your name from the start of a long chat.
 
 This is the model behind the [live Aquarium page](https://eaglstun.github.io/guppylm/), which
 runs it in a browser Web Worker with plain JavaScript. It grew out of
@@ -31,7 +33,7 @@ transformer at a longer context.
 ```sh
 pip install torch tokenizers safetensors huggingface_hub
 hf download postpostmodern/aquarium-9M --local-dir aquarium-9M
-python aquarium-9M/chat.py --creature octopus --name Inky
+python aquarium-9M/chat.py --creature dolphin --name Echo
 ```
 
 `chat.py` is the whole thing in about 150 lines: the model, the prompt format, and the sampler.
@@ -40,82 +42,93 @@ python aquarium-9M/chat.py --creature octopus --name Inky
 
 |                |                                                                                                                                       |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Parameters     | 8,873,472                                                                                                                             |
+| Parameters     | 9,070,080                                                                                                                             |
 | Architecture   | Decoder-only transformer: 6 layers, 6 heads, d_model 384, ReLU FFN 768, pre-LayerNorm, learned positions, tied input/output embedding |
-| Context        | 512 tokens                                                                                                                            |
-| Tokenizer      | Byte-level BPE, 4,096 tokens (`tokenizer.json`)                                                                                       |
+| Context        | 1,024 tokens                                                                                                                          |
+| Tokenizer      | Byte-level BPE, 4,096 tokens (`tokenizer.json`, unchanged from v5)                                                                    |
 | Special tokens | `0` pad, `1` `<\|im_start\|>`, `2` `<\|im_end\|>`                                                                                     |
 
 ## Prompt format
 
-ChatML-style turns. **Lowercase the system prompt and every turn before encoding.** The last
-training stage used only lowercase text.
+ChatML-style turns. **Lowercase the system prompt and every turn before encoding.** All chat
+training data was lowercase.
 
 ```
 <|im_start|>system
-you are pebble, a guppy who lives in a home aquarium with a castle, a filter, and gravel. you are curious, excitable, and always hungry.<|im_end|>
+you are echo, a bottlenose dolphin who lives in the open sea near a sunny coast, with your pod. you are brilliant, curious, and funny, and you love puzzles, games, and new ideas.<|im_end|>
 <|im_start|>user
-hello pebble, what are you doing?<|im_end|>
+what do your clicks tell you, echo?<|im_end|>
 <|im_start|>assistant
 ```
 
-The system template and all 18 creatures (species, habitat, traits) are in `personas.json`.
+The system template and all 19 creatures (species, habitat, traits) are in `personas.json`.
 `narwhal` and `mantis_shrimp` were held out of chat training as unseen personas. Sample with
 temperature 0.7 and top-k 40, and stop at `<|im_end|>` or after 80 tokens. The browser keeps
-the last 432 prompt tokens so an 80-token reply fits.
+the last 944 prompt tokens so an 80-token reply fits.
 
 ## Training
 
-1. **Pretraining** on TinyStoriesV2-GPT4.
+All three stages ran at sequence length 1,024.
+
+1. **Pretraining** on TinyStoriesV2-GPT4: 15,000 steps, batch 16 (the same token budget as
+   v5's 512-token pretraining).
 2. **Conversation warm-up**: 2,000 steps on TinyDialogues and synthetic ocean conversations.
-3. **Sea-creature chat**: 15,000 steps of persona chat with songs, family scenes, name and
-   noun-copy augmentation, and memory examples (this stage produced v5.1).
-4. **v5.2 data revision**: reviewed, curated conversations, including screened exchanges
-   with a 1930-styled visitor model and examples of excitement and urgency.
-5. **Lowercase continuation (this release)**: 600 steps, learning rate 5e-5, batch 32,
-   sequence 512, on 131,618 lowercased dialogue rows plus a lowercased TinyStories replay
-   pool (15% of examples). Lowercase development loss fell from 3.276 to 1.812.
+3. **Sea-creature chat**: up to 15,000 steps, batch 32, learning rate 2e-4, on 133,847 lowercase
+   dialogue rows, with TinyStories windows as 15% of examples. This release is the step-14,000
+   checkpoint, the lowest development loss (1.8265).
 
-Every chat stage kept a share of TinyStories windows so the fish could still tell a story.
+The chat rows rebuild the v5.2 data recipe (curation, a 1930-styled visitor, uppercase and
+context variants, revisions) with these changes:
 
-The chat data that survives is at [postpostmodern/aquarium-chat](https://huggingface.co/datasets/postpostmodern/aquarium-chat).
-The full v5.2 training set was lost; that dataset holds its sources and a sample of it.
+- **Long conversations**: 588 chats of 8 to 12 exchanges, written by Claude Haiku, where the
+  visitor gives a name and a detail early and asks for them near the end. Most recall answers sit
+  more than 432 tokens after the fact, out of reach of the 512-token model.
+- **A dolphin**, the 19th creature: 160 conversations with a visiting professor.
+- **Family conversations** written only by Qwen3-1.7B. v5 to v5.2 used Qwen2.5-3B for half of
+  them; none of those rows are in v6.
+- **No conflicting visitor names**: memory examples no longer give a visitor a second name
+  when they have already introduced themselves.
 
-## Built with Qwen
+The visitor side of the long and dolphin conversations was written by
+The Reader In Cultural Theory, a local Qwen2.5-7B fine-tune (Apache-2.0). The rest of the
+generated data came from Claude (mostly Haiku), Qwen3 models via Ollama (Apache-2.0), and
+talkie-1930 (Apache-2.0).
 
-Some of the friends-and-family conversations in stages 3 to 5 were written by Qwen2.5-3B:
-1,572 of 3,157, about half of that subset. Qwen2.5-3B is licensed under the Qwen RESEARCH LICENSE
-AGREEMENT, Copyright (c) Alibaba Cloud. All Rights Reserved. Those rows are published
-separately in the dataset's `qwen25_research` config, under that license. The rest of the
-generated data came from Claude (mostly Haiku), Qwen3 models (Apache-2.0), and talkie-1930 (Apache-2.0).
+The v6 training set is not published yet. [postpostmodern/aquarium-chat](https://huggingface.co/datasets/postpostmodern/aquarium-chat)
+holds the v5.2 sources and samples.
 
-## About these weights
+## What the long context buys
 
-**The float weights are rebuilt from the deployed int8 file.** The original float checkpoint
-of this release was lost. `model.safetensors` holds the per-row int8 weights multiplied by
-their float32 scales (biases and LayerNorms were never quantized), which are exactly the
-numbers the browser computes with. They differ from the lost checkpoint only by int8 rounding.
+A forced-choice probe on held-out personas, with the fact told early and filler turns between:
 
-`web/guppy.bin` is the 9.04 MB browser file, byte for byte. `release.json` records its
-SHA-256 (`1be18da5…`), the tokenizer's (`29c79eb8…`), and the lost float checkpoint's
-(`78b074f3…`) for provenance.
+- **Names**: recalled 100% of the time out to about 850 tokens back, with a flat margin.
+- **Other details** (a color): about 30% against 12.5% chance. Better than the same recipe
+  trained without long conversations (about 18%), but far from reliable.
+
+One seed per run, so differences of a few points are noise.
 
 ## Limitations
 
 - It is a toy. It has no knowledge of the world beyond a children's-story vocabulary and its tank.
-- It loses track of things within a few turns, contradicts itself, and invents explanations.
+- It remembers your name, but usually not the other things you told it, and it contradicts itself.
+- It sometimes misspells its own name, especially rare held-out names.
 - It speaks English and only lowercase. Mixed-case input works poorly unless you lowercase it.
-- The v5.2 lowercase run was judged by reading sampled conversations, not by a benchmark.
-  No claim of general improvement over earlier versions is made.
+- It was judged by reading sampled conversations and by small probes, not by a benchmark.
 
 ## Files
 
 | File                | What it is                                                          |
 | ------------------- | ------------------------------------------------------------------- |
-| `model.safetensors` | Float32 weights (rebuilt from int8, see above)                      |
+| `model.safetensors` | Float32 weights of the release checkpoint                           |
 | `config.json`       | Architecture                                                        |
 | `tokenizer.json`    | BPE tokenizer (`tokenizers` format)                                 |
-| `personas.json`     | System template and the 18 creatures                                |
+| `personas.json`     | System template and the 19 creatures                                |
 | `chat.py`           | Standalone model, prompt builder, and REPL                          |
 | `web/guppy.bin`     | The browser's int8 file: JSON header, int8 rows, float32 row scales |
 | `release.json`      | Version and SHA-256 hashes                                          |
+
+`web/guppy.bin` rounds the matrices and embeddings to int8 with one float32 scale per row. On
+the development split that costs 0.0004 nats (1.8265 float, 1.8269 int8), but greedy replies
+from `chat.py` and from the browser can differ where two tokens are nearly tied.
+
+The previous release is at tag `v5.2-lowercase-600`.

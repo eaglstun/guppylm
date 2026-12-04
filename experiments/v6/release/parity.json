@@ -1,0 +1,72 @@
+{
+  "binary_sha256": "f2e53534d4da1de84be2675e06b4a3a2b5837d139937a06ac5f47dde2edd8e05",
+  "checkpoint_sha256": "0bd43650858e9b3622713c3d6fbed8541241edddf2b68f5d602246dc01c4ffb7",
+  "max_prompt_tokens": 685,
+  "cases": [
+    {
+      "prompt": "Hi little fish!",
+      "turns": 1,
+      "prompt_tokens": 66,
+      "greedy_tokens": 28,
+      "max_logit_error": 0.0000095367431640625,
+      "response": "hello! i am pebble, the guppy. i am curious and excitable, so i am always hungry."
+    },
+    {
+      "prompt": "LOOK! I MADE A BRIDGE!",
+      "turns": 1,
+      "prompt_tokens": 70,
+      "greedy_tokens": 31,
+      "max_logit_error": 0.00000858306884765625,
+      "response": "a bridge? is that like a big rock that goes on top of the water? i have never seen one. do you see the castle too?"
+    },
+    {
+      "prompt": "Imagine a snail wearing a tiny hat.",
+      "turns": 1,
+      "prompt_tokens": 72,
+      "greedy_tokens": 32,
+      "max_logit_error": 0.000011444091796875,
+      "response": "a snail? i am pebble, a guppy in a home aquarium with a castle, a filter, and gravel."
+    },
+    {
+      "prompt": "Hello Élodie 🐟 — 你好!",
+      "turns": 1,
+      "prompt_tokens": 86,
+      "greedy_tokens": 32,
+      "max_logit_error": 0.00001430511474609375,
+      "response": "oh hello there! i am pebble the guppy. i live in a home tank with a castle and gravel. do you have a castle"
+    },
+    {
+      "prompt": "My toy crab is named Clover. What is it named?",
+      "turns": 1,
+      "prompt_tokens": 74,
+      "greedy_tokens": 27,
+      "max_logit_error": 0.000014781951904296875,
+      "response": "it is a small, round thing that lives in the castle. it is soft and warm, and it makes me feel happy."
+    },
+    {
+      "prompt": "What do your clicks tell you, Echo?",
+      "turns": 1,
+      "prompt_tokens": 86,
+      "greedy_tokens": 32,
+      "max_logit_error": 0.00000762939453125,
+      "response": "the clicks are my favorite, professor. i click my tail and count them three times, and i try to be"
+    },
+    {
+      "prompt": "What is it like swimming under the ice, Quilliam?",
+      "turns": 1,
+      "prompt_tokens": 74,
+      "greedy_tokens": 32,
+      "max_logit_error": 0.000011444091796875,
+      "response": "i am quilliam, a narwhal in a warm, slow river. i like to swim in the warm water, and "
+    },
+    {
+      "prompt": "The waves in the dark are different than the ones on the surface. They move slow and wide, not choppy and sharp.",
+      "turns": 17,
+      "prompt_tokens": 685,
+      "greedy_tokens": 21,
+      "max_logit_error": 0.00001430511474609375,
+      "response": "the waves are different, but they are kind. i am glad you are safe with me."
+    }
+  ],
+  "passed": true
+}

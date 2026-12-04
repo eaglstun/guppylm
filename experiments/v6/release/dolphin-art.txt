@@ -1,0 +1,4 @@
+room-dolphin.webp: Z-Image Turbo 1.0 (q8p) via draw-things-cli, 1024x1024, 8 steps, cfg 1.0, seed 22, cwebp -q 80 -resize 360 360.
+
+Prompt:
+Ink and watercolor children's book illustration, square. The inside of a small dollhouse room seen straight on, three walls and a floor drawn in perspective like a box. The walls have sea-green wallpaper with a pattern of little pale yellow seashells and swirls. The floor is sand with a few small bubbles. A cute grey bottlenose dolphin with a friendly smile leans over a little round wooden table, nudging a jigsaw puzzle piece into place with its beak; a half-finished puzzle of a sun over the sea lies on the table. Bold uneven ink outlines, soft watercolor washes, gentle paper texture, whimsical and cozy.
