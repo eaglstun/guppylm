@@ -10,6 +10,28 @@ export function lowercaseChat(system, turns) {
     turns: turns.map(t => ({ ...t, content: t.content.toLowerCase() })) };
 }
 
+// Fit a chat into `room` prompt tokens without losing who the fish is. The system prompt always
+// stays; the oldest turns go whole, so the kept history starts on a visitor turn. Once anything
+// has to go, enough goes to get under `low`, and `skip` (turns already dropped; pass back the
+// returned value next turn) never moves backwards. The kept prefix then stays put for several
+// turns, so prefill reuses the KV cache instead of re-reading the whole window every turn.
+// A single turn too long to fit keeps the system prompt and the end of that turn.
+export function fitChat(tok, system, turns, room, skip = 0, low = Math.floor(room * 0.75)) {
+  const nl = tok.encode("\n");
+  const head = [IM_START, ...tok.encode("system\n" + system), IM_END, ...nl];
+  const open = [IM_START, ...tok.encode("assistant\n")];
+  const segs = turns.map(t => [IM_START, ...tok.encode(t.role + "\n"), ...tok.encode(t.content), IM_END, ...nl]);
+  const size = s => head.length + open.length + segs.slice(s).reduce((n, g) => n + g.length, 0);
+  const last = turns.length - 1;
+  skip = Math.max(0, Math.min(skip, last));
+  if (skip < last && size(skip) > room) {
+    do skip++; while (skip < last && (turns[skip].role !== "user" || size(skip) > low));
+  }
+  let ids = [...head, ...segs.slice(skip).flat(), ...open];
+  if (ids.length > room) ids = [...head, ...ids.slice(ids.length - (room - head.length))];
+  return { ids, skip };
+}
+
 // ---- tokenizer: byte-level BPE, read from the Hugging Face tokenizer.json ----
 
 function bytesToUnicode() {
