@@ -16,8 +16,8 @@ browser at https://eaglstun.github.io/guppylm/.
 | ------------------ | -------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | `dev`              | none of its own                        | Integration line: v5.2 tooling (`tools/aquarium/v52/`), `experiments/v52/`, tests              |
 | `exp/aquarium`     | `~/Documents/dev/guppylm-exp-aquarium` | Original Aquarium work, quant studies, Talkie experiments, HF export tools, **and `data_aq/`** |
-| `rebuild/v52-data` | `~/Documents/dev/guppylm-rebuild-v52`  | Rebuilding the lost v5.2 training set (see below)                                              |
-| `gh-pages`         | `~/Documents/dev/guppylm`              | The live site: `git subtree split --prefix web` output                                         |
+| `rebuild/v52-data` | `~/Documents/dev/guppylm-rebuild-v52`  | v6: data, training, release tooling (`experiments/v6/`), and the `web/` source the site serves |
+| `gh-pages`         | `~/Documents/dev/guppylm`              | The live site (v6.0). See "v6.0 release" below for how it is published                        |
 
 `dev` and `exp/aquarium` have diverged. Merging them conflicts in `web/`, `QUANTIZATION.md`, and
 `tools/aquarium/quant/`. Copy individual files across rather than merging casually.
@@ -43,8 +43,8 @@ copying out of `runs/`.
 
 What survived:
 
-- `gh-pages:model/guppy.bin`: the deployed v5.2 per-row int8 weights. `release.json` holds
-  its hashes.
+- `gh-pages` commit `4e86f4e`, `model/guppy.bin`: the v5.2 per-row int8 weights. `release.json`
+  holds its hashes.
 - `dev:experiments/v52/training-library/`: deterministic samples of all seven v5.2 training
   sets, the 15 carry-forward conversations, and `index.json`. The index records each set's
   hash, recipe, init/tokenizer/dev/historical hashes, and per-source row counts. These are
@@ -125,7 +125,20 @@ rewrite, or screen training rows.
 The user chose to stop reproducing v5.2 byte for byte. Instead, build new data and bump the
 version. The plan and status live in `experiments/v6/plan.md`.
 
-## Goal: 1024-token context
+## v6.0 release (2026-12-03)
+
+- Live on gh-pages since `ddc0ff6`. The commit's tree is `rebuild/v52-data:web` (`678dbf4`),
+  parented on the previous gh-pages commit, so the push was a fast-forward: `git commit-tree
+  <rev>:web -p origin/gh-pages`, then push that commit to `refs/heads/gh-pages`.
+- Model: `runs/v6-guard/chat/model/best.pt` in the rebuild worktree (step 14,000, sha256
+  `0bd43650…`). It is the **only copy** of the v6 float weights; `runs/` is gitignored. Back it up.
+- Release checks live in `experiments/v6/release/` (parity, int8 cost, read sheet, context
+  window, Python/JS `fit_chat` agreement). Long chats keep the system prompt and drop whole old
+  exchanges, in both `web/guppy.js` and the HF `chat.py`.
+- Hugging Face is still v5.2. `runs/v6-release/hf/` holds the v6 upload, built with
+  `export_hf.py web/model OUT --float <best.pt>`. The v6 training set is not published.
+
+## Goal: 1024-token context (done in v6)
 
 The user wants the context raised from 512 to 1024 tokens. The model uses learned absolute
 positions (`pos_emb`, 512 rows), so this changes the model and its training, not just a
@@ -139,6 +152,10 @@ setting. All of the following need to change together:
 At 512, the v5.2 release set truncated 140 `base` rows. Plan the rebuilt data so those rows fit.
 
 ## Working conventions
+
+- The shell is zsh. `$var:x` is a history modifier (`$b:web`, `$C:refs` silently mangle), and a
+  string variable holding a command does not word-split. Brace variables (`${b}:web`) and use
+  arrays for commands (`PY=(uv run …); $PY script.py`).
 
 - Commits on `exp/*` and `rebuild/*` branches along the way are fine. Push only when asked.
 - The user cares most about the fish's wonder and character. Treat scores as evidence, not
