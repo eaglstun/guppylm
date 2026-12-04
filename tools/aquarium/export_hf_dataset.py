@@ -1,6 +1,6 @@
 """Build the Hugging Face dataset folder for the Aquarium fish.
 
-    python3 tools/aquarium/export_hf_dataset.py OUT [--ref dev]
+    python3 tools/aquarium/export_hf_dataset.py OUT [--ref dev] [--v6 CONTRACT_DIR]
 
 Run from the repo root. Reads the source chat corpora in data_aq/ and the v5.2 training
 library from git (experiments/v52/training-library on --ref). Writes one folder per config
@@ -10,6 +10,11 @@ The full 131,618-row v5.2 training set was lost; the library holds deterministic
 of it and of six earlier v5.2 training sets. Rows written by Qwen2.5-3B (Qwen Research
 License), and rows derived from them, are moved out of every other config into
 qwen25_research.
+
+--v6 adds the v6 training set as config `v6`: train (train_A.json, exactly what the release
+trained on), development and historical, from a contract directory such as
+runs/v6-guard/contract-v6-lowercase. v6 has no Qwen2.5-3B rows; the export checks that no
+assistant turn equals a Qwen2.5-3B reply and stops if one does.
 """
 
 import argparse
@@ -78,6 +83,19 @@ def write(out, config, split, rows):
 
 
 LIBRARY_CONFIGS = {"v52_library", "v52_release_sample", "carry_forward", "qwen25_research"}
+V6_CORE = ["uid", "id", "parent_id", "group_id", "source", "augmentation", "persona", "name", "user_kind",
+           "partner", "topic", "split", "system", "turns"]
+
+
+def v6_row(r):
+    """v6 contract row: the core columns, with per-row provenance (origin, curation,
+    case transform, review notes) kept in a `meta` JSON string."""
+    r = relative(r)
+    row = {k: r.get(k) for k in V6_CORE}
+    row["id"] = None if row["id"] is None else str(row["id"])
+    row["turns"] = [{"role": t["role"], "content": t["content"]} for t in r["turns"]]
+    row["meta"] = json.dumps({k: v for k, v in r.items() if k not in V6_CORE}, ensure_ascii=False, sort_keys=True)
+    return row
 
 
 def card_header(data):
@@ -86,15 +104,16 @@ def card_header(data):
     lines = ["---", "license: other", "license_name: mit-and-qwen-research",
              "license_link: https://huggingface.co/datasets/postpostmodern/aquarium-chat/blob/main/LICENSE-QWEN", "language:", "- en", "pretty_name: Aquarium chat data",
              "task_categories:", "- text-generation", "tags:", "- synthetic", "- roleplay",
-             "- character", "- fish", "- tiny-llm", "size_categories:", "- 10K<n<100K", "configs:"]
+             "- character", "- fish", "- tiny-llm", "size_categories:",
+             "- 100K<n<1M" if os.path.isdir(os.path.join(data, "v6")) else "- 10K<n<100K", "configs:"]
     for cfg in sorted(os.listdir(data)):
         lines += [f"- config_name: {cfg}", "  data_files:"]
         for split in sorted(os.listdir(os.path.join(data, cfg))):
             lines += [f"  - split: {split[:-6]}", f"    path: data/{cfg}/{split}"]
     lines.append("dataset_info:")
-    for cfg in sorted(LIBRARY_CONFIGS):
+    for cfg in sorted(LIBRARY_CONFIGS | ({"v6"} & set(os.listdir(data)))):
         lines += [f"- config_name: {cfg}", "  features:"]
-        for k in CORE + ["meta"]:
+        for k in (V6_CORE if cfg == "v6" else CORE) + ["meta"]:
             if k == "runs":
                 lines += ["  - name: runs", "    sequence: string"]
             elif k == "turns":
@@ -109,6 +128,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
     ap.add_argument("--ref", default="dev")
+    ap.add_argument("--v6", help="v6 contract directory (train_A.json, development.json, historical.json)")
     a = ap.parse_args()
     if os.path.exists(a.out):
         shutil.rmtree(a.out)
@@ -153,6 +173,15 @@ def main():
         rows = [json.loads(line) for line in git_bytes(a.ref, f"{LIB}/carry-forward-{view}.jsonl").decode().splitlines() if line]
         write(a.out, "carry_forward", view, [library_row(r) for r in rows if not is_qwen(r)])
         write(a.out, "qwen25_research", f"carry_forward_{view}", [library_row(r) for r in rows if is_qwen(r)])
+
+    if a.v6:
+        qreplies = {t["content"].lower() for r in qwen25 for t in r["turns"] if t["role"] == "assistant"}
+        for split, name in (("train", "train_A"), ("development", "development"), ("historical", "historical")):
+            with open(os.path.join(a.v6, f"{name}.json")) as f:
+                rows = json.load(f)["rows"]
+            bad = [r["uid"] for r in rows for t in r["turns"] if t["role"] == "assistant" and t["content"].lower() in qreplies]
+            assert not bad, f"v6 {split}: {len(bad)} rows repeat a Qwen2.5-3B reply, e.g. {bad[:3]}"
+            write(a.out, "v6", split, [v6_row(r) for r in rows])
 
     with open(os.path.join(HERE, "hf", "dataset_card.md")) as f:
         body = f.read()

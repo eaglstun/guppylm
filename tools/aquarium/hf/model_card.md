@@ -26,7 +26,8 @@ conversations, so it can remember your name from the start of a long chat.
 This is the model behind the [live Aquarium page](https://eaglstun.github.io/guppylm/), which
 runs it in a browser Web Worker with plain JavaScript. It grew out of
 [GuppyLM](https://github.com/arman-bd/guppylm) by arman-bd and uses the same small
-transformer at a longer context.
+transformer at a longer context. The code, training tools, and v6 release notes are at
+[eaglstun/guppylm](https://github.com/eaglstun/guppylm) (`dev` branch).
 
 ## Quick start
 
@@ -95,8 +96,9 @@ The Reader In Cultural Theory, a local Qwen2.5-7B fine-tune (Apache-2.0). The re
 generated data came from Claude (mostly Haiku), Qwen3 models via Ollama (Apache-2.0), and
 talkie-1930 (Apache-2.0).
 
-The v6 training set is not published yet. [postpostmodern/aquarium-chat](https://huggingface.co/datasets/postpostmodern/aquarium-chat)
-holds the v5.2 sources and samples.
+The complete v6 training set is the `v6` config of
+[postpostmodern/aquarium-chat](https://huggingface.co/datasets/postpostmodern/aquarium-chat), which
+also holds the source corpora and the v5.2 samples.
 
 ## What the long context buys
 
