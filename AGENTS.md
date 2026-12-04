@@ -54,7 +54,8 @@ What survived:
 ## Hugging Face
 
 - Model: [postpostmodern/aquarium-9M](https://huggingface.co/postpostmodern/aquarium-9M).
-  v5.2 float weights rebuilt from the int8 file; tag `v5.2-lowercase-600`. Built by
+  `main` and tag `v6.0` are v6 (see below). Tag `v5.2-lowercase-600` is v5.2: float weights
+  rebuilt from the int8 file. Built by
   `tools/aquarium/export_hf.py` from the gh-pages files. Python greedy output matches
   `guppy.js` token for token.
 - Dataset: [postpostmodern/aquarium-chat](https://huggingface.co/datasets/postpostmodern/aquarium-chat).
@@ -135,8 +136,9 @@ version. The plan and status live in `experiments/v6/plan.md`.
 - Release checks live in `experiments/v6/release/` (parity, int8 cost, read sheet, context
   window, Python/JS `fit_chat` agreement). Long chats keep the system prompt and drop whole old
   exchanges, in both `web/guppy.js` and the HF `chat.py`.
-- Hugging Face is still v5.2. `runs/v6-release/hf/` holds the v6 upload, built with
-  `export_hf.py web/model OUT --float <best.pt>`. The v6 training set is not published.
+- On Hugging Face since commit `9285c791`, tag `v6.0`: the real float weights, built with
+  `export_hf.py web/model OUT --float <best.pt>` into `runs/v6-release/hf/`. The v6 training
+  set is not published.
 
 ## Goal: 1024-token context (done in v6)
 
