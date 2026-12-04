@@ -212,3 +212,9 @@ Everything is in `experiments/v6/release/`:
 Page: 19 rooms, dolphin "Echo", version strings `6.0`, footer and `web/README.md` rewritten.
 Hugging Face: `export_hf.py --float` publishes the real float weights; the card is rewritten
 for v6. Built locally to `runs/v6-release/hf/`; nothing published.
+
+Context window (`fitChat`, `window.mjs` -> `window.json`): the browser keeps the system prompt
+and drops whole old exchanges down to 75% of the 944-token room, with a monotonic `skip` in the
+worker. Over the 14 of 30 turns past the window: 2,101 prefill tokens vs 13,216 for the old
+left-trim, which also lost the system prompt on all 14. Chrome: 1.5–3 s per ordinary turn,
+~17 s on the two drop turns. The HF `chat.py` still left-trims.

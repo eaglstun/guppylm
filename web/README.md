@@ -14,8 +14,14 @@ whose late questions ask for the visitor's name or something said hundreds of
 tokens earlier. See [the v6 plan](../experiments/v6/plan.md) for the data and probe
 results, and the [read sheet](../experiments/v6/release/read.md) for sampled chats.
 
-Long chats now keep the last 944 tokens (1,024 minus an 80-token reply), up from
-432. The model recalls names across that span; recall of other details (a color, an
+Long chats now keep up to 944 prompt tokens (1,024 minus an 80-token reply), up from
+432. `fitChat` in `guppy.js` always keeps the system prompt and drops the oldest exchanges
+whole; when it has to drop, it drops down to about 708 tokens, so the next several turns
+reuse the KV cache instead of re-reading the window. Over a 30-exchange test chat
+([window.json](../experiments/v6/release/window.json)) that ran 2,101 prefill tokens past
+the window instead of 13,216, and the old left-trim had cut the system prompt from every
+one of those turns. In Chrome on an M4 Max, ordinary turns took 1.5–3 s and the turns that
+drop history about 17 s. The model recalls names across that span; recall of other details (a color, an
 object) is weak. Visitor text stays as typed on screen; the model reads a lowercase copy.
 
 [release.json](model/release.json) records the checkpoint, model and tokenizer hashes.
