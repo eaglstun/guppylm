@@ -39,6 +39,20 @@ python aquarium-9M/chat.py --creature dolphin --name Echo
 
 `chat.py` is the whole thing in about 150 lines: the model, the prompt format, and the sampler.
 
+### Ollama
+
+The same model is on Ollama as [postpostmodern/aquarium](https://ollama.com/postpostmodern/aquarium),
+with one tag per creature:
+
+```sh
+ollama run postpostmodern/aquarium            # Pebble the guppy
+ollama run postpostmodern/aquarium:octopus    # Juniper the octopus
+```
+
+It's packaged as a stock `gpt2` GGUF in F32. llama.cpp's GPT-2 uses GELU, so the ReLU FFN is
+folded in by scaling `ffn_up` up and `ffn_down` down by 1,000. Greedy replies match `chat.py`
+except where two tokens are nearly tied. Ollama can't lowercase what you type, so type in lowercase.
+
 ## Model
 
 |                |                                                                                                                                       |
