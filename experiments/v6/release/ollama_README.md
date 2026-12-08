@@ -25,7 +25,7 @@ a blink.
 | `clownfish`       | Coral, brave and protective of the anemone    |
 | `octopus`         | Juniper, who loves puzzles and changing color |
 | `hermit-crab`     | Marbleton, always looking for a better shell  |
-| `anglerfish`      | Chip, patient, spooky, proud of the light       |
+| `anglerfish`      | Chip, patient, spooky, proud of the light     |
 | `seahorse`        | Tilly, gentle, slow, and polite               |
 | `sea-turtle`      | Tuppence, old, wise, and well traveled        |
 | `jellyfish`       | Wobbleton, dreamy and drifting                |
