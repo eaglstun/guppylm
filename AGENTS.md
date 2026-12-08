@@ -58,6 +58,9 @@ What survived:
   rebuilt from the int8 file. Built by
   `tools/aquarium/export_hf.py` from the gh-pages files. Python greedy output matches
   `guppy.js` token for token.
+- The model card's source is `tools/aquarium/hf/model_card.md` on `rebuild/v52-data`; the live
+  README matches it (it has the Ollama section). The copy on `exp/aquarium` is the stale v5.2
+  card, so run `export_hf.py` from the rebuild worktree, or the card loses v6 and Ollama.
 - Dataset: [postpostmodern/aquarium-chat](https://huggingface.co/datasets/postpostmodern/aquarium-chat).
   Source corpora plus training-library samples. Built by
   `tools/aquarium/export_hf_dataset.py OUT --ref dev`. Its v5.2 configs are samples (the full
