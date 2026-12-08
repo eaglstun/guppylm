@@ -17,7 +17,7 @@ browser at https://eaglstun.github.io/guppylm/.
 | `dev`              | none of its own                        | Integration line: v5.2 tooling (`tools/aquarium/v52/`), `experiments/v52/`, tests              |
 | `exp/aquarium`     | `~/Documents/dev/guppylm-exp-aquarium` | Original Aquarium work, quant studies, Talkie experiments, HF export tools, **and `data_aq/`** |
 | `rebuild/v52-data` | `~/Documents/dev/guppylm-rebuild-v52`  | v6: data, training, release tooling (`experiments/v6/`), and the `web/` source the site serves |
-| `gh-pages`         | `~/Documents/dev/guppylm`              | The live site (v6.0). See "v6.0 release" below for how it is published                        |
+| `gh-pages`         | `~/Documents/dev/guppylm`              | The live site (v6.0). See "v6.0 release" below for how it is published                         |
 
 `dev` and `exp/aquarium` have diverged. Merging them conflicts in `web/`, `QUANTIZATION.md`, and
 `tools/aquarium/quant/`. Copy individual files across rather than merging casually.
@@ -66,6 +66,23 @@ What survived:
   publishes; the user approved using it for these repos. Read it with
   `huggingface_hub.utils.get_stored_tokens()["Macbook Write"]` and pass it per call. Do not
   switch the default login.
+
+## Ollama
+
+- [postpostmodern/aquarium](https://ollama.com/postpostmodern/aquarium), pushed 2026-12-07.
+  `:latest` is Pebble the guppy; one tag per creature (`:octopus`, `:hermit-crab`, …) carries
+  that creature's lowercased system prompt. All tags share one GGUF blob.
+- Built by `tools/aquarium/export_gguf.py runs/v6-release/hf OUT.gguf`, which writes a stock
+  `gpt2` GGUF. Aquarium's FFN is ReLU and llama.cpp's gpt2 graph hardcodes GELU, so the
+  exporter scales `ffn_up` by k=1000 and `ffn_down` by 1/k (GELU(kx)/k ≈ ReLU(x)). That
+  pushes `ffn_down` into F16 subnormals, so the file must stay F32. Don't quantize it.
+- Modelfiles are in `runs/v6-release/ollama/` in the rebuild worktree.
+  `experiments/v6/release/ollama_parity.py` compares greedy output with `chat.py`: 7/9
+  identical, and both splits are on near-tied logits (gaps 0.001 and 0.026; the GELU swap
+  moves logits about 0.0003).
+- Ollama templates can't lowercase, so users' capital letters reach the model as typed.
+- `ollama push` works with the default `~/.ollama/id_ed25519` key. The model page README is
+  edited on ollama.com; push does not send it.
 
 ## Licensing: Qwen2.5 rows in the family data
 
@@ -131,7 +148,7 @@ version. The plan and status live in `experiments/v6/plan.md`.
 
 - Live on gh-pages since `ddc0ff6`. The commit's tree is `rebuild/v52-data:web` (`678dbf4`),
   parented on the previous gh-pages commit, so the push was a fast-forward: `git commit-tree
-  <rev>:web -p origin/gh-pages`, then push that commit to `refs/heads/gh-pages`.
+<rev>:web -p origin/gh-pages`, then push that commit to `refs/heads/gh-pages`.
 - Model: `runs/v6-guard/chat/model/best.pt` in the rebuild worktree (step 14,000, sha256
   `0bd43650…`). Backed up 2026-12-03, with `final.pt`, the exact training set
   (`contract-v6-lowercase`) and the init chain (`v6-pre-1024`, `v6-td-1024`), to iCloud Drive
@@ -153,6 +170,7 @@ version. The plan and status live in `experiments/v6/plan.md`.
 The user wants the context raised from 512 to 1024 tokens. The model uses learned absolute
 positions (`pos_emb`, 512 rows), so this changes the model and its training, not just a
 setting. All of the following need to change together:
+
 - `config.max_seq_len`.
 - The trainers' `--seq`.
 - The web runtime's history window (`guppy.js` keeps `max_seq_len - maxNew`, currently 432
