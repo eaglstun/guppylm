@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aquarium</title>
+<meta name="description" content="Nineteen sea creatures share one tiny 9.1M-parameter model running entirely in your browser. Pick a room and say hello.">
+<link rel="canonical" href="https://eaglstun.github.io/guppylm/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Aquarium">
+<meta property="og:title" content="The Aquarium">
+<meta property="og:description" content="Nineteen sea creatures share one tiny 9.1M-parameter model running entirely in your browser. Pick a room and say hello.">
+<meta property="og:url" content="https://eaglstun.github.io/guppylm/">
+<meta property="og:image" content="https://eaglstun.github.io/guppylm/art/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A wooden sign reading The Aquarium over five watercolor rooms: a goldfish in an armchair watching TV, an octopus reading, a narwhal at a mirror, a seahorse watering a plant, and a hermit crab on a shelf.">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root {
     --bg: #fbf6ea; --paper: #fffdf6; --ink: #2a2622; --muted: #6f665c; --line: #2a2622;
@@ -176,19 +189,14 @@
   </section>
 
   <footer>
-    Aquarium v6 is a fork of <a href="https://github.com/arman-bd/guppylm">GuppyLM</a>,
-    retrained from scratch with a 1,024-token memory: first taught to talk on <a href="https://huggingface.co/datasets/roneneldan/TinyStories/blob/main/TinyStoriesV2-GPT4-train.txt">TinyStoriesV2-GPT4</a>,
-    then <a href="https://huggingface.co/datasets/styfeng/TinyDialogues">TinyDialogues</a> and ocean conversations,
-    and finally sea-creature chats written by Claude Haiku, local Ollama
+    Aquarium v6 is a fork of <a href="https://github.com/arman-bd/guppylm">GuppyLM</a>, retrained from scratch on
+    <a href="https://huggingface.co/datasets/roneneldan/TinyStories/blob/main/TinyStoriesV2-GPT4-train.txt">TinyStoriesV2-GPT4</a>,
+    <a href="https://huggingface.co/datasets/styfeng/TinyDialogues">TinyDialogues</a>, and sea-creature chats written by Claude Haiku,
     <a href="https://ollama.com/library/qwen3-coder:30b">qwen3-coder:30b</a>, and Qwen3-1.7B.
-    New in v6: a dolphin, and long conversations where the fish has to remember your name and what you told it
-    many turns ago. (The visitors in those were played by a local model called The Reader In Cultural Theory — yes, really.)
-    Everything the fish trained on is lowercase; your messages stay as typed on screen, and the fish reads a lowercase copy.
-    Under the hood: int8 weights with one float32 scale per row; biases and LayerNorms stay float32.
-    The whole model is 9,240,980 bytes (9.24 MB) and runs entirely in this tab — no server, no account, no conversation leaving your machine.
-    ☞ <a href="https://ai.ericeaglstun.com/practice/i-grew-a-language-model-in-a-fishbowl/">The full story: I grew a language model in a fishbowl</a>,
-    or peek inside with <a href="https://github.com/eaglstun/guppylm/blob/main/web/README.md">browser model details</a>
-    and <a href="https://github.com/eaglstun/guppylm/blob/main/QUANTIZATION.md">experiment notes</a>.
+    The whole 9.24 MB model runs in this tab: no server, no account, nothing leaves your machine.
+    ☞ <a href="https://ai.ericeaglstun.com/practice/i-grew-a-language-model-in-a-fishbowl/">The full story: I grew a language model in a fishbowl</a>
+    &middot; <a href="https://github.com/eaglstun/guppylm/blob/main/web/README.md">browser model details</a>
+    &middot; <a href="https://github.com/eaglstun/guppylm/blob/main/QUANTIZATION.md">experiment notes</a>
   </footer>
 </main>
 <script type="module">
