@@ -21,7 +21,10 @@ be herring letting out bubbles.
       20 noun copies are now gone. The 40 long rows came later and were checked only with
       `load_extra_sources` and the caps against the saved v6 splits. Expect about 1,000 rows from
       all 200. The full build chain has not been run.
-- [ ] Full build. `experiments/v6/build.sh` is unchanged; v7 needs
-      `--extra-source herring=experiments/v7/sources/herring_v1.jsonl` in its `prepare` step.
+- [x] Full build, 2026-12-25: `zsh experiments/v7/build.sh` -> `runs/v7/contract-v7-lowercase/`,
+      134,822 rows (v6: 133,847), `train_A.json` sha256 field `226c6eb0...`. All 200 herring
+      conversations survive as 1,000 rows (400 rename, 200 each base, memory, selfname), longest
+      644 tokens. Evaluation splits and contract identical to v6; 0 exact Qwen2.5 replies; all
+      lowercase. Other sources and creatures moved by at most 31 rows (caps reshuffle selection).
 - [ ] Stage 3 training, then read the conversations.
 - [ ] Before shipping: web `personas.json`, the page's creature list, room art, model cards.
