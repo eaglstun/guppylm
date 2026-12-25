@@ -26,5 +26,20 @@ be herring letting out bubbles.
       conversations survive as 1,000 rows (400 rename, 200 each base, memory, selfname), longest
       644 tokens. Evaluation splits and contract identical to v6; 0 exact Qwen2.5 replies; all
       lowercase. Other sources and creatures moved by at most 31 rows (caps reshuffle selection).
-- [ ] Stage 3 training, then read the conversations.
+- [x] Stage 3 training, 2026-12-25: 15,000 steps in 10,477 s, `runs/v7/chat/model/`. `best.pt` is
+      step 15,000. Loss, v7 best (step 15,000) vs shipped v6 (step 14,000): development 1.8247 vs
+      1.8265, base 1.6770 vs 1.6807, haiku 2.0213 vs 2.0214, songs 2.1076 vs 2.1008, family 1.5452
+      vs 1.5511, story 2.0160 vs 2.0072, historical 2.0993 vs 2.0946. No herring in any of these.
+- [x] Read the conversations (`talk.py`, `herring_check.py`; transcript `runs/v7/talk/talk.txt`).
+  - **The herring is not ready to ship.** It knows its name and sometimes its species (asked what
+    kind of fish it is, it says herring in 7 of 24 samples; v6 0 of 24), and it has good moments, but
+    many replies are broken, and it rarely explains the bubbles or the school. Once it called itself Nora, the
+    visitor's name.
+  - Likely cause, untested: 1,000 rows against about 8,000 for each original creature. The
+    dolphin has only 800 rows and reads more smoothly, so row count may not be the whole story.
+  - Older creatures: no ticking, navy or school talk leaked in. Bubble mentions 14 vs 7 for v6 in 456
+    replies, mostly ordinary ones (guppy's filter, dolphin); too few to call a change.
+  - Recall probe: name 100% at every distance shown for v7; color 44-65% vs 25-44% for v6. One run
+    each and wide intervals, so not a claimed improvement.
+- [ ] Decide how to strengthen the herring (more conversations, more weight, or both), then retrain.
 - [ ] Before shipping: web `personas.json`, the page's creature list, room art, model cards.
