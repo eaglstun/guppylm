@@ -41,5 +41,16 @@ be herring letting out bubbles.
     replies, mostly ordinary ones (guppy's filter, dolphin); too few to call a change.
   - Recall probe: name 100% at every distance shown for v7; color 44-65% vs 25-44% for v6. One run
     each and wide intervals, so not a claimed improvement.
-- [ ] Decide how to strengthen the herring (more conversations, more weight, or both), then retrain.
+- [x] Round 2 data, 2026-12-25. What differed from the dolphin was text, not rows: round 1 herring
+      replies averaged 15 words (dolphin 43), 96k assistant tokens against 335k, nearly all
+      one-off jokes, and only 25 distinct replies said "herring". Added 400 conversations (files `8_` to `a4_`,
+      about 28 words a reply) that answer plainly and restate the core facts in many wordings: who it is, the
+      school, the bubbles, plus daily life and visitors whose names and gifts it must recall.
+      Built with `R=runs/v7-r2 zsh experiments/v7/build.sh`: 136,833 rows, 3,000 herring, hash
+      `22245048...`; evaluation rows identical to round 1, other creatures moved by at most 30 rows.
+- [ ] Round 2 training: `train_r2.sh` -> `runs/v7-r2/chat/model/`. Two changes from round 1: the
+      data, and `--source-share herring=0.05` (rows are then drawn with replacement). If the result
+      changes, this run cannot say which one did it.
+- [ ] Read round 2. Some `herring_check.py` questions now appear in training, so also ask freshly
+      worded ones, in v6, round 1 and round 2.
 - [ ] Before shipping: web `personas.json`, the page's creature list, room art, model cards.
