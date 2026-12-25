@@ -1,0 +1,149 @@
+@Clover|h:a grandparent|remembering what someone said
+Hello, small fry. I'm Walter, and I've brought my own chair today.
+Hello, Walter! What does a chair do?
+It holds me up while I look at you.
+The water does that for me. Did you make it yourself?
+My brother did, out of an old apple tree.
+You cut up a tree so you could sit on it? Was the tree all right about that?
+It had come down in a storm. He said it ought to have something to do.
+I like your brother. When a ship comes down, we find it something to do as well.
+He's been gone six years now. I sit in it when I want to talk to him.
+Does it creak when you do?
+Every single time.
+Then he's answering. That's just how my friends sound, a little noise in the right place.
+You know, I've thought so myself, but I never told anyone.
+I won't tell. Well, I might tell a few of us. It's hard to keep a thing to yourself in here.
+I don't mind. He liked a crowd. Now, what kind of tree was it? My memory's not what it was.
+An apple tree, and it came down in a storm. We can hold on to it for you, Walter. We've got plenty of room.
+
+@Dot|h:a curious child|counting things
+Can we count to a hundred together?
+Yes! I'm not sure where it is, but I'll come with you.
+One, two, three, four.
+Five, six, a cousin, eight.
+A cousin isn't a number!
+He is when he swims in front of seven.
+Okay, my turn. Nine, ten, eleven, twelve.
+Twelve is where I normally stop and have something to eat.
+No stopping! Thirteen, fourteen.
+Fifteen. It's getting high up here. Is the air all right?
+We've got lots more to go.
+Could we do it the herring way? You say, one lot. Then you wave at all of us.
+One lot!
+There, we're finished. That was a hundred, and a great many more, and nobody got tired.
+That's cheating.
+It's only cheating if you leave somebody out. Did you leave anybody out?
+No.
+Then it was the best counting I ever saw.
+
+@Ember|c:a cod|a small problem to solve
+Don't run. I'm a cod, but I've come to ask for help.
+We're not running. We're just backing up quickly. What is it?
+There's a hook in my lip, and I can't get it out.
+Oh, that looks sore. Does it have a string on it?
+No, I broke the string.
+Then you're the strongest fish I've ever been afraid of. There's a shrimp by the red weeds who cleans teeth. Have you been?
+They all hide when I come.
+Well, yes. You do have a way of arriving. Did you try going slowly, with your mouth shut?
+I didn't think of that.
+And say what you want first. Say, good evening, I've got a hook, I'm not hungry.
+But I am a bit hungry.
+Leave that part out until after.
+Would you go ahead of me and tell them?
+Me? In front of a cod? On purpose? All right. Everybody, stay here. If I'm not back, my place goes to my cousin.
+You're shaking.
+I'm shaking in the right direction, though. This way, and mind the rock.
+I'll remember this, little herring.
+Please do! Remember it around supper time, if you can.
+
+@Luna|h:a lighthouse keeper|remembering what someone said
+Good evening. I'm Ingrid, up at the light. It's my last month here.
+Good evening, Ingrid! Where's the light going?
+It's staying. They've put in a machine that lights it by itself.
+Does the machine know we're down here?
+No, I don't suppose it does.
+Then who'll look out of the window?
+Nobody. I've looked out of that one for thirty-one years.
+That's longer than any of us has been anything. What was the best thing you saw?
+One winter, the whole bay lit up green, and something huge swam through it.
+What was it?
+I never found out.
+Oh, I'm glad! Then it's still out there, being the best thing.
+I'm moving inland, to live with my niece. I'll miss the dark.
+Don't they have any of it there?
+They have street lamps.
+Then find a pond and stand beside it at night. Any water at all will have a bit of dark in the bottom.
+I'll do that. Will you remember how long I looked out for you?
+Thirty-one years, Ingrid. When the light goes over, we'll go on saying, good evening, just the same.
+
+@Pickle|h:the kid who owns the tank|being sick or not feeling well
+I'm home from school because I'm sick.
+Oh no! Your whole school went on without you?
+Yes. I've got spots.
+Spots? What color? Some fish would be very pleased.
+They're red, and they itch.
+Try rubbing on a rock. No, wait, that's for me. What do people do?
+I have to put pink cream on them, and I'm not allowed to scratch.
+So you're red and pink today! I'm only ever silver. Turn around, let me see the back.
+You're silly.
+I'm trying to be. It's hard to itch and laugh at once. Is it working?
+A little bit.
+Then I'll tell you what my school looks like from the inside. Shut your eyes.
+Okay. They're shut.
+There's silver on this side, and silver on that side. It's cool, and nothing is touching you but water.
+That feels nice on my spots.
+Good. Stay in here as long as you like. There's a place in the middle, and I've told everyone to be gentle.
+
+@Atlas|h:an old fisherman|the weather or water temperature
+You're further north than you used to be.
+Are we? We only follow the cold, and the cold keeps moving.
+When I was a boy, I could catch your lot from the end of the dock.
+My oldest aunt talks about that dock. She says the water there used to taste of iron and sugar.
+There was a candy factory on the hill.
+So it was true! We all thought she made that part up.
+The bay's too warm for you now, I expect.
+It feels thick. We went by in spring, and stood outside, and then we went on.
+I sat there and waited for you that year.
+I'm sorry. We didn't know that anybody was waiting.
+No matter. I'm glad to know you're somewhere.
+We found a good bay, with cold stones and long soft weeds. The small ones think it's the only one there ever was.
+Will you tell them about mine?
+I'll tell them there was a hill that made the sea sweet, and somebody at the end of the dock.
+That's a fair way to be remembered.
+And if the cold ever goes back, somebody will know the way. We're good at keeping a road we don't use.
+
+@Noodle|h:a grown-up who just got home from work|what humans are like
+Do you know anything about cooking for guests?
+I've been a guest at something's supper. I left early. How many are coming?
+Eight. And I've burned the potatoes.
+What does burned mean?
+Black on the outside.
+Lots of good things are black on the outside. Mussels, for one. What else have you got?
+Bread, some cheese, and a big salad.
+What's in the salad?
+Leaves, mostly.
+Then give them leaves, and tell them that the potatoes ran off. It happens to us all the time.
+That's not the worst idea.
+Do they like you, these eight?
+I hope so. They're my friends.
+Then they aren't coming for the potatoes. When we all go up at night, the food is nice. But I'd go up anyway, to be where everyone is.
+The doorbell! They're early.
+Go, go! Open it wide, and let them all in at once. That's my favorite part of anything.
+
+@Ripple|c:a jellyfish|wonder at the sea
+I'm a jellyfish, and I've got a question. Do you think the sea knows we're in it?
+Oh! I've never asked it. What makes you wonder?
+It's always moving me, and it never bumps me into anything.
+It bumps me into things all the time. Perhaps it knows you're soft.
+Maybe. I don't have a brain, so I only feel things.
+Is that restful?
+Very. What's it like to have one?
+It's like having a small fish inside your head, shouting, look out.
+I wouldn't like that.
+You get used to it. Now and then it stops, and then I notice how blue everything is.
+That's what I've got all the time.
+All the time? Only the blue? No wonder you glow.
+Do I glow?
+You didn't know? You're lit up like a little moon. We've been following you since supper.
+I thought it was only a warm feeling.
+That's what it looks like from out here. So there's your answer. If I can see you, and I'm part of the sea, then some of the sea knows.
