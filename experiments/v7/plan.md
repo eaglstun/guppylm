@@ -110,4 +110,20 @@ be herring letting out bubbles.
     the herring has little of its own to fall back on. Untested idea for a round 5: many odd questions and
     human objects, answered through a few concrete herring things.
   - "Gip" as a name (herring, dolphin, narwhal) appears in no training row; the model makes it up. Round 3 did too.
+- [x] Round 5 data, 2026-12-26. Each original creature has about 1,800 rows about a human object ("a clock? i think
+      it is a box that...") and 1,400-2,200 replies that open that way (octopus, guppy, manatee counted). The
+      herring had 0 rows with an object and 175 such replies.
+  - `herring_things.py` composes 450 conversations from hand-written text in `sources/herring_things.txt` (76
+    objects), `herring_odd.txt` (odd questions, dreams, stories) and `herring_care.txt` (sympathy). They lean on a few
+    concrete herring things: moonlight on scales, the turn, Gerald, ticking, green lights in the sky.
+    Everything from round 4 is kept.
+  - 1,674 conversations offered, 1,646 survive as 8,262 rows of 142,050, hash `6410da6db473...`; 1,977 about an object.
+    Evaluation rows identical; other creatures moved by at most 30 rows. "I am a herring" in 1.0% of replies.
+  - A first build lost 160 conversations: the new text reused round 4's "what is my name?" wordings, and the builder allows
+    each visitor line 40 uses. New text needs its own wordings.
+  - No `fresh_check.py` final question or `unseen_check.py` question is in training. The new text avoids ladders,
+    letters and radios, but older herring text mentions radios and letters a little, and "what would you do with ...?" is now a
+    trained question form. Shadows and seals "behind you" are trained too, in other words.
+- [ ] Round 5 training: `train_r5.sh` -> `runs/v7-r5/chat/model/`, same settings as rounds 3 and 4.
+- [ ] Read round 5 with `fresh_check.py`, `matched_check.py`, `unseen_check.py`, `talk.py`.
 - [ ] Before shipping: web `personas.json`, the page's creature list, room art, model cards.
