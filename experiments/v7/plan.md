@@ -154,6 +154,21 @@ be herring letting out bubbles.
   - Replies that pick up a visitor's word: 43% -> 52% (others 56-63%). Phrasing shared with other creatures: about 20%,
     no higher than before (others 30-40%), so this round tests connectedness, not shared phrasing.
   - Risk: exact basic questions ("where do you live?") have only 1-4 answers each, as in round 3.
-- [ ] Round 6 training: `train_r6.sh` -> `runs/v7-r6/chat/model/`, same settings as rounds 3 to 5.
-- [ ] Read round 6 with the same checks plus `object_check.py`. If it does not clearly help, stop adding rounds and rethink.
+- [x] Round 6 training, 2026-12-26: `train_r6.sh` -> `runs/v7-r6/chat/model/`, same settings as rounds 3 to 5.
+      Best at step 15,000. Development 1.8297 (round 5 1.8347, v6 1.8265).
+- [x] Read round 6 (transcripts in `runs/v7-r6/talk/`). **Not ready to ship; better in places, not clearly better overall.**
+  - `fresh_check.py`, of 16, round 5 -> 6: species 1 -> 11, bubbles 10 -> 4, noise 9 -> 6, submarine 13 -> 11,
+    school 11 -> 14, turning 2 -> 8, whale 9 -> 10, recall name 10 -> 14, item 15 -> 14. Loose keyword matches.
+  - "I am a herring" in 37 of 144 replies, twice or more in 12 (round 5: 17, 3). The looping is back.
+  - Objects: 54 of 72 herring replies name the object asked about (round 5: 21), though only the toaster question was
+    trained word for word. Clock, umbrella and piano get real guesses; trombone and stapler still fall apart.
+  - Many replies still do not make sense ("the trick is the trick, and the trick is the trick"). It rarely explains the
+    bubbles or the ticking, which was the point of the character. No Gerald in any transcript.
+  - Older creatures: no herring or Gerald in 456 replies, 6 mention bubbles (round 5: 18), one "tick". Recall probe name
+    100%, color 48-56% from distance 2.
+  - v6, with no herring rows at all, gives smoother replies to the same questions as a herring
+    (`runs/v7-r5/talk/matched_v6.txt`), but does not know what a herring is. Read, not scored.
+- [ ] Proposed, not started: no round 7 of this recipe. Start from the finished v6 checkpoint and train briefly
+      (about 1,000 to 2,000 steps, checked every few hundred) on a small set of the best herring conversations mixed with
+      the existing creatures' rows. Untested. Risks: the herring may not stick, or older creatures may drift.
 - [ ] Before shipping: web `personas.json`, the page's creature list, room art, model cards.
