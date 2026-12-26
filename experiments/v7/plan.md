@@ -89,6 +89,25 @@ be herring letting out bubbles.
     Evaluation rows identical to round 3; other creatures moved by at most 35 rows.
   - None of the `fresh_check.py` final questions are in training. Several `matched_check.py` ones now are, so
     for the herring that check no longer measures unseen questions.
-- [ ] Round 4 training: `train_r4.sh` -> `runs/v7-r4/chat/model/`, same settings as round 3.
-- [ ] Read round 4 with `fresh_check.py`, `matched_check.py`, `talk.py`.
+- [x] Round 4 training, 2026-12-26: `train_r4.sh` -> `runs/v7-r4/chat/model/`, same settings as round 3.
+      Best at step 15,000. Development 1.8318 (round 3 1.8270, v6 1.8265).
+- [x] Read round 4 (transcripts in `runs/v7-r4/talk/`). **Still not ready to ship.**
+  - Everyday questions (`matched_check.py`) read much more clearly than round 3: home, food, friends, goodnight.
+    These are now trained questions, so this shows it learned them, not that it generalizes. "I had a bad
+    day" still goes wrong ("that is good, friend").
+  - Untrained questions (`fresh_check.py`) are about where they were, of 16, round 3 -> 4: species 9 -> 7,
+    bubbles 6 -> 5, noise 9 -> 9, submarine 12 -> 10, school 15 -> 14, turning 4 -> 8, whale 9 -> 9,
+    recall name 12 -> 12, item 14 -> 16. Loose keyword matches; many matching replies are still muddled.
+  - "I am a herring" in 26 of 144 replies, twice or more in 5 (round 3: 31, 8). Did not call itself Nora in
+    `talk.py`, the first round without it; that is one script with few samples.
+  - Plainer, and some of it bland: stories and dreams are thin.
+  - Older creatures: no school or herring talk in 456 replies; 9 mention bubbles, as in round 3.
+    Recall probe: name 100%, color 29% at distance 0 (round 3 the same), 48-54% beyond.
+  - `unseen_check.py` (new) asks the herring, manatee, octopus and guppy 8 untrained questions. The
+    older creatures often miss the question too, but fall back on their own world (den, castle, sea
+    grass) or guess at the object ("a radio? i think it is a box that talks"). The herring falls back on
+    "i am a herring" or loses the sentence. So part of the trouble is the model's size, and part is that
+    the herring has little of its own to fall back on. Untested idea for a round 5: many odd questions and
+    human objects, answered through a few concrete herring things.
+  - "Gip" as a name (herring, dolphin, narwhal) appears in no training row; the model makes it up. Round 3 did too.
 - [ ] Before shipping: web `personas.json`, the page's creature list, room art, model cards.
