@@ -48,9 +48,18 @@ be herring letting out bubbles.
       school, the bubbles, plus daily life and visitors whose names and gifts it must recall.
       Built with `R=runs/v7-r2 zsh experiments/v7/build.sh`: 136,833 rows, 3,000 herring, hash
       `22245048...`; evaluation rows identical to round 1, other creatures moved by at most 30 rows.
-- [ ] Round 2 training: `train_r2.sh` -> `runs/v7-r2/chat/model/`. Two changes from round 1: the
-      data, and `--source-share herring=0.05` (rows are then drawn with replacement). If the result
-      changes, this run cannot say which one did it.
-- [ ] Read round 2. Some `herring_check.py` questions now appear in training, so also ask freshly
-      worded ones, in v6, round 1 and round 2.
+- [x] Round 2 training, 2026-12-25: `train_r2.sh` -> `runs/v7-r2/chat/model/`, best at step 15,000.
+      Two changes from round 1: the data, and `--source-share herring=0.05` (rows drawn with
+      replacement), so this run cannot say which one caused what.
+      Development 1.8353 (round 1 1.8247, v6 1.8265), slightly worse in base, haiku and songs.
+- [x] Read round 2 (`fresh_check.py`, questions absent from training, 16 samples each; `talk.py`;
+      transcripts in `runs/v7-r2/talk/`). **Still not ready to ship.**
+  - Better: names its species 13 of 16 (round 1 3, v6 0); explains the noise 10 (2, 2), the bubbles
+    8 (3, 1). These are loose keyword matches; many matching replies are still muddled.
+  - Worse: it loops on "i am a herring". 78 of 144 replies say it and 37 say it twice or more
+    (round 1: 15 and 1). Sentences are still often broken, and it called itself Nora once more.
+  - Likely cause: 137 of the 837 new replies (16%) contain that phrase. The octopus, guppy and
+    turtle name themselves in 3 to 5% of theirs. The 5% share then repeated each row about 7 times.
+  - Older creatures: no herring, ticking or navy talk. Recall probe: name 100%, color 31-56%.
+- [ ] Round 3, if wanted: cut the phrase to about 4% of replies and drop the sampling share.
 - [ ] Before shipping: web `personas.json`, the page's creature list, room art, model cards.
