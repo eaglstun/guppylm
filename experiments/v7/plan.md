@@ -64,6 +64,17 @@ be herring letting out bubbles.
 - [x] Round 3 data, 2026-12-25: "I am a herring" cut from 137 to 24 of the 837 new replies, kept mainly
       where a visitor asks what it is. No other new text. Built with `R=runs/v7-r3 zsh experiments/v7/build.sh`:
       136,833 rows, 3,000 herring, hash `f7462a80...`; evaluation rows identical, others moved by at most 30.
-- [ ] Round 3 training: `train_r3.sh` -> `runs/v7-r3/chat/model/`, without `--source-share`.
-- [ ] Read round 3 with `fresh_check.py` and `talk.py`: looping, broken sentences, Nora, older creatures.
+- [x] Round 3 training, 2026-12-25: `train_r3.sh` -> `runs/v7-r3/chat/model/`, without `--source-share`.
+      Best at step 15,000. Development 1.8270 (v6 1.8265, round 1 1.8247, round 2 1.8353).
+- [x] Read round 3 (same questions and seeds as round 2; transcripts in `runs/v7-r3/talk/`).
+      **Still not ready to ship.**
+  - Looping mostly gone: 31 of 144 replies say "i am a herring", 8 say it twice or more (round 2: 78, 37).
+  - Some knowledge slipped, of 16, round 2 -> 3: species 13 -> 9, bubbles 8 -> 6, submarine 15 -> 12,
+    turning 9 -> 4, noise 10 -> 9. Loose keyword matches. Recall name 12, item 14.
+  - Sentences are still often broken, and it called itself Nora again (third round running).
+  - Older creatures: no herring, ticking or navy talk in 456 replies. Recall probe: name 100%, color 50-58%.
+  - Text per creature in training: the original 16 have about 1,620-1,790 conversations and 9,200-10,500
+    distinct replies each; herring 600 and 2,426; dolphin 160 and 1,270 (but 43 words a reply).
+    The dolphin reads better on less, so amount alone may not explain the broken sentences. Untested
+    idea: the herring text is too full of jokes and idiom; the older creatures use plainer sentences.
 - [ ] Before shipping: web `personas.json`, the page's creature list, room art, model cards.

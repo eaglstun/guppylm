@@ -1,5 +1,5 @@
 #!/bin/zsh
-# v7 stage 3, round 3: round 2 data with "I am a herring" cut from 137 of the 837 new replies to 26,
+# v7 stage 3, round 3: round 2 data with "I am a herring" cut from 137 of the 837 new replies to 24,
 # and no --source-share, so sampling is the same shuffled passes as v6 and round 1.
 # Run from the repository root. To continue an interrupted run:
 #   zsh experiments/v7/train_r3.sh --resume runs/v7-r3/chat/model/final.pt
