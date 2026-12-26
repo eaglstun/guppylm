@@ -168,7 +168,20 @@ be herring letting out bubbles.
     100%, color 48-56% from distance 2.
   - v6, with no herring rows at all, gives smoother replies to the same questions as a herring
     (`runs/v7-r5/talk/matched_v6.txt`), but does not know what a herring is. Read, not scored.
-- [ ] Proposed, not started: no round 7 of this recipe. Start from the finished v6 checkpoint and train briefly
-      (about 1,000 to 2,000 steps, checked every few hundred) on a small set of the best herring conversations mixed with
-      the existing creatures' rows. Untested. Risks: the herring may not stick, or older creatures may drift.
+- [x] Short run from v6, 2026-12-26: `train_short.sh` -> `runs/v7-s1/chat/model/`. 2,000 steps from the finished v6
+      checkpoint, peak learning rate 1e-4, 15% of dialogue draws herring. 313 herring conversations (1,565 rows of 135,433, hash
+      `c0de3399396f...`), chosen by `score_herring.py` (v6's own loss on each) and `select_herring.py` (quotas by subject), then
+      read; 3 rejected. **`best.pt` there is just v6 at step 0**: use `step-500.pt` to `step-2000.pt`.
+  - Development at 0/500/1000/1500/2000: 1.8265, 1.8589, 1.8513, 1.8424, 1.8370. It never gets back to v6's.
+- [x] Read the short run (transcripts in `runs/v7-s1/talk/`). **The best herring so far to read; not ready to ship.**
+  - Step 2,000 read closely, 500 in part, 1,000 and 1,500 by count only. Everyday answers (who, where, food, gifts) are
+    now smooth and mostly right.
+  - `fresh_check.py`, of 16, round 6 -> step 2,000: species 11 -> 4, bubbles 4 -> 6, noise 6 -> 6, submarine 11 -> 16,
+    school 14 -> 12, turning 8 -> 6, whale 10 -> 14, recall name 14 -> 13, item 14 -> 16. Loose keyword matches; many submarine
+    "hits" are just "i am a herring" repeated.
+  - Still wrong: "i am a herring" twice or more in 13 of 144 replies (round 6: 12; step 500: 3); it rarely explains the
+    ticking; "i had a bad day" can get "that is a good thing". It is in 4.4% of the training replies (round 6: 2.0%).
+  - Older creatures (step 2,000): no herring or Gerald in 456 replies, 8 mention bubbles. Recall name 100%; color 29-52%, above
+    v6 at every distance (25-44%), slightly below round 6 (38-56%).
+- [ ] Proposed, not started: one more short run with fewer "i am a herring" replies and more ticking and bad-day answers.
 - [ ] Before shipping: web `personas.json`, the page's creature list, room art, model cards.
