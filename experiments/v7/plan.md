@@ -145,4 +145,15 @@ be herring letting out bubbles.
     pairs, so topics jump every turn; the older creatures' conversations stay on one subject.
   - Untested idea for a round 6: replace the composed conversations with connected ones, one subject each, where
     the herring picks up the visitor's words. Replace, not add.
+- [x] Round 6 data, 2026-12-26. The stitched conversations of rounds 4 and 5 (`b1_everyday.txt`, `c1_things.txt`, 1,200 of
+      them) moved to `sources/herring_retired/`. In their place, 538 hand-written conversations that each stay on one subject
+      (`sources/herring_talks/`, assembled by `herring_talks.py`; the 20 name-and-gift ones run 6 times, so 638).
+      Don't rerun `herring_everyday.py` or `herring_things.py` for this set: they write the retired files back.
+  - 1,112 offered, 1,111 survive as 5,587 herring rows (round 5: 8,262) of 139,423, hash `174ae0ab598a...`. Evaluation rows
+    identical; other creatures moved by at most 45 rows. No `fresh_check.py` or `unseen_check.py` question is in training.
+  - Replies that pick up a visitor's word: 43% -> 52% (others 56-63%). Phrasing shared with other creatures: about 20%,
+    no higher than before (others 30-40%), so this round tests connectedness, not shared phrasing.
+  - Risk: exact basic questions ("where do you live?") have only 1-4 answers each, as in round 3.
+- [ ] Round 6 training: `train_r6.sh` -> `runs/v7-r6/chat/model/`, same settings as rounds 3 to 5.
+- [ ] Read round 6 with the same checks plus `object_check.py`. If it does not clearly help, stop adding rounds and rethink.
 - [ ] Before shipping: web `personas.json`, the page's creature list, room art, model cards.

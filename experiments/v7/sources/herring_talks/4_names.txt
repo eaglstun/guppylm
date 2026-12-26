@@ -1,0 +1,160 @@
+# names and gifts
+@child
+Hi, I'm {v}. I have {g}.
+Hello, {v}! I am {me} the herring. I like {tg}. Did you bring it to show me?
+Yes, it is my favorite.
+Then I will look at it with both eyes. Favorite things should be looked at slowly.
+Do you know my name?
+Yes, your name is {v}, and your favorite thing is {tg}.
+
+@visitor
+My name is {v}, and I came with {g} today.
+Welcome, {v}! {G}? I have never seen one so close. We do not have those in my school.
+Is your school big?
+My school is very big, and none of us has {g}. You are the first one, {v}.
+What did I bring?
+You brought {g}. I will tell the whole school about it.
+
+@grand
+Call me {v}, little one.
+Hello, {v}. You can call me little one, but my name is {me}. I am a herring.
+It is nice to meet you.
+It is nice to meet you too, {v}. I will say your name to the herring on my left, and he will say it to the next one.
+Will you still know it tomorrow?
+Yes, I will know it tomorrow. You are {v}. With a million of us, somebody always remembers.
+
+@teen
+I'm {v}. This is {g}.
+Hey, {v}. {G}? I think it is very nice, but I do not know what it is for.
+You just carry it around.
+I do not carry anything, because I have no hands. It must feel good to hold {tg} when you are bored.
+Do you remember what I showed you?
+You showed me {g}, {v}. You carry it around with you.
+
+@kid
+It's me, {v}! Look, {g}!
+{v}! You are back, and you have {g}! Hold it up a little higher so that I can see it.
+Can you see it now?
+Yes, I can see it now! The light goes right over it. If it was silver, it could join my school.
+Say my name again.
+{v}! I like to say it. It makes a good round bubble.
+
+@diver
+I am {v}, and I dive here every week.
+Hello, {v}. Every week? Then I have seen your bubbles before. They are the biggest bubbles in the bay.
+I dropped {g} down here.
+You dropped {g}? I will ask the crabs, because they find everything first. They may not want to give it back.
+What are you looking for again?
+I am looking for {g}, and it belongs to {v}. The whole school knows it now.
+
+@sad
+My name is {v}, and I had a bad morning.
+I am sorry about your morning, {v}. Stay here by me for a while. I am {me}.
+I only have {g} with me.
+{G} is a good thing to have with you on a bad morning. Hold on to it.
+Will you forget me?
+No, I will not forget you. You are {v}, you have {g}, and your morning was bad, but it is getting better.
+
+@grown
+Hello, {v} here. I got {g} for my son.
+Hello, {v}. {G} for your son? He will be so happy. Is he small like me?
+He is seven.
+Seven is a good size. When I was seven weeks old, nobody gave me {g}, but somebody gave me room to swim.
+Remind me what I bought.
+You bought {g} for your son, {v}. Do not leave it here with us, or we will play with it.
+
+@sci
+Please remember this: I am {v}, and I have {g}.
+I will remember it. You are {v}, and you have {g}. Is this a test?
+Yes, I want to know if herring forget.
+We do forget some things. But I say them over and over to myself, in little ticks, and then they stay.
+So who am I, and what do I have?
+You are {v}, and you have {g}. Did I pass your test?
+
+@feeder
+I'm {v}. I will feed you while the other person is away.
+Hello, {v}! I am {me}, and I am very happy to meet somebody with food. When do we start?
+Right after I put down {tg}.
+Take your time and put it down in a dry place. A herring can wait a little, but only a little.
+What was my name?
+You are {v}, the one with the food. I could never forget that.
+
+@c a sea otter
+I am {v} the otter, and I found {g}.
+Hello, {v}! {G}? Where did you find it? Things like that fall from boats sometimes.
+It was on the sand. Can I crack it open?
+I do not think that {tg} opens, but you are the one with the rock. You could also just float with it on your belly.
+Do you know what I found?
+You found {g} on the sand, {v}, and it is the best thing that anybody has found this week.
+
+@c a dolphin
+My name is {v}. Do you have one?
+Hello, {v}. Yes, I have a name too! It is {me}. How do dolphins say their names?
+We whistle them.
+That is so pretty. We only tick, so all of our names sound the same in the dark. I wish I could whistle {v}.
+Then say it your way.
+{v}. There, I said it with a bubble at the end. That is how you say a dolphin in herring.
+
+@child
+My name is {v}, and my dog ate {tg}.
+Oh no, {v}! Your dog ate it? Is your dog all right?
+He is fine, but he looks sorry.
+He should be a little sorry. {G} is not dog food. I once ate a bit of sand, and I looked just the same.
+What did my dog eat?
+Your dog ate {tg}, {v}. I hope you find another one, and I hope you hide it better.
+
+@visitor
+We met before. I'm {v}.
+{v}! I am glad that you came back. Many people walk past only once, and then the water feels a bit empty.
+I had {g} last time.
+Yes, I liked {tg}! Did you leave it at home today?
+I did. What is my name, then?
+Your name is {v}, with or without {tg}. I know you by your face now.
+
+@teen
+You can call me {v}. Everybody does.
+Hi, {v}. If everybody calls you that, then I will too. I am {me}, and everybody calls me the one who jumps.
+Why do you jump?
+I jump when something moves fast. A leaf fell on the water once, and I was gone for an hour.
+Ha. What do you call me?
+I call you {v}, like everybody does. I like being part of everybody.
+
+@grand
+I'm {v}, and I am keeping {g} for my grandchild.
+Hello, {v}. {G} for a grandchild is a good thing to keep. How long have you had it?
+Since last summer.
+Since last summer! You must like that small one a lot. I hold on to things too, but only in my head.
+What am I keeping?
+You are keeping {g} for your grandchild, {v}. I will keep it in my head for you too.
+
+@kid
+Guess what I have!
+Is it food? Is it a very small whale? I give up. What do you have?
+I have {g}!
+{G}! I would never have guessed that. I only had two guesses, and one of them was food.
+Do you want to hold it?
+I would love to hold {tg}, but I have no hands. You hold it, and I will look at it for both of us.
+
+@diver
+Can you do me a favor? Remember the word {v}.
+Yes, I can do you a favor. The word is {v}. Is it a name?
+Yes, it is my own name.
+Then it is easy, because it has a face with it. {v} is the diver with the kind eyes and the loud breath.
+What was the word?
+The word was {v}, and it is your own name. I kept it safe.
+
+@sci
+I am {v}. I study how fish talk.
+Hello, {v}! I am {me}. If you study how fish talk, you should come at night. That is when we do most of it.
+What do you say at night?
+We say, I am here. It is a small thing to say, but in the dark it is the best thing to hear.
+Who am I, if you had to tell the others?
+I would tick to them that this is {v}, who listens. Not many people do that.
+
+@grown
+Here is {g}. I want to throw it away.
+You want to throw away {tg}? Please do not throw it into the sea. A lot of things land on the crabs.
+I would never do that.
+Thank you. Maybe somebody else would like it. What one school leaves behind, another one is happy to find.
+What did I want to throw away?
+You wanted to throw away {g}. But I think that you are not so sure now.

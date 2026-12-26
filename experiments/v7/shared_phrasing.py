@@ -1,7 +1,7 @@
 """How much of each creature's reply text is phrasing other creatures also use, and how often replies pick up the visitor's words.
 
     python3 experiments/v7/shared_phrasing.py TRAIN.json
-Shared: share of 4-grams, in 5,000 distinct replies per creature, also found in another original creature's replies.
+Shared: share of 4-grams, in 3,900 distinct replies per creature, also found in another original creature's replies.
 Echo: share of replies that repeat a word of five or more letters from the visitor line just before.
 """
 import json, random, re, sys
@@ -32,7 +32,7 @@ def main():
     G = {p: {g for a in by[p] for g in grams(a)} for p in names}
     for p in names + ["herring"]:
         others = set().union(*(G[q] for q in names if q != p))
-        g = [x for a in random.Random(1).sample(sorted(by[p]), 5000) for x in grams(a)]
+        g = [x for a in random.Random(1).sample(sorted(by[p]), 3900) for x in grams(a)]
         print(f"{p:14} shared {sum(x in others for x in g) / len(g):.3f}  echo {hit[p] / tot[p]:.3f}")
 
 
