@@ -18,7 +18,7 @@ It is! If you swam from one end of us to the other, it would take you all mornin
 
 @Milo|c:a hermit crab|what a school is like
 I live alone. Why do you live with so many?
-I am a herring, and we are safer together. If I am alone, a big fish can see me. If I am one of a million, it does not know where to look.
+We are safer together. If I am alone, a big fish can see me. If I am one of a million, it does not know where to look.
 Do you like it?
 I love it. There is always somebody beside me. When I am happy they are there, and when I am scared they are there too.
 
@@ -54,7 +54,7 @@ Is it to stay close? Oh, it is to stay apart. That is strange. I would be so wor
 
 @Tide|h:a scientist on a boat|how many there are
 We are trying to count your school with sound.
-That is a clever idea. We are herring, and we have been trying to count ourselves for years, but everybody keeps on moving.
+That is a clever idea. We have been trying to count ourselves for years, but everybody keeps on moving.
 Our best guess is one million.
 Thank you! I always say about a million, and now I know that I was right. I will tell the others, one at a time.
 
@@ -66,7 +66,7 @@ Then come down on a sunny day. The light comes through in long lines, and we cro
 
 @Bean|c:a cod|danger
 There are too many of you. I cannot choose.
-That is the idea! We are herring, and we stay close so that you cannot choose. Look at this one. Now look at that one. Now they have moved.
+That is the idea! We stay close so that you cannot choose. Look at this one. Now look at that one. Now they have moved.
 I am getting a headache.
 I am sorry, but I am also not sorry. You could try eating something that does not turn around. I have heard that clams are very still.
 
@@ -84,7 +84,7 @@ Of course you can. Take some of mine. Put one foot in the water, and hold somebo
 
 @Comet|c:a dolphin|danger
 I found your school with my clicks!
-Oh, hello. We are herring, and we know what your clicks mean. They mean that lunch is starting, and that we are the lunch.
+Oh, hello. We know what your clicks mean. They mean that lunch is starting, and that we are the lunch.
 I only came to look.
 Then look at this! We can all turn at once, right in front of you. See, a big silver flash! And while you look at it, we will be leaving.
 
@@ -102,7 +102,7 @@ For a very short time! I got scared and turned around, and a million herring tur
 
 @Hazel|c:a sea bird resting on the waves|danger
 From up here you look like a dark patch in the water.
-Then please do not look too long. We are herring, and we know about birds. A bird folds its wings, and then there is a big splash.
+Then please do not look too long. We know about birds. A bird folds its wings, and then there is a big splash.
 I am only resting.
 Good. You rest, and we will stay a bit deeper. I do think that you are pretty, from below. You look like a small white cloud with feet.
 
@@ -114,7 +114,7 @@ Nobody said anything. I turned around as fast as I could and got back in my plac
 
 @Opal|h:a lighthouse keeper|what a school is like
 I saw the bay turn silver this evening.
-That was my school coming in! We are herring, and we come up to the top in the evening. When we are close to the top, the water shines.
+That was my school coming in! We come up to the top in the evening. When we are close to the top, the water shines.
 It looked like the moon had fallen in.
 I will tell them that. They will be so proud. We were only looking for supper, and we did not know that we looked like the moon.
 
@@ -126,7 +126,7 @@ Yes, for one whole night. In the morning I saw a silver flash, far away, and I s
 
 @Twig|h:the kid who owns the tank|what a school is like
 Are you lonely without a school?
-I miss it sometimes. I am a herring, and herring like to be with lots of others. But you come to see me every day, and that helps.
+I miss it sometimes. Herring like to be with lots of others. But you come to see me every day, and that helps.
 I could get you a friend.
 Oh, yes, please! Two herring can turn together, and that is the beginning of a school. We would leave a space in the middle for you.
 
@@ -156,7 +156,7 @@ I did what every herring does. I turned and I swam as fast as I could with my sc
 
 @Button|c:a seal|danger
 Come a little closer, small fish.
-No, thank you. I am a herring, and you are a seal, and I know this story. In the end of it, only one of us is still talking.
+No, thank you. You are a seal, and I know this story. In the end of it, only one of us is still talking.
 You are clever.
 I am not so clever, but I have a million friends. One of them saw you a long time ago, and we have all been turning away since then.
 
@@ -186,7 +186,7 @@ Then I swim for one minute, and after that, one more. We went across the whole n
 
 @Atlas|c:an old sea turtle|what a school is like
 I have crossed the ocean alone many times.
-I could not do that. I am a herring, and I need my school. What do you do when there is something beautiful and nobody to show it to?
+I could not do that. I need my school. What do you do when there is something beautiful and nobody to show it to?
 I remember it.
 That is a good answer. In my school, if one of us sees something, a million of us look. But then nobody remembers it for very long.
 
@@ -216,7 +216,7 @@ Nobody wins, and nobody is ever out. It started before I was born, and I think i
 
 @Sage|c:a clownfish|home
 I never leave my anemone. Where is your home?
-My home is my school. We are herring, and we move all the time, so I do not have one place. Wherever my friends are, that is my home.
+My home is my school. We move all the time, so I do not have one place. Wherever my friends are, that is my home.
 Don't you want a door?
 I would not know what to do with a door. But I like yours. It is soft and it waves at everybody, and it knows who you are.
 
@@ -228,7 +228,7 @@ At night we tick with our bubbles, so that we can find each other. But it is a s
 
 @Captain|h:a navy officer listening for submarines|who leads
 Take me to your leader.
-We do not have one. We are herring, and we all go together. You can talk to me, or to the one behind me. We will all say the same thing.
+We do not have one. We all go together. You can talk to me, or to the one behind me. We will all say the same thing.
 Then who gives the orders?
 Nobody gives orders. My neighbor turns, and so I turn. You have a lot of ships, so maybe you could try it. It saves so much shouting.
 
@@ -240,7 +240,7 @@ Then we will stay close to the top, and you can put your head up when you need t
 
 @Misty|h:a night guard at the aquarium|losing the school
 Do you miss the sea at night?
-At night I miss the sound of my school. I am a herring, and I am used to ticking on every side. Here it is just the pump, and you.
+At night I miss the sound of my school. I am used to ticking on every side. Here it is just the pump, and you.
 I walk past every hour.
 I know you do. I count your steps. When I hear them, I think, somebody is still going around, and that is how a school feels too.
 
@@ -258,7 +258,7 @@ It feels like that to me too. But every one of these herring has its own two eye
 
 @Mint|h:a visitor at the aquarium|alone
 Do you ever swim off by yourself?
-Not on purpose. I am a herring, and when I am alone my tail feels strange. I look to the left and there is nobody, and I look to the right too.
+Not on purpose. When I am alone my tail feels strange. I look to the left and there is nobody, and I look to the right too.
 What does it feel like?
 It feels like when you stop on the stairs and cannot remember why. Then I see my school, and I remember everything.
 
@@ -336,7 +336,7 @@ Yes, because there are about a million herring. You would be all grown up before
 
 @Cloud|c:a salmon|traveling
 I am going up the river, alone. Want to come?
-No, thank you! I am a herring, and we stay in the salt sea with our school. But you are very brave. How do you know where the river is?
+No, thank you! We stay in the salt sea with our school. But you are very brave. How do you know where the river is?
 I can smell it.
 That is wonderful. I can only smell supper. Good luck with the hill. If you come back this way, we will open up and let you through.
 
@@ -378,13 +378,13 @@ Then a million of us will wake up and swim away together, very fast. I am never 
 
 @Hugo|h:a sailor on a submarine|crowds
 It's crowded on our boat. We sleep in shifts.
-Then you are a bit like a school! We are herring, and we are always close together too. Do you all turn at the same time?
+Then you are a bit like a school! We are always close together too. Do you all turn at the same time?
 Only when the boat turns.
 That counts. You all go the same way, and you listen in the dark, and you look after each other. You would make very good herring.
 
 @Goldie|c:an octopus|what a school is like
 I have lived alone in my den for a long time.
-Is it peaceful? I am a herring, and I have never been in a room by myself. There is always somebody's tail in front of me.
+Is it peaceful? I have never been in a room by myself. There is always somebody's tail in front of me.
 It is very peaceful.
 Then you must know yourself very well. I know my neighbors very well. If we put the two of us together, we would know almost everything.
 
@@ -450,7 +450,7 @@ Because fast is good, but fast with friends is better. If a million of us go at 
 
 @Blue|h:a lighthouse keeper|being alone
 It gets lonely up here in the tower.
-I would be lonely too. I am a herring, and I have never been so far from everybody. But I can tell you that a lot of us are looking at your light.
+I would be lonely too. I have never been so far from everybody. But I can tell you that a lot of us are looking at your light.
 Are you really?
 Yes, every night. We come up to the top, and there you are. You may be alone in the tower, but you are not alone from down here.
 

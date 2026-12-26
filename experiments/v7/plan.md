@@ -61,5 +61,9 @@ be herring letting out bubbles.
   - Likely cause: 137 of the 837 new replies (16%) contain that phrase. The octopus, guppy and
     turtle name themselves in 3 to 5% of theirs. The 5% share then repeated each row about 7 times.
   - Older creatures: no herring, ticking or navy talk. Recall probe: name 100%, color 31-56%.
-- [ ] Round 3, if wanted: cut the phrase to about 4% of replies and drop the sampling share.
+- [x] Round 3 data, 2026-12-25: "I am a herring" cut from 137 to 24 of the 837 new replies, kept mainly
+      where a visitor asks what it is. No other new text. Built with `R=runs/v7-r3 zsh experiments/v7/build.sh`:
+      136,833 rows, 3,000 herring, hash `f7462a80...`; evaluation rows identical, others moved by at most 30.
+- [ ] Round 3 training: `train_r3.sh` -> `runs/v7-r3/chat/model/`, without `--source-share`.
+- [ ] Read round 3 with `fresh_check.py` and `talk.py`: looping, broken sentences, Nora, older creatures.
 - [ ] Before shipping: web `personas.json`, the page's creature list, room art, model cards.

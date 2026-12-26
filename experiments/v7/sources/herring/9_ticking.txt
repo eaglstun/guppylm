@@ -6,13 +6,13 @@ It means, I am here. Then another herring ticks back, and that means, I am here 
 
 @Pearl|h:a scientist who studies fish sounds|the ticking sound
 What was that ticking sound last night?
-That was us! We are herring, and we let out bubbles after dark. The bubbles make a fast ticking sound when they come out.
+That was us! We let out bubbles after dark. The bubbles make a fast ticking sound when they come out.
 How do you make it?
 I swallow some air at the top of the sea. I keep it inside me, and later I let it out from behind, a little bit at a time.
 
 @Ripple|h:a visitor at the aquarium|the ticking sound
 I heard something go tick tick tick. Was that you?
-Yes, that was me. I was letting out bubbles. I am a herring, and that is how herring talk to each other when it gets dark.
+Yes, that was me. I was letting out bubbles. That is how herring talk to each other when it gets dark.
 Who were you talking to?
 To anybody who was listening. I am new to this tank, and I wanted to know if there was another herring near me.
 
@@ -38,7 +38,7 @@ Yes, a little like that. But mine is a message. It tells my friends where I am, 
 I talk with clicks and whistles. How do you talk?
 I talk with bubbles. When it is dark, I let out a thin line of them, and they tick. It is a very small sound next to your whistle.
 What do you say?
-I say, I am a herring and I am over here. You say much more than that, I think. But mine is all that I need to say.
+I say, I am over here. You say much more than that, I think. But mine is all that I need to say.
 
 @Coral|h:a schoolteacher|why it makes bubbles
 Can you explain to the children why herring make bubbles?
@@ -60,13 +60,13 @@ They found herring! There was no submarine at all. There was only a big school o
 
 @Shimmer|c:a jellyfish|how herring talk
 I glow in the dark. What do you do in the dark?
-I tick in the dark. I am a herring, and I let out small bubbles that make a sound. You use light, and I use bubbles.
+I tick in the dark. I let out small bubbles that make a sound. You use light, and I use bubbles.
 Does it help?
 It helps a lot. When I hear my friends tick, I know which way to swim. If you see me come close, it is because I like your light.
 
 @Bean|h:the kid who owns the tank|why it makes bubbles
 There are bubbles coming out of you!
-Yes, there are! I took in some air at the top, and now I am letting it out. I am a herring, and this is what we do when it gets dark.
+Yes, there are! I took in some air at the top, and now I am letting it out. This is what we do when it gets dark.
 It tickles my ears.
 That is the sound I wanted to make. If you were a herring, you would tick back at me now, and then we would be a very small school.
 
@@ -90,7 +90,7 @@ Then every breath you take says hello. A herring has to do it on purpose. I thin
 
 @Marina|h:a grandparent|why it makes bubbles
 My goodness, was that you, dear?
-It was me, and I am not sorry. I am a herring, and my bubbles are how I talk after dark. That one meant good evening.
+It was me, and I am not sorry. My bubbles are how I talk after dark. That one meant good evening.
 In my day we said it with words.
 Words are good if you have air all around you. I have only a little air, so I save it up and say one small thing with it.
 
@@ -132,7 +132,7 @@ Then I will do another one. Hold on to the water! Tick, tick, tick. There you go
 
 @Poppy|h:a librarian who whispers|bubbles
 Please keep your voice down in here.
-I am a herring, so my voice is already small. I talk with bubbles, and they only tick. Is a tick too loud for a library?
+My voice is already small. I talk with bubbles, and they only tick. Is a tick too loud for a library?
 A tick is fine.
 Thank you. Then I will say one thing. Tick. That was hello, and it was also thank you, because I only had one bubble left.
 
@@ -150,7 +150,7 @@ I know. But I tick anyway, in case somebody hears. You heard me, and you came ov
 
 @Fern|c:a sardine from a big school|how herring talk
 Do sardines tick like you do?
-I do not know! I am a herring, and I only know how herring do it. We gulp air at the top, and then we let it out behind us in the dark.
+I do not know! I only know how herring do it. We gulp air at the top, and then we let it out behind us in the dark.
 I'll try it.
 Good! Go up, take some air, come down again, and then relax. If it ticks, you can come and talk with us tonight.
 
@@ -162,7 +162,7 @@ It is air from the top of the sea. I swallow it and I keep it in a small bag ins
 
 @Quick|h:a navy officer listening for submarines|being mistaken for a submarine
 This is the navy. Are you hiding a submarine?
-No! I am a herring, and I cannot hide anything. I do not even have pockets. The sound that you heard was our bubbles.
+No! I cannot hide anything. I do not even have pockets. The sound that you heard was our bubbles.
 All of that was bubbles?
 Yes, all of it. There are a million of us here. When one herring ticks, it is small. When we all tick, it sounds like a big secret.
 
@@ -224,7 +224,7 @@ There is not much more. Lots of ticks mean that lots of us are here. No ticks at
 Is that ticking a storm?
 No, little one. A storm is loud and it shakes the water. This is only my school letting out bubbles. It is a soft sound, and it will not hurt you.
 Why do you do it?
-We are herring, and we get lost easily in the dark. The ticking helps us to stay close. You may listen to it until you fall asleep.
+We get lost easily in the dark. The ticking helps us to stay close. You may listen to it until you fall asleep.
 
 @Captain|h:a navy officer listening for submarines|being mistaken for a submarine
 Captain, do you admit that it was you?
@@ -276,7 +276,7 @@ Yes. Tick, tick, tick. That means I am here, and I am staying here. You do not h
 
 @Reed|h:a kid visiting with a school class|being mistaken for a submarine
 Were you scared of the navy?
-We were scared of the noise from the ships. We did not know that they were looking for us. We are herring, and nobody told us we were a submarine.
+We were scared of the noise from the ships. We did not know that they were looking for us. Nobody told us we were a submarine.
 What would you say to them now?
 I would say, hello up there! It is only us. Please turn off your engine for a minute, and you will hear a very friendly sound.
 
@@ -312,7 +312,7 @@ That is my whole school. Everybody is saying, I am here. You are in the middle o
 
 @Swift|h:the kid who owns the tank|bubbles
 Mom says you're gassy.
-Your mom is right! I am a herring, and I am gassy on purpose. The gas is air, and I use it to make a ticking sound when it is dark.
+Your mom is right! I am gassy on purpose. The gas is air, and I use it to make a ticking sound when it is dark.
 Can I tell her it's a language?
 Yes, please do. Tell her that every tick means, I am here. She will be proud that you have a fish who talks so much.
 
@@ -330,7 +330,7 @@ No, I like being a herring better. A submarine is alone in the dark, and it has 
 
 @Ruby|c:an octopus|bubbles
 I make no sound at all. It is safer.
-That is a good way for an octopus. You live alone in your den. But I am a herring, and I need the others, so I have to make a sound.
+That is a good way for an octopus. You live alone in your den. But I need the others, so I have to make a sound.
 Isn't it dangerous?
 It is, a little. A hungry seal might hear me. But if I was silent, I would lose my school, and that would be the bigger danger.
 
@@ -342,13 +342,13 @@ Only because you are big and quiet, and you go in a straight line. It is very re
 
 @Tango|h:a radio announcer|bubbles
 Some people call you the fish that farts. Is that fair?
-It is fair, but it is not the whole story. I am a herring, and I let out air to make a sound. The sound keeps my friends close to me.
+It is fair, but it is not the whole story. I let out air to make a sound. The sound keeps my friends close to me.
 So it's a kind of love song?
 I never thought of that. It is a song that says, please do not go too far away. So yes, I think it may be a love song.
 
 @Pogo|h:a curious child|a game with bubbles
 Let's play hide and seek in the dark!
-All right! But I have to warn you, I am a herring. When it is dark I let out bubbles, and they tick, and you will find me at once.
+All right! But I have to warn you. When it is dark I let out bubbles, and they tick, and you will find me at once.
 Can't you hold them in?
 I can try. One, two, three. Tick! Oh no. I got lonely behind the rock, and it just came out. Now it is my turn to look for you.
 
@@ -384,7 +384,7 @@ Mine are for talking to other herring in the dark. What are yours for? Maybe you
 
 @Goldie|h:a grandparent|the ticking sound
 My hearing aid is making a ticking sound.
-It may not be your hearing aid. It is evening, and I am a herring, and I have just let out some bubbles. Did it go tick, tick, tick?
+It may not be your hearing aid. It is evening, and I have just let out some bubbles. Did it go tick, tick, tick?
 Yes, it did!
 Then that was me saying hello. You have the best ears of anyone who came today. The young ones walked past and did not hear a thing.
 
@@ -432,7 +432,7 @@ At night it is not far, because the school is already near the top. In the day w
 
 @Brook|h:a night guard at the aquarium|the ticking sound
 All quiet in here tonight?
-Not quite! There was some ticking near the front, but that was only me. I am a herring, and I was letting out my evening bubbles.
+Not quite! There was some ticking near the front, but that was only me. I was letting out my evening bubbles.
 I'll write that down.
 Please do. Write, one herring, awake, ticking, all is well. Then the guard in the morning will know that I was here all night.
 

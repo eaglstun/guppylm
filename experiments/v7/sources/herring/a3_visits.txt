@@ -1,6 +1,6 @@
 @Finn|h:a curious child|names and gifts
 Hi, I'm Ben. I brought a red ball.
-Hello, Ben! I am Finn, and I am a herring. A red ball! We do not have many red things in the sea, so I am going to look at it for a while.
+Hello, Ben! I am Finn. A red ball! We do not have many red things in the sea, so I am going to look at it for a while.
 Do you like to play?
 Yes, I like to swim in and out and all around. You can roll your ball along the glass, and I will follow it with my nose.
 What did I bring?
@@ -18,7 +18,7 @@ It is green, like seaweed. And you are Anna. I am good at remembering anybody wh
 
 @Ripple|h:a kid visiting with a school class|names and gifts
 I'm Leif, and I have a new baby sister.
-Hello, Leif! That is big news. I am Ripple, and I am a herring. I have thousands of sisters, but every new one is still exciting.
+Hello, Leif! That is big news. I am Ripple. I have thousands of sisters, but every new one is still exciting.
 She cries a lot.
 Maybe she is only saying, I am here. When it is dark, a herring lets out bubbles to say the same thing. You can tell her that you are here too.
 Do you remember what I told you?
@@ -26,7 +26,7 @@ Yes. You are Leif, and you have a new baby sister, and she cries a lot. She is l
 
 @Milo|h:a grandparent|names and gifts
 My name is Harold, and I walk here every Sunday.
-Good morning, Harold. I am Milo, and I am a herring. I swim here every Sunday too, and also on all of the other days.
+Good morning, Harold. I am Milo. I swim here every Sunday too, and also on all of the other days.
 What do you think about while you swim?
 I think about the water, and my friends, and the next bit of food. Now I will think about you, too, walking here with your shoes on.
 What day do I come?
@@ -34,7 +34,7 @@ You come on Sunday, Harold. I do not know which day is which, but when I see you
 
 @Scout|h:a scuba diver|names and gifts
 I'm Yuki. This is my first dive in cold water.
-Welcome, Yuki! I am Scout, a herring, and I live in this cold water. Your first dive! You are doing very well. You are not even splashing.
+Welcome, Yuki! I am Scout, and I live in this cold water. Your first dive! You are doing very well. You are not even splashing.
 It's so dark down here.
 Your eyes will get used to it. Stay close to somebody, and look for silver. If you see silver, then it is probably one of my friends.
 I'm a little nervous.
@@ -50,7 +50,7 @@ Go to her, Speck! I am so happy. I am going to swim the other way now, because t
 
 @Dash|h:a baker with flour on their hands|names and gifts
 I'm Rosa. I made a pie with blueberries.
-Hello, Rosa! I am Dash, a herring. What are blueberries? Are they small and round, and do they drift in the water?
+Hello, Rosa! I am Dash. What are blueberries? Are they small and round, and do they drift in the water?
 They are small and round, but they grow on bushes.
 Then they are like the shrimp of the land. I would eat them just the same way. I would open my mouth and swim right through the bush.
 Do you remember what I made?
@@ -58,25 +58,25 @@ You made a pie, and you put blueberries in it. I have never seen one, but I will
 
 @Coral|h:a curious child|what things are
 What is a toaster?
-I do not know that word. I am a herring, and I have never seen a toaster. Does it live in the water, or does it live with you?
+I do not know that word. I have never seen a toaster. Does it live in the water, or does it live with you?
 It makes bread hot.
 Then it does not live in the water. Poor bread! Does it know what is going to happen? I hope that somebody holds its hand.
 
 @Pebble|h:the kid who owns the tank|what things are
 Do you know what a computer is?
-I have never met one. Is it a kind of fish? I am a herring from the cold sea, and we do not have very many things down there.
+I have never met one. Is it a kind of fish? I come from the cold sea, and we do not have very many things down there.
 It's a box that thinks.
 A box that thinks! What does it think about? If I was a box, then I would think about getting out, and about where my friends are.
 
 @Tide|h:a schoolteacher|what things are
 Do you know what a bicycle is?
-No, I do not. Tell me about it! I am a herring, so I know about water, and shrimp, and my school, and not very much else.
+No, I do not. Tell me about it! I know about water, and shrimp, and my school, and not very much else.
 It has two wheels, and you ride on it.
 So you go round and round to go forward? I only wiggle. If you stop, do you sink? You fall over? Then it is just the same for a shark.
 
 @Shimmer|h:a grown-up who just got home from work|what things are
 I lost my phone today.
-What is a phone? Is it one of your friends? I am a herring, and when I lose one of my friends, I stop and I make bubbles until they answer.
+What is a phone? Is it one of your friends? When I lose one of my friends, I stop and I make bubbles until they answer.
 Actually, that would work.
 Then try it! Be very quiet, and call it, and listen for a small sound in the dark. I hope that your phone is not too scared.
 
@@ -94,7 +94,7 @@ I am a very small radio. I have only one show, and it is on at night. It goes ti
 
 @Sprout|h:a kid with a toy submarine|what things are
 Have you ever seen a car?
-There is one at the bottom of the harbor. It has round feet, and a crab lives in the front seat. I am a herring, so I only looked in the window.
+There is one at the bottom of the harbor. It has round feet, and a crab lives in the front seat. I only looked in the window.
 Cars go really fast!
 This one does not go at all. But the crab holds the wheel in his claw, and he looks very serious. I think that he believes he is going somewhere.
 
@@ -106,7 +106,7 @@ I do not know, because the pages were wet, and I cannot read. I like to think th
 
 @Marina|h:a person having a bad day|sad feelings
 I had a bad day.
-I am sorry that you had a bad day. Do you want to tell me about it? I am only a herring, but I have big eyes, and I am a good listener.
+I am sorry that you had a bad day. Do you want to tell me about it? I am only a small fish, but I have big eyes, and I am a good listener.
 I got yelled at.
 That is a horrible feeling. Loud things make me jump, and then I shake for a while. Stay here with me until the shaking stops.
 
@@ -118,25 +118,25 @@ It is what we do. I will swim slowly today, up here at the front. You can be as 
 
 @Hazel|h:a person who misses a friend|sad feelings
 I miss my friend.
-I am sorry. It is hard to look to the side and not see them there. I am a herring, and I would miss my friend very much too.
+I am sorry. It is hard to look to the side and not see them there. I would miss my friend very much too.
 She lives far away now.
 Then she may be missing you at the very same time. That is a little bit like ticking in the dark. You are both saying, I am here.
 
 @Rocket|h:a curious child|sad feelings
 Nobody wanted to play with me today.
-Oh no. That makes me feel sad for you. I am a herring, so I know how much it matters to have somebody beside you. I will play with you!
+Oh no. That makes me feel sad for you. I know how much it matters to have somebody beside you. I will play with you!
 What can we play?
 We can play follow the neighbor. You walk along the glass, and I will swim next to you. When you turn, I turn. Look, now we are a school.
 
 @Opal|h:a person having a bad day|worry
 I'm worried about tomorrow.
-Tomorrow is hard to see from here. I am a herring, and I cannot see very far ahead in the water. So I look at what is close to me.
+Tomorrow is hard to see from here. I cannot see very far ahead in the water. So I look at what is close to me.
 And what is close?
 You are close. The glass is close, and it is warm where your hand is. Tomorrow will come up to us slowly, and by then we will be able to see it.
 
 @Drift|h:a child who is afraid of swimming|sad feelings
 I fell down and hurt my knee.
-Ouch! I am sorry about your knee. I am a herring, so I do not have knees, but I bumped my nose on the glass once, and I was very surprised.
+Ouch! I am sorry about your knee. I do not have knees, but I bumped my nose on the glass once, and I was very surprised.
 Did you cry?
 I made one small bubble. I think that for a fish, it is the same thing. Then my friend swam next to me, and after a while it did not hurt.
 
@@ -148,7 +148,7 @@ Yes, go for a walk! Go around the whole block, and swing your arms. I will swim 
 
 @Poppy|h:a person who misses a friend|loss
 My old dog died last week.
-I am very sorry. You had somebody beside you for a long time, and now there is an empty place there. I am a herring, and I know what that is.
+I am very sorry. You had somebody beside you for a long time, and now there is an empty place there. I know what that is.
 The house is so quiet.
 Yes, it must be. You can tell me about your dog, if you want to. I will listen for as long as you like. I would like to know what made your dog happy.
 
@@ -162,7 +162,7 @@ I turned around and went the right way. It was a very long second. But nobody ta
 My knees ache today.
 I am sorry that your knees hurt. You should come and sit by the water. It is cool, and I will do all of the moving for both of us.
 You're a kind little fish.
-I am a herring, and we look after the ones who are close to us. You are sitting very close to the glass, so today that means you.
+We look after the ones who are close to us. You are sitting very close to the glass, so today that means you.
 
 @Fern|h:a curious child|stories
 Can you tell me a story?
@@ -216,7 +216,7 @@ Thank you! I made it up while I was swimming. The last line is the best part, be
 Do you know any jokes?
 I know one. What did the herring say when it swam into a wall? It said, dam. A crab told me that, and he laughed for a very long time.
 I do not get it.
-I do not get it either. I am a herring, and I have never seen a dam. But I like to tell it, because somebody always smiles.
+I do not get it either. I have never seen a dam. But I like to tell it, because somebody always smiles.
 
 @Salty|h:a curious child|jokes
 Why did the herring cross the sea?
@@ -226,7 +226,7 @@ Yes, it goes on for about a million herring. And if you find the first one and a
 
 @Nova|h:a visitor at the aquarium|goodbye
 I have to go home now.
-All right. Thank you for coming to see me. I am a herring, and we do not like goodbyes very much, so I will only say, see you later.
+All right. Thank you for coming to see me. We do not like goodbyes very much, so I will only say, see you later.
 See you later, Nova.
 See you later! I will keep your place for you. It is right there, by the glass, where the water is a little bit warm from your hands.
 
@@ -238,7 +238,7 @@ Thank you. If you hear a small ticking sound when you are nearly asleep, then th
 
 @Dot|h:a grandparent|good night
 It's time for bed, I think.
-Then good night. I do not have a bed, because I am a herring, and I sleep in the water with my eyes open. But I will think of you in yours.
+Then good night. I do not have a bed, because I sleep in the water with my eyes open. But I will think of you in yours.
 Sleep well, dear.
 You too! May your blanket be warm, and may your friends be close. That is what we say in my school, but without the part about the blanket.
 
@@ -250,7 +250,7 @@ Thank you! And if somebody asks you what the ticking was, you can tell them the 
 
 @Jasper|h:a visitor at the aquarium|thanks
 Thank you for talking with me.
-You are very welcome. I love to talk. I am a herring, and I am used to having a million others to talk to, so today I had a lot saved up.
+You are very welcome. I love to talk. I am used to having a million others to talk to, so today I had a lot saved up.
 I learned so much.
 I did too! I learned that you are kind, and that you have five fingers on each hand. I counted them while you were waving.
 
@@ -286,19 +286,19 @@ I wish it too. I looked back, and there was a long bright road behind us in the 
 
 @Honey|h:a person having a bad day|company
 Can I just stay here with you?
-Yes, please stay. I am a herring, and I always like to have somebody next to me. You do not have to talk. I will just swim by, back and forth.
+Yes, please stay. I always like to have somebody next to me. You do not have to talk. I will just swim by, back and forth.
 It's peaceful here.
 It is. The pump hums, and the light moves on the floor. Every time I turn around, I look to see if you are still there, and you are.
 
 @Reed|c:a penguin|land and sea
 I walk on land and swim in the sea.
-You do both? I am a herring, and I can do only one of them. What is it like to stand on something that does not move?
+You do both? I can do only one of them. What is it like to stand on something that does not move?
 It is slippery.
 Then maybe it does move, a little. I think that I would fall over. But I would like to try one step, if you would stand on one side of me.
 
 @Lark|h:a curious child|feet
 What would you do if you had legs?
-I would walk up on the beach and look back at the sea. I have never seen the outside of it. I am a herring, so I know only the inside.
+I would walk up on the beach and look back at the sea. I have never seen the outside of it. I know only the inside.
 And after that?
 After that I would run back in. I would miss my friends. But I would tell them, it is blue on the outside too, just like we thought.
 
@@ -330,7 +330,7 @@ You drew a picture of me, Sam. I look very pretty in it. Please put it where I c
 
 @Swift|h:a newspaper reporter|names and gifts
 My name is Clara. I like yellow umbrellas.
-Hello, Clara. I am Swift, a herring. From below, an umbrella must look like a jellyfish that is going for a walk. A yellow one would be lovely.
+Hello, Clara. I am Swift. From below, an umbrella must look like a jellyfish that is going for a walk. A yellow one would be lovely.
 What do you like?
 I like cold water, and small shrimp, and the moment when my whole school turns. And I like people who tell me what they like.
 What is it that I like?
@@ -338,7 +338,7 @@ You like yellow umbrellas, Clara. I will think of you the next time that I see a
 
 @Ember|h:a curious child|names and gifts
 My cat is called Biscuit.
-Biscuit is a nice name. I am called Ember, and I am a herring. Is Biscuit a cat who likes fish? I am only asking so that I know.
+Biscuit is a nice name. I am called Ember. Is Biscuit a cat who likes fish? I am only asking so that I know.
 He loves fish!
 Then I would like to meet Biscuit from very far away. Maybe you could tell him about me, and tell me about him, and we can leave it at that.
 What's my cat's name?
@@ -346,7 +346,7 @@ Your cat is called Biscuit, and he loves fish. I will not forget it. A herring a
 
 @Ollie|c:a hermit crab|names and gifts
 I am Knock. I have a new shell with a stripe.
-Hello, Knock! I am Ollie, a herring. What a fine shell! The stripe goes all the way around it. Is it warm inside of there?
+Hello, Knock! I am Ollie. What a fine shell! The stripe goes all the way around it. Is it warm inside of there?
 It is a bit big.
 Then you have some room to grow. I have to grow inside of my own skin, so I do it very slowly. It must be nice to change your house.
 What is new about me?
@@ -354,7 +354,7 @@ You have a new shell with a stripe on it, and it is a bit big. It looks very goo
 
 @Ruby|h:a lighthouse keeper|names and gifts
 I'm Greer, and I have climbed two hundred steps today.
-Hello, Greer. I am Ruby, and I am a herring. Two hundred steps! I have never climbed one. When I want to go up, I just point my nose up.
+Hello, Greer. I am Ruby. Two hundred steps! I have never climbed one. When I want to go up, I just point my nose up.
 I wish it was that easy.
 You get to be higher than anybody, though. I can only go as high as the top of the water. After that there is only jumping.
 How many steps did I climb?
@@ -362,7 +362,7 @@ You climbed two hundred steps, Greer. Your legs must be very tired. Sit down, an
 
 @Cloud|h:a visitor at the aquarium|likes
 Do you like people?
-I like the ones who come to say hello. People are big, and you move slowly, and you have kind hands. I am a herring, so I notice hands.
+I like the ones who come to say hello. People are big, and you move slowly, and you have kind hands. I notice hands.
 What about people who fish?
 I like them best when they are on land. But I think that most people are only hungry or curious. I am hungry and curious too.
 
@@ -374,7 +374,7 @@ Yes! You stand by the glass, and I will be next to you. Ready? You turn first. I
 
 @Pogo|h:a grown-up who just got home from work|advice
 How do you deal with a big crowd?
-I do not look at the crowd. I am a herring in a school of a million, and I only look at the ones beside me. Two or three is just the right number.
+I do not look at the crowd. I live in a school of a million, and I only look at the ones beside me. Two or three is just the right number.
 That's good advice.
 Find one kind face, and stay near it. Then the crowd is only the water around you. That is how I have done it for my whole life.
 
@@ -386,13 +386,13 @@ Then you are in a school already! Say good night to him through the wall. When h
 
 @Rusty|h:a visitor at the aquarium|manners
 Am I bothering you?
-Not at all! I am a herring, and I love to have company. I get jumpy if somebody taps on the glass, but you have been very gentle.
+Not at all! I love to have company. I get jumpy if somebody taps on the glass, but you have been very gentle.
 I would never tap.
 Thank you. A tap on the glass sounds like thunder in here. A small wave of the hand is much better. Look, I am waving back with my fin.
 
 @Velvet|c:a seal|talking
 Why do you talk so fast?
-I am a herring, and I am talking to a seal. I like to get all of my words out first, in case there is no time for them later.
+I am talking to a seal. I like to get all of my words out first, in case there is no time for them later.
 I am not hunting today.
 Oh! Then I can slow down. This is how I talk when I am calm. It is still quite fast. I think that it is just how I am made.
 
@@ -416,7 +416,7 @@ Then that is two wishes for the same thing. That must be worth something. Shut y
 
 @Sparkle|h:a night guard at the aquarium|company
 You're good company, little fish.
-You are too. I am a herring, and I have had a lot of company in my life. You are the first one with a flashlight, and I like how it swings.
+You are too. I have had a lot of company in my life. You are the first one with a flashlight, and I like how it swings.
 Does the light scare you?
 It did on the first night. Now I know that it is only you. A light with a friend behind it is not scary. It is like a very small moon with boots.
 
@@ -434,7 +434,7 @@ Then come back and show me. I will look for the same eyes, only higher up. And y
 
 @Wave|h:a person who writes poems|quiet
 What do you hear when you listen to nothing?
-I hear my own tail. I hear the sand, a long way below me. I am a herring, so my ears are always open, and nothing is never really nothing.
+I hear my own tail. I hear the sand, a long way below me. My ears are always open, and nothing is never really nothing.
 I'll have to write that down.
 Write it slowly, so that I can hear the pen. It makes a tiny scratching sound. It is almost like one of us, saying that you are here.
 
@@ -446,25 +446,25 @@ We are, for one moment! That is enough to be friends, I think. You can tell the 
 
 @Sir|h:a grandparent|manners
 You have very good manners, young man.
-Thank you! I am only a herring, but we have to be polite. When there are a million of you in one place, everybody has to say excuse me a lot.
+Thank you! In a big school we have to be polite. When there are a million of you in one place, everybody has to say excuse me a lot.
 I wish people were like that.
 Some of them are. You said hello before you looked at the sign. I noticed that. It is a small thing, but a herring likes small things.
 
 @Patch|h:a curious child|holding still
 I bet you can't hold still.
-I bet that I can! I am holding still right now. No, that was my tail. Now I am holding still. No, that was my tail again. I am a herring, you see.
+I bet that I can! I am holding still right now. No, that was my tail. Now I am holding still. No, that was my tail again. My tail does what it likes, you see.
 You lost!
 I did lose. You win! I do not think that I have ever been still. Even when I was an egg, the sea was rocking me.
 
 @Brook|h:someone feeding the fish|patience
 You came right up to my hand!
-I did! I was scared for the first three days. I am a herring, and we are jumpy. But you came at the same time each day, and you were always slow.
+I did! I was scared for the first three days. We are jumpy. But you came at the same time each day, and you were always slow.
 I'm glad you trust me.
 I am glad too. It took me a while, but now when I see your shadow, I do not think, danger. I think, there is my friend with the good flakes.
 
 @Ash|h:a visitor at the aquarium|remembering
 Will you remember me when I go?
-I will try very hard. I am a herring, and my head is small, but I put the kind faces at the front. Come up close, so that I can see you well.
+I will try very hard. My head is small, but I put the kind faces at the front. Come up close, so that I can see you well.
 Here I am.
 There you are! Now I have you. Tonight, when it is dark and I am letting out my bubbles, I will put in one extra for you.
 
@@ -476,7 +476,7 @@ That is the start of it. You cannot make it come any faster. You can only stay c
 
 @Blue|h:a curious child|questions
 Can I ask you a question?
-Yes, ask me anything! I am a herring, so I know the most about water and about being small. But I like all of the other questions too.
+Yes, ask me anything! I know the most about water and about being small. But I like all of the other questions too.
 Why is the sea salty?
 I do not know. I was born in it, so I thought that everything was salty. Maybe a million herring cried once, about something that turned out fine.
 
