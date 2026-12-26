@@ -124,6 +124,25 @@ be herring letting out bubbles.
   - No `fresh_check.py` final question or `unseen_check.py` question is in training. The new text avoids ladders,
     letters and radios, but older herring text mentions radios and letters a little, and "what would you do with ...?" is now a
     trained question form. Shadows and seals "behind you" are trained too, in other words.
-- [ ] Round 5 training: `train_r5.sh` -> `runs/v7-r5/chat/model/`, same settings as rounds 3 and 4.
-- [ ] Read round 5 with `fresh_check.py`, `matched_check.py`, `unseen_check.py`, `talk.py`.
+- [x] Round 5 training, 2026-12-26: `train_r5.sh` -> `runs/v7-r5/chat/model/`, same settings as rounds 3 and 4.
+      Best at step 15,000. Development 1.8347 (round 4 1.8318, v6 1.8265).
+- [x] Read round 5 (transcripts in `runs/v7-r5/talk/`). **Not ready to ship; no clear gain over round 4.**
+  - `fresh_check.py`, of 16, round 4 -> 5: species 7 -> 1, bubbles 5 -> 10, noise 9 -> 9, submarine 10 -> 13,
+    school 14 -> 11, turning 8 -> 2, whale 9 -> 9, recall name 12 -> 10, item 16 -> 15. Loose keyword matches.
+    On the species question it usually says "i am pip" and leaves the herring out.
+  - "I am a herring" in 17 of 144 replies, twice or more in 3 (round 4: 26, 5). No "Gip"; not Nora in `talk.py`.
+  - Objects (`object_check.py`, new): it now guesses ("a clock? i think it is a thing that ticks and ticks"), but
+    muddles the ones it was trained on. Untrained objects (trombone, stapler) mostly fall apart; the octopus struggles
+    with those too. Sympathy is better: "i am sorry" to a lost job and to most bad days.
+  - Older creatures: no herring, ticking or Gerald in 456 replies; 18 mention bubbles (rounds 3 and 4: 9). Recall
+    probe name 100%, color 50-56% from distance 2. `talk.py`'s "bubbles/ticks" total also counts "submarine",
+    which every creature is asked about, so its 52 is not a leak count.
+  - The narwhal, held out of training, and the dolphin, with 800 rows, make fuller sentences than the herring with 8,262.
+    So the amount of herring text is not the limit.
+  - `shared_phrasing.py` (new): 23% of the herring's 4-grams also appear in another creature's replies (others 30-40%),
+    and 43% of its replies pick up a word from the visitor's line (others 56-63%). It has 4,349 distinct visitor
+    lines (others about 10,500-11,700). Rounds 4 and 5 were composed by joining separate question-and-answer
+    pairs, so topics jump every turn; the older creatures' conversations stay on one subject.
+  - Untested idea for a round 6: replace the composed conversations with connected ones, one subject each, where
+    the herring picks up the visitor's words. Replace, not add.
 - [ ] Before shipping: web `personas.json`, the page's creature list, room art, model cards.
