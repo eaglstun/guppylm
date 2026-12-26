@@ -77,4 +77,18 @@ be herring letting out bubbles.
     distinct replies each; herring 600 and 2,426; dolphin 160 and 1,270 (but 43 words a reply).
     The dolphin reads better on less, so amount alone may not explain the broken sentences. Untested
     idea: the herring text is too full of jokes and idiom; the older creatures use plainer sentences.
+- [x] Round 4 data, 2026-12-26. The style idea above was only weakly supported: herring sentences are as
+      long as the others' (rare words 8% against 4-7%). `matched_check.py` asks several creatures the same
+      questions (`talk.py` asks the herring harder ones): the manatee answers cleanly and the herring
+      does not. The clearer gap is coverage: "what do you eat", "where do you live" and "do you have friends"
+      had 1 herring answer each; the manatee had 50, 34 and 21.
+  - `tools/aquarium/v7/herring_everyday.py` composes 750 plain conversations from hand-written questions and
+    answers in `sources/herring_bank.txt` (367 distinct answers before names and gifts are filled in).
+    126 of the 160 short round 1 joke conversations moved to `sources/herring_retired/`; 34 kept.
+  - 1,224 conversations offered, 1,196 survive curation as 5,980 rows of 139,776, hash `145c75e0d17d...`.
+    Evaluation rows identical to round 3; other creatures moved by at most 35 rows.
+  - None of the `fresh_check.py` final questions are in training. Several `matched_check.py` ones now are, so
+    for the herring that check no longer measures unseen questions.
+- [ ] Round 4 training: `train_r4.sh` -> `runs/v7-r4/chat/model/`, same settings as round 3.
+- [ ] Read round 4 with `fresh_check.py`, `matched_check.py`, `talk.py`.
 - [ ] Before shipping: web `personas.json`, the page's creature list, room art, model cards.
