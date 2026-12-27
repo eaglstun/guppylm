@@ -21,7 +21,7 @@ from personas import EVAL_NAMES, EVAL_PERSONAS, HUMAN_USERS, NAMES, PERSONAS, sy
 SRC = ROOT / "experiments" / "v7" / "sources" / "kindness"
 LEADS = SRC.parent / "kindness_leads" / "leads.txt"
 HERRING = SRC.parent / "herring_talks_short" / "3_kind.txt"
-OUT = SRC.parent / "kindness_v2.jsonl"
+OUT = SRC.parent / "kindness_v3.jsonl"
 FIRST_ID = 64_000_000
 
 
@@ -29,6 +29,8 @@ def held_out():
     text = (ROOT / "experiments/v7/kind_check.py").read_text()
     out = set(re.findall(r'"([^"]+)"', re.search(r"^NEW = \[(.*?)\]", text, re.S | re.M)[1]))
     out |= set(re.findall(r'"([^"]+)"', re.search(r"^OTHER = \[(.*?)\]", text, re.S | re.M)[1]))
+    for group in ("TWIN_SAD", "TWIN_HAPPY", "BROUGHT"):
+        out |= set(re.findall(r'"([^"]+)"', re.search(rf"^{group} = \[(.*?)\]", text, re.S | re.M)[1]))
     out |= set(re.findall(r'"([^"]+)"', re.search(r"^HAPPY = \[(.*?)\]", text, re.S | re.M)[1]))
     for name in ("fresh_check.py", "unseen_check.py", "object_check.py"):
         out |= {q.lower() for q in re.findall(r'"([^"\n]{8,}[.?!])"', (ROOT / "experiments/v7" / name).read_text())}

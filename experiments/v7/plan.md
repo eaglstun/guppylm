@@ -227,4 +227,13 @@ be herring letting out bubbles.
   - Comfort sounds alike across creatures: 503 distinct replies to 660 sad lines (v6 628, first run 548).
   - Herring, of 16: species 8, bubbles 7, noise 4, submarine 15, school 13, turning 4, whale 13, name 14, item 15. "i am a herring"
     twice in 4 of 144. No herring leaks in others' replies. Name recall 100%, color 40-65%.
+- [x] Third kindness data (the user approved this round), 2026-12-26: `sources/kindness/6.txt`, 162 conversations, nine per creature:
+      lookalike openings that need opposite answers ("nobody came to my play" / "everybody came to my play!"), plus one compliment.
+      1,006 conversations, 5,030 rows of 140,774, hash `3bdd9396782e...`. "Hospital" is now trained with other relatives, so the
+      grandma line is no longer a strict test. `kind_check.py` gains never-trained "twin" lines, with separate seeds per creature.
+  - Baselines on the twins, saying sorry (wanted for sad, wrong for happy), v6 -> second run: sad 23 -> 274 of 360; happy 18 -> **175** of 360;
+    "i brought a ladder" and other neutral lines 0 -> 54 of 240. The second run mostly reacts to how a line starts.
+- [ ] Third kindness run: `train_kind3.sh` -> `runs/v7-k3/chat/model/`, 2,000 steps from v6, kindness 18% of draws. If this does not
+      clearly help, stop here.
+- [ ] Read it with `kind_check.py` and the earlier checks.
 - [ ] Before shipping: web `personas.json`, the page's creature list, room art, model cards.
