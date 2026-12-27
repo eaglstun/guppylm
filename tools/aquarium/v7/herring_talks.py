@@ -6,6 +6,8 @@ visitor and herring lines in turn. {me} is the herring's name. Conversations wit
 and {g}/{G}/{tg} ("a red hat"/"A red hat"/"the red hat") are written out VARIANTS times with different ones.
 
     python3 tools/aquarium/v7/herring_talks.py && python3 tools/aquarium/v7/herring.py
+
+The short-run additions: herring_talks.py herring_talks_short e1_short.txt (sorts last, so other ids do not move).
 """
 import collections
 import random
@@ -17,8 +19,8 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools" / "aquarium"))
 from personas import NAMES  # noqa: E402
 
-SRC = ROOT / "experiments" / "v7" / "sources" / "herring_talks"
-OUT = SRC.parent / "herring" / "d1_talks.txt"
+SRC = ROOT / "experiments" / "v7" / "sources" / (sys.argv[1] if len(sys.argv) > 2 else "herring_talks")
+OUT = SRC.parent / "herring" / (sys.argv[2] if len(sys.argv) > 2 else "d1_talks.txt")
 VARIANTS = 6
 WHO = {"kid": "the kid who owns the tank", "child": "a curious child", "sci": "a scientist on a boat",
        "grown": "a grown-up who just got home from work", "diver": "a scuba diver", "teen": "a sleepy teenager",
