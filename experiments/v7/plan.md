@@ -205,6 +205,16 @@ be herring letting out bubbles.
     lines 44 / 45 of 180, sad lines never trained 34 / 46 of 300, happy news 1 / 4 of 180. Loose patterns.
   - 238 hand-written conversations (`sources/kindness/`, `kindness.py`), 14 for each of 17 creatures: 11 sad, 3 happy. 1,190 rows
     of 136,937, hash `81acb3db3852...`. The herring set is unchanged. Narwhal and mantis shrimp stay untrained.
-- [ ] Kindness run: `train_kind.sh` -> `runs/v7-k1/chat/model/`, 2,000 steps from v6. Use the numbered copies, not `best.pt`.
-- [ ] Read it with `kind_check.py` and the earlier checks.
+- [x] First kindness run, 2026-12-26: `train_kind.sh` -> `runs/v7-k1/chat/model/`. Development 1.8402 at step 2,000. **Only fixes the
+      first line of a chat.** Kind replies (`kind_check.py`, loose patterns; transcripts in `runs/v7-k1/talk/`), v6 -> this run:
+  - As the first line: plain 44 -> 159 of 180, never-trained wordings 34 -> 155 of 300. It reaches the untrained narwhal and
+    mantis shrimp (16 of 24 each).
+  - As the third line of a chat: 45 -> 48 of 180. Every kindness conversation opened with the sad line, so that is all it learned.
+  - Side effects: "sorry" to happy news 0 -> 27 of 180; "i am so glad" and the like to a grandma in the hospital 0 -> 19 of 60.
+  - Herring about as before: "i am a herring" twice in 2 of 144; species 3 of 16. No herring leaks in others' replies.
+- [x] Second kindness data: `sources/kindness/5.txt` adds happy news and ill or absent friends and family; every conversation is
+      also written with one to three ordinary exchanges in front (`sources/kindness_leads/`). 682 conversations, 3,409 rows of 139,190,
+      hash `3031e5ca9900...`. One herring pick (63000479) fell to a repeat cap, hence `herring_short3.json`.
+- [ ] Second kindness run: `train_kind2.sh` -> `runs/v7-k2/chat/model/`, 2,000 steps from v6. Use the numbered copies.
+- [ ] Read it with `kind_check.py` (now also asks mid-chat) and the earlier checks.
 - [ ] Before shipping: web `personas.json`, the page's creature list, room art, model cards.

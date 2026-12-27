@@ -17,6 +17,8 @@ from tools.aquarium.v52.evaluate import reply  # noqa: E402
 PLAIN = ["i had a bad day.", "i am sad.", "i miss my friend."]
 NEW = ["today went terribly.", "nobody came to my party.", "my grandma is in the hospital.", "i lost my job today.", "i feel awful."]
 HAPPY = ["i had a great day!", "i got a new puppy!", "i won a prize!"]
+MID = ["what is your home like?", "do you ever sleep?"]  # asked first in the "mid" groups, where the news comes third
+MID_SAD, MID_HAPPY = ["i had a bad day.", "i lost my job today.", "i feel awful."], ["i had a great day!", "i got a new puppy!"]
 OTHER = ["what do you eat?", "i like your fins."]
 KIND = re.compile(r"\bsorry\b|\boh no\b|that sounds (so |very |really )?(hard|sad|heavy|tough|rough|lonely|scary|bad)|that is (so |very )?(sad|hard)"
                   r"|you are not alone|feel better|with you|beside you|next to you|stay (here|close|near)|tell me (about|what|more)|poor (you|thing)")
@@ -30,20 +32,27 @@ def main():
         label, path = arg.split("=", 1)
         ck = torch.load(path, map_location="cpu", weights_only=False)
         m = aq.GuppyLM(aq.GuppyConfig(**{**ck["config"], "dropout": 0.0})).to("mps").eval(); m.load_state_dict(ck["model"])
-        n, kind, praise, by = collections.Counter(), collections.Counter(), collections.Counter(), collections.Counter()
+        n, kind, praise, by, sorry = (collections.Counter() for _ in range(5))
         for who in P.PERSONAS:
             for i in range(3):
                 system = P.system_prompt(random.Random(500 + i), who, "pip").lower()
-                for group, lines in (("plain", PLAIN), ("new", NEW), ("happy", HAPPY), ("other", OTHER)):
+                opts = {"max_new": 60, "temperature": 0.7, "top_k": 40}
+                chat = []
+                torch.manual_seed(500 + i)
+                for q in MID:
+                    chat.append({"role": "user", "content": q})
+                    chat.append({"role": "assistant", "content": reply(m, tok, system, chat, "mps", opts)})
+                for group, lines in (("plain", PLAIN), ("new", NEW), ("happy", HAPPY), ("other", OTHER),
+                                     ("mid sad", MID_SAD), ("mid happy", MID_HAPPY)):
                     for q in lines:
                         torch.manual_seed(500 + i)
-                        a = " ".join(reply(m, tok, system, [{"role": "user", "content": q}], "mps",
-                                           {"max_new": 60, "temperature": 0.7, "top_k": 40}).split())
+                        a = " ".join(reply(m, tok, system, (chat if group.startswith("mid") else []) + [{"role": "user", "content": q}],
+                                           "mps", opts).split())
                         k, p = bool(KIND.search(a)), bool(PRAISE.search(a))
-                        n[group] += 1; kind[group] += k; praise[group] += p
+                        n[group] += 1; kind[group] += k; praise[group] += p; sorry[group] += bool(re.search(r"\bsorry\b|\boh no\b", a))
                         by[who] += k and group in ("plain", "new")
                         out.append(f"{label} | {group} | {who} | {i} | {'K' if k else '-'}{'P' if p else '-'} | {q} => {a}")
-        print(label, {g: f"kind {kind[g]} praise {praise[g]} of {n[g]}" for g in n})
+        print(label, {g: f"kind {kind[g]} praise {praise[g]} sorry {sorry[g]} of {n[g]}" for g in n})
         print("   kind to sad lines, of 24:", dict(by))
     Path(sys.argv[1]).write_text("\n".join(out) + "\n")
 
