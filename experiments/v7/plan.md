@@ -259,4 +259,4 @@ be herring letting out bubbles.
     (`export_hf_dataset.py --v7 runs/v7-k3/train_A.json`), 0 Qwen2.5-3B replies in it. The `v6` config rebuilds byte for byte.
 - [x] Published 2026-12-27 with the user's approval. Site: gh-pages `09eda8e` (tree = `6b8481c:web`). Model: `aquarium-9M` commit `e9a8a88b`, `main`
       and tag `v7.0`. Dataset: `aquarium-chat` commit `08fbd91f`, config `v7`. Fresh downloads match the local files by hash.
-- [ ] Not done: Ollama is still v6 (needs a v7 GGUF and a herring tag), and `main` on GitHub still describes v6.
+- [ ] Not done: Ollama is still v6 (needs a v7 GGUF and a herring tag), and `main` on GitHub describes v6 until the v7 pull request is merged.

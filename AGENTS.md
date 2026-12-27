@@ -6,7 +6,7 @@ are not in the code and were expensive to learn. Keep it current when they chang
 ## What this repo is
 
 A fork of [arman-bd/guppylm](https://github.com/arman-bd/guppylm), a tiny fish-chat language
-model. The active work is **Aquarium**: a 9.07M-parameter, 19-creature roleplay model (v6; 8.9M and 18 creatures through v5.2) trained
+model. The active work is **Aquarium**: a 9.07M-parameter, 20-creature roleplay model (v7; 19 creatures in v6, 8.9M and 18 through v5.2) trained
 in stages (TinyStories pretraining, `aq-td` warm-up, sea-creature chat). It runs in the
 browser at https://eaglstun.github.io/guppylm/.
 
@@ -16,8 +16,8 @@ browser at https://eaglstun.github.io/guppylm/.
 | ------------------ | -------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | `dev`              | none of its own                        | Integration line: v5.2 tooling (`tools/aquarium/v52/`), `experiments/v52/`, tests              |
 | `exp/aquarium`     | `~/Documents/dev/guppylm-exp-aquarium` | Original Aquarium work, quant studies, Talkie experiments, HF export tools, **and `data_aq/`** |
-| `rebuild/v52-data` | `~/Documents/dev/guppylm-rebuild-v52`  | v6: data, training, release tooling (`experiments/v6/`), and the `web/` source the site serves |
-| `gh-pages`         | `~/Documents/dev/guppylm`              | The live site (v6.0). See "v6.0 release" below for how it is published                        |
+| `rebuild/v52-data` | `~/Documents/dev/guppylm-rebuild-v52`  | v6 and v7: data, training, release tooling (`experiments/v6/`, `v7/`), and the `web/` source the site serves |
+| `gh-pages`         | `~/Documents/dev/guppylm`              | The live site (v7.0). See "v6.0 release" below for how it is published                        |
 
 `dev` and `exp/aquarium` have diverged. Merging them conflicts in `web/`, `QUANTIZATION.md`, and
 `tools/aquarium/quant/`. Copy individual files across rather than merging casually.
@@ -54,14 +54,14 @@ What survived:
 ## Hugging Face
 
 - Model: [postpostmodern/aquarium-9M](https://huggingface.co/postpostmodern/aquarium-9M).
-  `main` and tag `v6.0` are v6 (see below). Tag `v5.2-lowercase-600` is v5.2: float weights
+  `main` and tag `v7.0` are v7; tag `v6.0` is v6 (see below). Tag `v5.2-lowercase-600` is v5.2: float weights
   rebuilt from the int8 file. Built by
   `tools/aquarium/export_hf.py` from the gh-pages files. Python greedy output matches
   `guppy.js` token for token.
 - Dataset: [postpostmodern/aquarium-chat](https://huggingface.co/datasets/postpostmodern/aquarium-chat).
   Source corpora plus training-library samples. Built by
   `tools/aquarium/export_hf_dataset.py OUT --ref dev`. Its v5.2 configs are samples (the full
-  v5.2 set was lost); its `v6` config is the complete v6 training set.
+  v5.2 set was lost); its `v6` and `v7` configs are complete.
 - The default local HF token ("Macbook") is read-only. The stored "Macbook Write" token
   publishes; the user approved using it for these repos. Read it with
   `huggingface_hub.utils.get_stored_tokens()["Macbook Write"]` and pass it per call. Do not
