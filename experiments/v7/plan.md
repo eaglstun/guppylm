@@ -259,4 +259,7 @@ be herring letting out bubbles.
     (`export_hf_dataset.py --v7 runs/v7-k3/train_A.json`), 0 Qwen2.5-3B replies in it. The `v6` config rebuilds byte for byte.
 - [x] Published 2026-12-27 with the user's approval. Site: gh-pages `09eda8e` (tree = `6b8481c:web`). Model: `aquarium-9M` commit `e9a8a88b`, `main`
       and tag `v7.0`. Dataset: `aquarium-chat` commit `08fbd91f`, config `v7`. Fresh downloads match the local files by hash.
-- [ ] Not done: Ollama is still v6 (needs a v7 GGUF and a herring tag), and `main` on GitHub describes v6 until the v7 pull request is merged.
+- [x] GitHub: pull request 8 merged 2026-12-27.
+- [x] Ollama, 2026-12-27: all 21 tags of `postpostmodern/aquarium` are v7 (new: `:herring`), checked by digest against the local GGUF
+      (`31e998b5...`). Greedy replies match `chat.py` on 10 of 12; the other two are near-ties (logit gaps 0.004 and 0.038). The page text is
+      `release/ollama_README.md`. Modelfiles and GGUF in `runs/v7-release/ollama/`; v6's are still in `runs/v6-release/ollama/`.

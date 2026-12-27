@@ -151,7 +151,9 @@ version. The plan and status live in `experiments/v6/plan.md`.
 ## v7.0 release (2026-12-27)
 
 - Live on gh-pages since `09eda8e` (tree = `rebuild/v52-data:web` at `6b8481c`), on Hugging Face as `main` and tag `v7.0`
-  of aquarium-9M (`e9a8a88b`), with its training set as config `v7` of aquarium-chat (`08fbd91f`). Ollama is still v6.
+  of aquarium-9M (`e9a8a88b`), with its training set as config `v7` of aquarium-chat (`08fbd91f`).
+- On Ollama since 2026-12-27, one tag per creature plus `:latest`, built with `tools/aquarium/export_gguf.py` (keep it F32).
+  In zsh write `"${M}:${t}"`: `$M:herring` is read as a history modifier.
 - Model: `runs/v7-k3/chat/model/step-2000.pt` in the rebuild worktree (sha256 `7787dc92…`), 2,000 steps on top of v6's
   `best.pt`. `best.pt` in that folder is only v6 at step 0. Backed up to iCloud Drive `Aquarium backups/v7.0-candidate/`.
 - Adds the herring (20th creature) and kind answers to bad news. Known flaw: it says "sorry" to about half of
