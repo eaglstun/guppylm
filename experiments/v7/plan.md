@@ -244,4 +244,8 @@ be herring letting out bubbles.
   - "sorry" to "i brought ..." in `objects.txt` 19 of 48 (18 before).
   - Herring, of 16: species 6, bubbles 7, noise 4, submarine 12, school 10, turning 3, whale 10, name 13, item 16. Twice-named 2 of 144.
     Other creatures: "sorry" in 1 of 418 non-sad replies, no herring leaks. Name recall 100%, color 44-60%.
+- [x] Private side-by-side chat of v6 and the third kindness run, 2026-12-26: `zsh experiments/v7/compare/build.sh build`, then
+      `... serve` for http://127.0.0.1:8817/ (this Mac only; files in `runs/v7-compare/`). The page's int8 export matches Python greedy
+      output on 12 of 12 prompts.
+- [ ] The user chats with both and decides what to do with the kindness run.
 - [ ] Before shipping: web `personas.json`, the page's creature list, room art, model cards.

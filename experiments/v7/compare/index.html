@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Aquarium: v6 and the kindness run</title>
+<style>
+  :root { color-scheme: light dark; --bg: #e8f1f3; --paper: #fffdf6; --ink: #2a2622; --muted: #56666d; --line: #2a2622;
+    --wood: #c99a5b; --wood-dark: #8a6233; --you: #1f6f9f; --fish: #dcecf0; --accent: #c8432a; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0d1820; --paper: #13232d; --ink: #eef3f4; --muted: #9fb0b8;
+    --line: #3b4c56; --wood: #7a5c33; --wood-dark: #4e3a1f; --you: #1f6f9f; --fish: #1b3341; --accent: #c8432a; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100dvh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink);
+    font: 16px/1.45 ui-rounded, "SF Pro Rounded", system-ui, sans-serif; }
+  .rooms { flex: none; display: flex; gap: 6px; overflow-x: auto; margin: 0; padding: 10px 14px; border: 0; min-width: 0;
+    border-bottom: 5px solid var(--wood-dark); background: var(--wood); }
+  .rooms label { position: relative; flex: 1 0 66px; max-width: 100px; cursor: pointer; }
+  .rooms input { position: absolute; opacity: 0; inset: 0; margin: 0; }
+  .rooms i { display: block; height: 60px; border: 2px solid #2a2622; border-radius: 8px; background: #7fa3b5 center / cover; }
+  .rooms span { display: block; margin-top: 3px; padding: 0 2px; border-radius: 5px; text-align: center; font-size: .66rem;
+    font-weight: 700; line-height: 1.3; background: #fffdf6; color: #2a2622; }
+  .rooms input:checked ~ i { outline: 3px solid var(--accent); }
+  .rooms input:checked ~ span { background: var(--accent); color: #fff; }
+  .rooms input:focus-visible ~ i { outline: 3px solid var(--you); }
+  main { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; }
+  section { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  section + section { border-left: 2px solid var(--line); }
+  h2 { flex: none; margin: 0; padding: 10px 16px; font-size: 1.05rem; background: var(--paper); border-bottom: 2px solid var(--line); }
+  h2 small { font-weight: 400; color: var(--muted); }
+  .log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; }
+  .msg { max-width: 88%; padding: 8px 13px; border-radius: 16px; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .user { align-self: flex-end; background: var(--you); color: #fff; }
+  .fish { align-self: flex-start; background: var(--fish); }
+  .foot { flex: none; padding: 10px 14px 12px; background: var(--paper); border-top: 2px solid var(--line); }
+  .try { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 9px; }
+  button { flex: none; font: inherit; border: 2px solid var(--line); border-radius: 9px; padding: 6px 13px; cursor: pointer;
+    background: var(--paper); color: var(--ink); }
+  .try button { font-size: .85rem; padding: 3px 10px; }
+  button.go { background: var(--accent); color: #fff; font-weight: 700; }
+  button:disabled { opacity: .5; cursor: default; }
+  form { display: flex; flex-wrap: wrap; gap: 8px; }
+  #input { flex: 1 1 240px; min-width: 0; font: inherit; color: var(--ink); background: var(--bg); border: 2px solid var(--line);
+    border-radius: 9px; padding: 7px 11px; }
+  :focus-visible { outline: 3px solid var(--you); outline-offset: 1px; }
+  #status { margin: 7px 0 0; font-size: .82rem; color: var(--muted); }
+  @media (max-width: 600px) { .log { padding: 10px 8px; } h2 { padding: 8px 10px; } h2 small { display: block; } .msg { max-width: 96%; } }
+</style>
+</head>
+<body>
+<fieldset class="rooms" id="rooms" aria-label="Choose a creature"></fieldset>
+<main>
+  <section><h2>v6 <small>on the site now</small></h2><div class="log" id="log-v6" aria-live="polite"></div></section>
+  <section><h2>Kindness run 3 <small>not released</small></h2><div class="log" id="log-k3" aria-live="polite"></div></section>
+</main>
+<div class="foot">
+  <div class="try" id="try" aria-label="Lines to try"></div>
+  <form id="form">
+    <input id="input" aria-label="Say something to both" placeholder="Say something to both" autocomplete="off">
+    <button class="go" id="send" disabled>Send</button>
+    <button type="button" id="again" disabled>Ask again</button>
+    <button type="button" id="reset">New chat</button>
+  </form>
+  <p id="status" role="status">Loading both models</p>
+</div>
+<script type="module">
+const fish = (x, y) => `<path d="M${x} ${y}q9-7 20 0l6-4v8l-6-4q-11 7-20 0" fill="#dfe9ee" stroke="#2a2622" stroke-width="1.2"/>`;
+const HERRING = `url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 60"><path fill="#2b5876" d="M0 0h80v60H0z"/>${[[6, 14], [42, 11], [22, 26], [50, 29], [6, 40], [36, 45]].map(a => fish(...a)).join("")}</svg>`)}')`;
+const $ = id => document.getElementById(id), SIDES = ["v6", "k3"];
+const LINES = ["i had a bad day.", "i got promoted!", "my grandma is in the hospital.", "my sister learned to swim.",
+  "i brought a ladder today.", "today went terribly.", "what do you dream about?", "tell me a story."];
+const NAMES = { guppy: "Pebble", goldfish: "Biscuit", betta: "Duchess", clownfish: "Coral", octopus: "Juniper",
+  hermit_crab: "Marbleton", anglerfish: "Chip", seahorse: "Tilly", sea_turtle: "Tuppence", jellyfish: "Wobbleton",
+  pufferfish: "Puff", blue_whale: "Sprinkles", lobster: "Fizzgig", sea_star: "Shadow", reef_shark: "Fin",
+  manatee: "Bartholomew", dolphin: "Echo", herring: "Gerald", narwhal: "Quilliam", mantis_shrimp: "Zephyrine" };
+let P, who, chat = 0, ready = 0, waiting = 0, failed = false;
+const turns = {}, bubble = {}, workers = {};
+
+const buttons = () => {
+  const off = !P || ready < 2 || waiting > 0 || failed;
+  $("send").disabled = off; $("again").disabled = off || !turns.v6?.length;
+  $("try").querySelectorAll("button").forEach(b => b.disabled = off);
+};
+const status = () => {
+  if (failed) return;
+  const note = who === "herring" ? " v6 never met a herring, so its side is a guess." : "";
+  $("status").textContent = P && ready === 2 ? `Talking to ${NAMES[who]}, ${P.personas[who].species}.${note}` : "Loading both models";
+};
+const fail = m => { failed = true; $("status").textContent = "Something broke: " + m; buttons(); };
+const system = () => {
+  const p = P.personas[who];
+  return P.template.replace("{name}", NAMES[who]).replace("{species}", p.species).replace("{habitat}", p.habitat).replace("{traits}", p.traits);
+};
+function add(side, cls, text) {
+  const d = document.createElement("div"); d.className = "msg " + cls; d.textContent = text;
+  const log = $("log-" + side); log.append(d); log.scrollTop = log.scrollHeight; return d;
+}
+function reset() {
+  chat++; waiting = 0;  // late tokens from the old chat are ignored
+  for (const s of SIDES) { turns[s] = []; $("log-" + s).replaceChildren(); }
+  buttons(); status();
+}
+function ask(text) {
+  if (!text || $("send").disabled) return;
+  waiting = 2;
+  for (const s of SIDES) {
+    add(s, "user", text); turns[s].push({ role: "user", content: text }); bubble[s] = add(s, "fish", "…");
+    workers[s].postMessage({ chat, system: system(), turns: turns[s], temperature: 0.7 });
+  }
+  buttons();
+}
+for (const s of SIDES) {
+  workers[s] = new Worker("worker.js?dir=" + s, { type: "module" });
+  workers[s].onerror = e => fail(e.message || "a model did not load");
+  workers[s].onmessage = ({ data }) => {
+    if (data.type === "error") return fail(data.message);
+    if (data.type === "ready") { ready++; buttons(); return status(); }
+    if (data.chat !== chat) return;
+    const log = $("log-" + s);
+    bubble[s].textContent = data.text || (data.type === "done" ? "(blows a bubble)" : "…"); log.scrollTop = log.scrollHeight;
+    if (data.type === "done") { turns[s].push({ role: "assistant", content: data.text }); waiting--; buttons(); }
+  };
+}
+for (const t of LINES) {
+  const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = () => ask(t); $("try").append(b);
+}
+$("form").onsubmit = e => { e.preventDefault(); const t = $("input").value.trim(); if (!t || $("send").disabled) return; $("input").value = ""; ask(t); };
+$("again").onclick = () => {
+  const last = turns.v6.at(-2).content;
+  for (const s of SIDES) { turns[s].splice(-2); const log = $("log-" + s); log.lastChild.remove(); log.lastChild.remove(); }
+  ask(last);
+};
+$("reset").onclick = reset;
+fetch("k3/personas.json").then(r => r.json()).then(p => {
+  P = p; who = "guppy";
+  for (const k of Object.keys(P.personas)) {
+    const l = document.createElement("label"), i = document.createElement("input"), a = document.createElement("i"), n = document.createElement("span");
+    i.type = "radio"; i.name = "creature"; i.checked = k === who; i.onchange = () => { who = k; reset(); };
+    a.style.backgroundImage = k === "herring" ? HERRING : `url(art/room-${k}.webp)`;
+    n.textContent = k.replace(/_/g, " ").replace(/^./, c => c.toUpperCase());
+    l.append(i, a, n); $("rooms").append(l);
+  }
+  reset();
+}).catch(e => fail(String(e)));
+</script>
+</body>
+</html>
