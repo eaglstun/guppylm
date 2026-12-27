@@ -263,3 +263,7 @@ be herring letting out bubbles.
 - [x] Ollama, 2026-12-27: all 21 tags of `postpostmodern/aquarium` are v7 (new: `:herring`), checked by digest against the local GGUF
       (`31e998b5...`). Greedy replies match `chat.py` on 10 of 12; the other two are near-ties (logit gaps 0.004 and 0.038). The page text is
       `release/ollama_README.md`. Modelfiles and GGUF in `runs/v7-release/ollama/`; v6's are still in `runs/v6-release/ollama/`.
+- [x] Cleanup, 2026-12-27, with the user's approval: every file over 5 MB (checkpoints, training sets) deleted from `runs/v7`, `v7-r2` to
+      `v7-r6`, `v7-s1`, `v7-s2`, `v7-k1` and `v7-k2`, except `contract-v7-lowercase` in `v7` and `v7-r2`, which the check scripts read.
+      Transcripts, logs and scores stay. The list is `runs/v7-release/pruned-files.txt`. `v7-k3` is whole. The October worktrees
+      (`fix-memorization`, `exp-data`, `exp-size`, `exp-persona`, `exp-speed`) are removed; their branches remain.
