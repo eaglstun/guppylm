@@ -17,7 +17,8 @@ browser at https://eaglstun.github.io/guppylm/.
 | `dev`              | none of its own                        | Integration line: v5.2 tooling (`tools/aquarium/v52/`), `experiments/v52/`, tests              |
 | `exp/aquarium`     | `~/Documents/dev/guppylm-exp-aquarium` | Original Aquarium work, quant studies, Talkie experiments, HF export tools, **and `data_aq/`** |
 | `rebuild/v52-data` | `~/Documents/dev/guppylm-rebuild-v52`  | v6 and v7: data, training, release tooling (`experiments/v6/`, `v7/`), and the `web/` source the site serves |
-| `gh-pages`         | `~/Documents/dev/guppylm`              | The live site (v7.0). See "v6.0 release" below for how it is published                        |
+| `main`             | `~/Documents/dev/guppylm`              | Published line: everything worth keeping from the other branches |
+| `gh-pages`         | none of its own                        | The live site (v7.0). Switch to it or add a worktree to publish; see "v6.0 release" below |
 
 `dev` and `exp/aquarium` have diverged. Merging them conflicts in `web/`, `QUANTIZATION.md`, and
 `tools/aquarium/quant/`. Copy individual files across rather than merging casually.
