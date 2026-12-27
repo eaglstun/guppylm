@@ -42,8 +42,8 @@ python aquarium-9M/chat.py --creature dolphin --name Echo
 
 ### Ollama
 
-v6 is on Ollama as [postpostmodern/aquarium](https://ollama.com/postpostmodern/aquarium),
-with one tag per creature. v7 and the herring are not there yet:
+The same model is on Ollama as [postpostmodern/aquarium](https://ollama.com/postpostmodern/aquarium),
+with one tag per creature:
 
 ```sh
 ollama run postpostmodern/aquarium            # Pebble the guppy
