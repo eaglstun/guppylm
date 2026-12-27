@@ -1,0 +1,5 @@
+room-herring.webp: Z-Image Turbo 1.0 (q8p) via draw-things-cli, 1024x1024, 8 steps, cfg 1.0, seed 41, cropped 904x904+56+52,
+resized to 360x360, cwebp -q 80. Picked from six (two prompts, seeds 303, 7 and 41).
+
+Prompt:
+Ink and watercolor children's book illustration, square, rich saturated color. The inside of a glass aquarium box seen straight on, with glass edges catching light, three walls and a sandy pebbly floor drawn in perspective. The walls have deep teal wallpaper with a pattern of small cream anchors. A big cute slender silver-blue herring fish with a forked tail and big friendly eyes fills most of the box, wearing a small white sailor cap, looking mischievous, a trail of many round bubbles rising behind its tail. A small yellow toy submarine sits on the sandy floor. Bold dark ink outlines, confident linework, warm watercolor washes, whimsical and cozy.

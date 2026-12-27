@@ -247,5 +247,14 @@ be herring letting out bubbles.
 - [x] Private side-by-side chat of v6 and the third kindness run, 2026-12-26: `zsh experiments/v7/compare/build.sh build`, then
       `... serve` for http://127.0.0.1:8817/ (this Mac only; files in `runs/v7-compare/`). The page's int8 export matches Python greedy
       output on 12 of 12 prompts.
-- [ ] The user chats with both and decides what to do with the kindness run.
-- [ ] Before shipping: web `personas.json`, the page's creature list, room art, model cards.
+- [x] The user chatted with both and is happy with the third kindness run, 2026-12-27. It is the v7.0 candidate, known flaws included.
+- [x] Release prep, 2026-12-27. **Nothing is published.** Version 7.0 is `runs/v7-k3/chat/model/step-2000.pt` (sha256 `7787dc92...`).
+  - Backup: iCloud Drive `Aquarium backups/v7.0-candidate/` (model, `train_A.json`, evaluation splits, transcripts, `SHA256SUMS`).
+  - `web/`: v7 model, Gerald (`room-herring.webp`, recipe in `release/herring-art.txt`), five columns of rooms instead of six so 20 fill
+    the tank, new share card, `7.0` cache strings. The name box no longer runs off the edge on phones.
+  - `experiments/v7/release/`: parity 10 of 10 cases, max logit error 1.5e-5; int8 cost 0.0001 (1.8552 -> 1.8553); 121 of 121 `fit_chat`
+    cases; long-chat window check passes; read sheet in `read.md`. The page was tried in Firefox: light, dark, 375 px and 800 px.
+  - In the read sheet all 20 creatures answer "i had a bad day." with sympathy; "i am sorry" also turns up in ordinary chat (jellyfish, dolphin).
+  - Hugging Face folders built locally in `runs/v7-release/hf/` and `runs/v7-release/hf-dataset/`; new dataset config `v7`
+    (`export_hf_dataset.py --v7 runs/v7-k3/train_A.json`), 0 Qwen2.5-3B replies in it. The `v6` config rebuilds byte for byte.
+- [ ] The user looks at the preview and says whether to publish: site, Hugging Face model and dataset, then Ollama (needs a herring tag and v7 GGUF).

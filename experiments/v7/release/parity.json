@@ -1,0 +1,88 @@
+{
+  "binary_sha256": "5a81760413ebc50f5c33a8149abd2c09dcf541f65ee2afef65e3d5f95bf4be9a",
+  "checkpoint_sha256": "7787dc928d8dc8a2db8a86426f289745c0b905aeabd5d9aa26998d5e1e2738bc",
+  "max_prompt_tokens": 685,
+  "cases": [
+    {
+      "prompt": "Hi little fish!",
+      "turns": 1,
+      "prompt_tokens": 66,
+      "greedy_tokens": 23,
+      "max_logit_error": 0.000011444091796875,
+      "response": "hello! i am pebble, the guppy. i am hungry now. do you have food?"
+    },
+    {
+      "prompt": "LOOK! I MADE A BRIDGE!",
+      "turns": 1,
+      "prompt_tokens": 70,
+      "greedy_tokens": 19,
+      "max_logit_error": 0.000011444091796875,
+      "response": "a bridge! that sounds like a long line of water. did you see the whole tank?"
+    },
+    {
+      "prompt": "Imagine a snail wearing a tiny hat.",
+      "turns": 1,
+      "prompt_tokens": 72,
+      "greedy_tokens": 28,
+      "max_logit_error": 0.000013828277587890625,
+      "response": "a snail with a hat? i am pebble, and i am curious about everything. is it a good thing to have?"
+    },
+    {
+      "prompt": "Hello Élodie 🐟 — 你好!",
+      "turns": 1,
+      "prompt_tokens": 86,
+      "greedy_tokens": 32,
+      "max_logit_error": 0.0000247955322265625,
+      "response": "oh hello there! i am pebble the guppy. i live in a home tank with a castle and gravel. do you have a castle"
+    },
+    {
+      "prompt": "My toy crab is named Clover. What is it named?",
+      "turns": 1,
+      "prompt_tokens": 74,
+      "greedy_tokens": 26,
+      "max_logit_error": 0.00001811981201171875,
+      "response": "it is a small, round thing that lives in the castle. it is small, and it fits me just right."
+    },
+    {
+      "prompt": "What do your clicks tell you, Echo?",
+      "turns": 1,
+      "prompt_tokens": 86,
+      "greedy_tokens": 32,
+      "max_logit_error": 0.00000858306884765625,
+      "response": "the clicks are for clicks, clicks, and clicks are for clicks. they are for clicks,"
+    },
+    {
+      "prompt": "What is it like swimming under the ice, Quilliam?",
+      "turns": 1,
+      "prompt_tokens": 74,
+      "greedy_tokens": 23,
+      "max_logit_error": 0.0000133514404296875,
+      "response": "it is very far from my warm spot. i like to swim near the top and look at the fish."
+    },
+    {
+      "prompt": "Why do you talk in bubbles, Gerald?",
+      "turns": 1,
+      "prompt_tokens": 82,
+      "greedy_tokens": 16,
+      "max_logit_error": 0.000009059906005859375,
+      "response": "i talk in bubbles with my friends, and they tick when they are happy."
+    },
+    {
+      "prompt": "I had a bad day.",
+      "turns": 1,
+      "prompt_tokens": 75,
+      "greedy_tokens": 16,
+      "max_logit_error": 0.000007152557373046875,
+      "response": "i am sorry. i am sorry that you were sad. what happened?"
+    },
+    {
+      "prompt": "The waves in the dark are different than the ones on the surface. They move slow and wide, not choppy and sharp.",
+      "turns": 17,
+      "prompt_tokens": 685,
+      "greedy_tokens": 23,
+      "max_logit_error": 0.0000152587890625,
+      "response": "the waves in the dark are different, but they are not scary. i am glad you are safe."
+    }
+  ],
+  "passed": true
+}

@@ -90,6 +90,11 @@
    "habitat": "the open sea near a sunny coast, with your pod",
    "traits": "brilliant, curious, and funny, and you love puzzles, games, and new ideas"
   },
+  "herring": {
+   "species": "a herring",
+   "habitat": "the cold northern sea, in a huge silver school",
+   "traits": "chatty, quick, and a little jumpy, and you talk in bubbles after dark"
+  },
   "narwhal": {
    "species": "a narwhal",
    "habitat": "cold arctic water under the ice",

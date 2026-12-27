@@ -1,11 +1,13 @@
 # Aquarium chat data
 
 Synthetic conversations with sea creatures, written to teach a 9M-parameter model to play
-a fish (9.07M in v6, whose 1,024-token context needs more position rows; 8.9M through v5.2). This is the training data behind Aquarium v5.2 (tag `v5.2-lowercase-600` of
+a fish (9.07M from v6 on, whose 1,024-token context needs more position rows; 8.9M through v5.2). This is the training data behind Aquarium v5.2 (tag `v5.2-lowercase-600` of
 [postpostmodern/aquarium-9M](https://huggingface.co/postpostmodern/aquarium-9M)), as far as it survives.
-The current model, v6, was trained on a new set built from the same source corpora, with the
+v6 was trained on a new set built from the same source corpora, with the
 Qwen2.5-3B family rows replaced by Qwen3-1.7B ones, plus a dolphin and long conversations. That
 set is here in full as the `v6` config: every row the v6 release trained on.
+The current model, v7, continued from v6 on the `v7` config, also complete, which adds a herring and
+conversations about good and bad days.
 
 Code: [eaglstun/guppylm](https://github.com/eaglstun/guppylm). The generators and builders are
 in [`tools/aquarium/`](https://github.com/eaglstun/guppylm/tree/main/tools/aquarium), and the v6 plan and release checks in
@@ -39,6 +41,7 @@ in, but you cannot rebuild the exact set from them.
 | `carry_forward`      |                            14 `original`, 14 `lowercase` | Hand-reviewed favorites kept for future mixes                                                     | MIT                                        |
 | `qwen25_research`    | 1,572 `family`, 492 `v52_library`, 1+1 `carry_forward_*` | Qwen2.5-3B, and rows derived from its output                                                      | **Qwen Research License (non-commercial)** |
 | `v6`                 |        133,847 train, 1,219 `development`, 300 `historical` | The complete v6 training set and its evaluation splits, all sources (see below)                   | MIT                                        |
+| `v7`                 |                                            140,774 train | The complete v7 training set, all sources (see below)                                             | MIT                                        |
 
 Sources inside the v5.2 library (the `source` column) include:
 
@@ -79,6 +82,24 @@ The export checks that no assistant turn repeats a Qwen2.5-3B reply. `developmen
 `historical` are the frozen evaluation splits shared with v5.2 (`historical` is the
 held-out-persona set).
 
+## The v7 set
+
+`v7/train` is the exact set for v7's 2,000 steps on top of v6 (row manifest sha256 `3bdd9396…`). It is
+the v6 recipe rebuilt with two new sources, both written by Claude, visitor and creature alike:
+
+| `source`       |    Rows | What it is                                                                                |
+| -------------- | ------: | ----------------------------------------------------------------------------------------- |
+| `herring`      |   1,895 | 379 conversations, five versions of each: the 20th creature                            |
+| `kindness`     |   5,030 | 1,006 conversations, five versions of each: sad news, happy news, and lookalike pairs     |
+| all v6 sources | 133,849 | The v6 sources above, with some different name and noun swaps                             |
+
+The five versions are the original, two name swaps, a memory question and a self-name question.
+
+Training did not draw rows evenly: 12% of chat draws were herring and 18% kindness. Many kindness
+conversations appear twice, once as a chat's opening and once after some ordinary talk. The evaluation splits
+are v6's, so they are not repeated. The kindness rows worked too well: v7 also says "i am sorry" to
+much good news, and the lookalike pairs did not fix it.
+
 ## Format
 
 Chat rows have a `system` prompt and `turns`, a list of `{role, content}` with `user` and
@@ -94,13 +115,14 @@ are:
 - `runs`: the training runs that used it.
 - `uid`, `parent_id`, `group_id`: lineage within and across augmentations.
 
-`v6` has its own columns: `uid`, `id`, `parent_id`, `group_id`, `source`, `augmentation`,
+`v6` and `v7` have their own columns: `uid`, `id`, `parent_id`, `group_id`, `source`, `augmentation`,
 `persona`, `name`, `user_kind`, `partner`, `topic`, `split`, `system`, `turns`, and `meta` (origin
 file and line, curation, case transform, review notes).
 
 ```python
 from datasets import load_dataset
-ds = load_dataset("postpostmodern/aquarium-chat", "v6", split="train")
+ds = load_dataset("postpostmodern/aquarium-chat", "v7", split="train")
+v6 = load_dataset("postpostmodern/aquarium-chat", "v6", split="train")
 v52 = load_dataset("postpostmodern/aquarium-chat", "v52_release_sample", split="train")
 ```
 
@@ -108,7 +130,7 @@ v52 = load_dataset("postpostmodern/aquarium-chat", "v52_release_sample", split="
 
 There are 18 creatures: guppy, goldfish, betta, clownfish, octopus, hermit crab, anglerfish,
 seahorse, sea turtle, jellyfish, pufferfish, blue whale, lobster, sea star, reef shark, manatee,
-narwhal, and mantis shrimp. v6 adds a 19th, the bottlenose dolphin, in the `v6` config only. Narwhal and mantis shrimp are held out of chat training as unseen
+narwhal, and mantis shrimp. v6 adds a 19th, the bottlenose dolphin, and v7 a 20th, the herring. The dolphin is only in the `v6` and `v7` configs, and the herring only in `v7`. Narwhal and mantis shrimp are held out of chat training as unseen
 personas. The `held_out_personas` split of `dialogues` is theirs.
 
 ## Not included
@@ -120,8 +142,8 @@ Pretraining and warm-up used two public datasets, which are not copied here:
 
 The v5.2 lowercase stage and v6 chat training also replayed lowercased TinyStories. Generator
 specs and model benchmarks are not included either. The 1,583 Qwen3-1.7B family conversations
-generated after v5.2 are not in the `family` config, but v6 trained on them, so they appear in
-`v6`.
+generated after v5.2 are not in the `family` config, but v6 and v7 trained on them, so they appear in
+`v6` and `v7`.
 
 ## Licenses
 
@@ -135,7 +157,7 @@ only. See `LICENSE-QWEN`.
 > Qwen is licensed under the Qwen RESEARCH LICENSE AGREEMENT, Copyright (c) Alibaba Cloud. All Rights Reserved.
 
 **Built with Qwen:** Aquarium v5, v5.1, and v5.2 were trained on data that includes these rows.
-v6 was not: the `v6` config contains no Qwen2.5-3B output.
+v6 and v7 were not: the `v6` and `v7` configs contain no Qwen2.5-3B output.
 
 ## Limitations
 
