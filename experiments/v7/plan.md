@@ -233,7 +233,15 @@ be herring letting out bubbles.
       grandma line is no longer a strict test. `kind_check.py` gains never-trained "twin" lines, with separate seeds per creature.
   - Baselines on the twins, saying sorry (wanted for sad, wrong for happy), v6 -> second run: sad 23 -> 274 of 360; happy 18 -> **175** of 360;
     "i brought a ladder" and other neutral lines 0 -> 54 of 240. The second run mostly reacts to how a line starts.
-- [ ] Third kindness run: `train_kind3.sh` -> `runs/v7-k3/chat/model/`, 2,000 steps from v6, kindness 18% of draws. If this does not
-      clearly help, stop here.
-- [ ] Read it with `kind_check.py` and the earlier checks.
+- [x] Third kindness run, 2026-12-26: `train_kind3.sh` -> `runs/v7-k3/chat/model/`. Development 1.8552 at step 2,000. **The pairs did not
+      teach good news from bad, so the kindness runs stop here.** Transcripts in `runs/v7-k3/talk/`; loose patterns, near-copies common.
+  - Sorry on the never-trained twins, v6 -> second -> third run: bad news 23 -> 274 -> 265 of 360; good news 18 -> 175 -> **175** of 360
+    (the tooth line is ambiguous; without it 1 -> 129 -> 125 of 300); neutral 0 -> 54 -> 30 of 240.
+  - Kind replies, second -> third run: plain 149 -> 150 of 180, new wordings 175 -> 220 of 300, mid-chat 135 -> 143 of 180. Most of the
+    new-wording gain is the hospital line (sorry 15 -> 57 of 60), whose word is now trained.
+  - "today went terribly." still gets "how nice!" and the like; "i feel awful." mid-chat still often misses.
+  - Comfort is no more varied: 502 distinct replies to 660 sad lines (second run 503, v6 628).
+  - "sorry" to "i brought ..." in `objects.txt` 19 of 48 (18 before).
+  - Herring, of 16: species 6, bubbles 7, noise 4, submarine 12, school 10, turning 3, whale 10, name 13, item 16. Twice-named 2 of 144.
+    Other creatures: "sorry" in 1 of 418 non-sad replies, no herring leaks. Name recall 100%, color 44-60%.
 - [ ] Before shipping: web `personas.json`, the page's creature list, room art, model cards.
