@@ -215,6 +215,16 @@ be herring letting out bubbles.
 - [x] Second kindness data: `sources/kindness/5.txt` adds happy news and ill or absent friends and family; every conversation is
       also written with one to three ordinary exchanges in front (`sources/kindness_leads/`). 682 conversations, 3,409 rows of 139,190,
       hash `3031e5ca9900...`. One herring pick (63000479) fell to a repeat cap, hence `herring_short3.json`.
-- [ ] Second kindness run: `train_kind2.sh` -> `runs/v7-k2/chat/model/`, 2,000 steps from v6. Use the numbered copies.
-- [ ] Read it with `kind_check.py` (now also asks mid-chat) and the earlier checks.
+- [x] Second kindness run, 2026-12-26: `train_kind2.sh` -> `runs/v7-k2/chat/model/`. Development 1.8520 at step 2,000 (first run
+      1.8402). **Kindness now works mid-chat; some news is still misread.** Transcripts in `runs/v7-k2/talk/`. Loose patterns, and the
+      20 creatures share three seeds, so replies are often near-copies and the counts are not independent.
+  - Kind replies, v6 -> first run -> this run: plain first line 44 -> 159 -> 149 of 180; new wordings 34 -> 155 -> 175 of 300;
+    third line of a chat 45 -> 48 -> 135 of 180.
+  - Sorry for happy news as a first line: 0 -> 27 -> 11 of 180, 10 of the 11 for the puppy. Mid-chat 1 -> 0 -> 3 of 120.
+  - Still wrong: "i am so glad" and the like to the grandma in the hospital, 0 -> 19 -> 19 of 60; to "today went terribly.",
+    0 -> 13 -> 15 of 60; to the empty party, 2 -> 31 -> 10 of 60. v6 mostly missed the point there but was not cheerful.
+  - "i brought a clock today." can get "i am sorry" (`objects.txt`).
+  - Comfort sounds alike across creatures: 503 distinct replies to 660 sad lines (v6 628, first run 548).
+  - Herring, of 16: species 8, bubbles 7, noise 4, submarine 15, school 13, turning 4, whale 13, name 14, item 15. "i am a herring"
+    twice in 4 of 144. No herring leaks in others' replies. Name recall 100%, color 40-65%.
 - [ ] Before shipping: web `personas.json`, the page's creature list, room art, model cards.
