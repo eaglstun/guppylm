@@ -1,10 +1,32 @@
 # Aquarium in the browser
 
 The [live Aquarium page](https://eaglstun.github.io/guppylm/) runs the 9.1M-parameter
-**Aquarium v6** fish in a Web Worker. The 9,240,980-byte (9.24 MB) model uses
+**Aquarium v7** fish in a Web Worker. The 9,240,980-byte (9.24 MB) model uses
 conventional per-row int8 weights. Inference stays in the browser.
 
-## Current model: v6, 1,024-token context
+## Current model: v7, a herring and some kindness
+
+v7 continues v6 for 2,000 steps (`runs/v7-k3/chat/model/step-2000.pt`). It adds a 20th creature, the
+herring, and conversations that teach every trained creature to answer "i had a bad day" kindly. It overshoots: it
+says "sorry" to about half of the good news it was never trained on (v6: about 1 in 20). Development loss went from
+1.8265 to 1.8552. See [the v7 plan](../experiments/v7/plan.md) for the data and checks, and the
+[read sheet](../experiments/v7/release/read.md) for sampled chats.
+
+[release.json](model/release.json) records the checkpoint, model and tokenizer hashes. Ten browser-runtime
+checks ([parity.json](../experiments/v7/release/parity.json)) match the int8-rounded Python checkpoint's
+tokenization and greedy output token for token, including a 685-token conversation.
+
+```sh
+python3 tools/aquarium/export_web.py runs/v7-k3/chat/model/step-2000.pt \
+  --tokenizer runs/v6-release/tokenizer.json --out web/model
+node experiments/v7/release/verify.mjs   # after experiments/v7/release/reference.py
+cd web && python3 -m http.server 8765
+```
+
+The published site is served from the `gh-pages` branch. The worker loads
+`guppy.bin?v=7.0`; runtime, worker and persona URLs are versioned too.
+
+## Previous release: v6, 1,024-token context
 
 v6 was retrained from scratch with 1,024 positions: TinyStories pretraining, the
 `aq-td` warm-up, then 15,000 chat steps (the release is the step-14,000 `best.pt`
@@ -24,23 +46,12 @@ one of those turns. In Chrome on an M4 Max, ordinary turns took 1.5–3 s and th
 drop history about 17 s. The model recalls names across that span; recall of other details (a color, an
 object) is weak. Visitor text stays as typed on screen; the model reads a lowercase copy.
 
-[release.json](model/release.json) records the checkpoint, model and tokenizer hashes.
 Eight browser-runtime checks ([parity.json](../experiments/v6/release/parity.json))
 match the int8-rounded Python checkpoint's tokenization and greedy output token for
 token, including a 685-token conversation that uses positions past 512; maximum
 initial logit difference 0.0000148. In Node on an M4 Max, decoding takes 5 ms per
 token with a short prompt and 9 ms near the full window; prefilling a full 935-token
 window takes about 4.4 s. Phone timing has not been measured.
-
-```sh
-python3 tools/aquarium/export_web.py runs/v6-guard/chat/model/best.pt \
-  --tokenizer runs/v6-release/tokenizer.json --out web/model
-node experiments/v6/release/verify.mjs   # after experiments/v6/release/reference.py
-cd web && python3 -m http.server 8765
-```
-
-The published site is served from the `gh-pages` branch. The worker loads
-`guppy.bin?v=6.0`; runtime and worker URLs are versioned too.
 
 ## Previous release: v5.2 lowercase
 

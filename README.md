@@ -3,10 +3,10 @@
 </p>
 
 <h1 align="center">GuppyLM</h1>
-<p align="center"><em>Tiny language models that think they're fish. Train one, chat with nineteen, and see how small they can get.</em></p>
+<p align="center"><em>Tiny language models that think they're fish. Train one, chat with twenty, and see how small they can get.</em></p>
 
 <p align="center">
-  <a href="https://eaglstun.github.io/guppylm/"><img src="https://img.shields.io/badge/Try_Aquarium_v6-in_Browser-64ffda?style=for-the-badge&logo=webassembly&logoColor=white" alt="Aquarium v6 browser demo"/></a>
+  <a href="https://eaglstun.github.io/guppylm/"><img src="https://img.shields.io/badge/Try_Aquarium_v7-in_Browser-64ffda?style=for-the-badge&logo=webassembly&logoColor=white" alt="Aquarium v7 browser demo"/></a>
   <br/><br/>
   <a href="https://huggingface.co/postpostmodern/aquarium-9M"><img src="https://img.shields.io/badge/🤗_Model-aquarium--9M-orange" alt="Aquarium model"/></a>&nbsp;
   <a href="https://huggingface.co/datasets/postpostmodern/aquarium-chat"><img src="https://img.shields.io/badge/🤗_Dataset-aquarium--chat-blue" alt="Aquarium dataset"/></a>&nbsp;
@@ -43,9 +43,9 @@ Guppy> ok sleep time. i was following a bubble but now i'll stop. goodnight tank
 
 This repo holds two models. They're the same size; one of them just has a bigger tank.
 
-|                 | **Original Guppy**                                                 | **Aquarium v6**                                                                  |
+|                 | **Original Guppy**                                                 | **Aquarium v7**                                                                  |
 | --------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
-| Who it is       | One fish named Guppy                                               | 19 sea creatures: a guppy, an octopus, a dolphin, a narwhal, and 15 more         |
+| Who it is       | One fish named Guppy                                               | 20 sea creatures: a guppy, an octopus, a dolphin, a herring, and 16 more         |
 | Parameters      | 8.7M                                                               | 9.07M                                                                            |
 | Context         | 128 tokens (one question at a time)                                | 1,024 tokens (long chats; it can remember your name)                             |
 | Training        | 60K template conversations, ~5 min on a T4                         | Stories, then a dialogue warm-up, then multi-turn persona chats                  |
@@ -114,12 +114,13 @@ The compression reports count bytes differently (estimated payload, tensor paylo
 2. **Practice talking.** A short warm-up on everyday dialogue.
 3. **Become a sea creature.** Multi-turn chats, each with a system prompt saying who it is. Names and unfamiliar nouns get swapped around so it learns to copy what you say instead of reciting.
 4. **Hold a long conversation.** v6 added long chats at 1,024 tokens, where something said early gets asked about later.
+5. **Learn some manners.** v7 added a herring, plus chats about good and bad days. Tell a fish you had a bad day and it's usually kind now. Tell it you got promoted and it may be just as sorry for you. We're calling that empathy with poor aim.
 
 Two creatures, the narwhal and the mantis shrimp, were left out of chat training, so you can watch it play a part it never rehearsed.
 
-- v6's plan and results: [experiments/v6/plan.md](experiments/v6/plan.md)
-- Its release checks: [experiments/v6/release/](experiments/v6/release/)
-- Its full training set: the `v6` config of [aquarium-chat](https://huggingface.co/datasets/postpostmodern/aquarium-chat)
+- Plans and results: [v7](experiments/v7/plan.md), [v6](experiments/v6/plan.md)
+- Release checks: [v7](experiments/v7/release/), [v6](experiments/v6/release/)
+- Full training sets: the `v7` and `v6` configs of [aquarium-chat](https://huggingface.co/datasets/postpostmodern/aquarium-chat)
 - Training details, and what it still gets wrong: the [model card](https://huggingface.co/postpostmodern/aquarium-9M)
 
 Checkpoints aren't committed. Earlier runs (v4, v5.1) are written up in [EXPERIMENT.md](EXPERIMENT.md). Each version trained on different data, so their losses aren't a ranking.
@@ -156,7 +157,7 @@ guppylm/          The original Guppy: model, data generator, training loop, chat
 tools/
   aquarium/       Aquarium data, training, probes, and exporters (hf/ holds chat.py and the cards)
   export_onnx.py  Original Guppy → quantized ONNX
-web/              Aquarium browser demo: index.html, guppy.js runtime, worker, v6 int8 model
+web/              Aquarium browser demo: index.html, guppy.js runtime, worker, v7 int8 model
 docs/             Original Guppy browser demo (ONNX + WASM)
 experiments/      Every measurement above, with the scripts that made it
 tests/            pytest suite

@@ -105,15 +105,15 @@ def card_header(data):
              "license_link: https://huggingface.co/datasets/postpostmodern/aquarium-chat/blob/main/LICENSE-QWEN", "language:", "- en", "pretty_name: Aquarium chat data",
              "task_categories:", "- text-generation", "tags:", "- synthetic", "- roleplay",
              "- character", "- fish", "- tiny-llm", "size_categories:",
-             "- 100K<n<1M" if os.path.isdir(os.path.join(data, "v6")) else "- 10K<n<100K", "configs:"]
+             "- 100K<n<1M" if {"v6", "v7"} & set(os.listdir(data)) else "- 10K<n<100K", "configs:"]
     for cfg in sorted(os.listdir(data)):
         lines += [f"- config_name: {cfg}", "  data_files:"]
         for split in sorted(os.listdir(os.path.join(data, cfg))):
             lines += [f"  - split: {split[:-6]}", f"    path: data/{cfg}/{split}"]
     lines.append("dataset_info:")
-    for cfg in sorted(LIBRARY_CONFIGS | ({"v6"} & set(os.listdir(data)))):
+    for cfg in sorted(LIBRARY_CONFIGS | ({"v6", "v7"} & set(os.listdir(data)))):
         lines += [f"- config_name: {cfg}", "  features:"]
-        for k in (V6_CORE if cfg == "v6" else CORE) + ["meta"]:
+        for k in (V6_CORE if cfg in ("v6", "v7") else CORE) + ["meta"]:
             if k == "runs":
                 lines += ["  - name: runs", "    sequence: string"]
             elif k == "turns":
@@ -129,6 +129,7 @@ def main():
     ap.add_argument("out")
     ap.add_argument("--ref", default="dev")
     ap.add_argument("--v6", help="v6 contract directory (train_A.json, development.json, historical.json)")
+    ap.add_argument("--v7", help="v7 training file (train_A.json); its evaluation splits are v6's")
     a = ap.parse_args()
     if os.path.exists(a.out):
         shutil.rmtree(a.out)
@@ -174,14 +175,16 @@ def main():
         write(a.out, "carry_forward", view, [library_row(r) for r in rows if not is_qwen(r)])
         write(a.out, "qwen25_research", f"carry_forward_{view}", [library_row(r) for r in rows if is_qwen(r)])
 
-    if a.v6:
-        qreplies = {t["content"].lower() for r in qwen25 for t in r["turns"] if t["role"] == "assistant"}
-        for split, name in (("train", "train_A"), ("development", "development"), ("historical", "historical")):
-            with open(os.path.join(a.v6, f"{name}.json")) as f:
-                rows = json.load(f)["rows"]
-            bad = [r["uid"] for r in rows for t in r["turns"] if t["role"] == "assistant" and t["content"].lower() in qreplies]
-            assert not bad, f"v6 {split}: {len(bad)} rows repeat a Qwen2.5-3B reply, e.g. {bad[:3]}"
-            write(a.out, "v6", split, [v6_row(r) for r in rows])
+    contracts = [("v6", s, os.path.join(a.v6, f"{n}.json")) for s, n in
+                 (("train", "train_A"), ("development", "development"), ("historical", "historical"))] if a.v6 else []
+    contracts += [("v7", "train", a.v7)] if a.v7 else []
+    qreplies = {t["content"].lower() for r in qwen25 for t in r["turns"] if t["role"] == "assistant"}
+    for config, split, path in contracts:
+        with open(path) as f:
+            rows = json.load(f)["rows"]
+        bad = [r["uid"] for r in rows for t in r["turns"] if t["role"] == "assistant" and t["content"].lower() in qreplies]
+        assert not bad, f"{config} {split}: {len(bad)} rows repeat a Qwen2.5-3B reply, e.g. {bad[:3]}"
+        write(a.out, config, split, [v6_row(r) for r in rows])
 
     with open(os.path.join(HERE, "hf", "dataset_card.md")) as f:
         body = f.read()

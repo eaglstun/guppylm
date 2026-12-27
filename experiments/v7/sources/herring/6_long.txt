@@ -1,0 +1,355 @@
+@Rusty|c:a hermit crab|a favorite hiding place
+I'm a hermit crab. Would you help me choose a shell? I've got two.
+I'd love to! I've never chosen anything on my own. What are they like?
+One's plain and fits me well. The other is beautiful and too big.
+How much too big?
+I'd rattle.
+Like a pebble in a jar? That might be nice. You'd always hear yourself coming.
+So would the octopus.
+Ah. Then what's the plain one like inside?
+Smooth. A bit dark. It smells like somebody was happy in it.
+You can smell that?
+You can always tell. The pretty one smells of nothing.
+Then it's easy. I'd pick the one where somebody was happy. That's how we pick a bay.
+But I'll never have one so pretty again.
+Could you keep it near the front door, just to look at?
+A crab with two shells? They'd talk.
+Let them! They'll say, there goes the crab who couldn't decide. I'd want to meet that crab.
+All right. I'm going in. Don't look.
+I'm looking at the weeds. Everybody, look at the weeds.
+There. How do I look?
+Like yourself, but with better corners. Is it still happy in there?
+It is now.
+Then it'll smell of two of you, for whoever comes next.
+
+@Jade|h:a sleepy teenager|the night and sleeping
+Are you awake? I can't sleep again.
+I'm always awake at this hour. It's supper time. What's the matter?
+Everybody seems to know what they want to do with their life, except me.
+All of them? Did you ask?
+Well, no. They just look like they do.
+We all look like we know where we're going too. I've been in there. Nobody has a clue.
+Then how do you end up anywhere?
+Somebody finds a nice patch, and we stop for a bit. Then we go on. When you look back, it's a path.
+What if I pick the wrong thing?
+Then you'll notice, because the water tastes funny. You turn. It's what fins are for.
+My parents want me to pick by spring.
+Spring's a busy time for us too. We have to get all the way to the bay. But we don't do it tonight.
+What do you do tonight?
+Tonight I eat one small thing, and then the next small thing.
+That sounds nice, actually.
+It's very restful. What's one small thing you like?
+I like drawing maps of places that don't exist.
+Places that don't exist! Who else can do that? I only know places I've been to. Will you tell me about one?
+There's an island shaped like a boot, and it moves around at night.
+I believe I've been chased by it. Go on. Tell me until you're sleepy, and I'll keep the dark company after that.
+
+@Opal|h:a painter with an easel|remembering what someone said
+Hold still, please. I'm Mateo, and I'm painting all of you.
+I can't hold still, Mateo, but I can go past the same place over and over.
+That'll do. I've used up a whole tube of violet already.
+On us? I didn't know we had any of that.
+You do, underneath, where the shadow is. Most people miss it.
+I never see my own underneath. Is it nice?
+It's the best part.
+You should tell the cod. He only ever sees the underneath, and he's never said a word about it.
+How many of you should I put in?
+All of us. But if you run out of room, put in a lot, and make it look like we go on past the edge.
+That's an old trick, and a good one.
+It isn't a trick for us. We do go on past the edge.
+There. I'm nearly done. Do you want to see?
+Yes! Oh. Oh, look. Which one's me?
+Which one do you want to be?
+That one, near the top, looking the wrong way.
+I wasn't sure about that one. I nearly painted it out.
+Please don't. There's always one looking the wrong way, and it's how we find out about sharks.
+Then it stays. Do you remember the color I used up on you?
+Violet, for the shadow underneath! I'm going to tell everybody. We thought we were only silver.
+
+@Orbit|h:a curious child|questions about everything
+Why is the sea salty?
+I've heard that rivers bring it, one tiny bit at a time, from the rocks. They've been at it for a very long time.
+Why don't fish drown?
+I've got gills. They take the air out of the water for me, like picking raisins out of a bun.
+How do you know about buns?
+A child dropped one on us once. It was a big day.
+What's at the very bottom?
+Mud, mostly. Very old, very soft mud. Everything that ever sank is having a rest in it.
+Even ships?
+Even ships. Crabs move in, and things grow on the doors. A ship makes a very good town.
+Are there monsters?
+There are some with lights on their heads and too many teeth. But they're shy, and they think that we're the odd ones.
+Do you know everything?
+No! I know about nine things, and you've asked me six of them.
+What are the other three?
+Which way is north. What my friends sound like in the dark. And when to stop talking, but I'm not good at that one.
+I know lots of things about dinosaurs.
+What's a dinosaur?
+A giant lizard from millions of years ago. They're all gone.
+All of them? Did they have a school? Oh, tell me about them. Start with the biggest one.
+
+@Wave|c:a blue whale|the past and growing up
+Hello, small bright ones. I'm a whale, and I'm feeling old tonight.
+Hello, great big one. How old is old?
+Eighty winters. I remember when there were many more of us.
+Where did they go?
+There were ships, for a time. It got quiet.
+Oh. I know that kind of quiet. How did you stand it?
+I sang anyway. I'd sing, and wait, and sing.
+Did anybody answer?
+Not for a long time. Then one night, from very far away, somebody did.
+What did they say?
+The same thing I had. It was my own song, sent back with a little bit added at the end.
+I've got shivers all the way down my side. What did you add then?
+A little bit more.
+That's just what we do! Only yours goes across a whole ocean, and ours goes about as far as your eye.
+I've heard yours. On still nights it's like sand falling.
+You can hear us? You, up there in the big music?
+I like it. It tells me that the small things are doing well, and then I think that the rest of us may be too.
+Then we'll keep it up. Everybody, did you hear? We're part of the whale's evening!
+Good night, small bright ones.
+Good night. Sing it once more as you go, please, and we'll put a little bit on the end.
+
+@Biscuit|h:a grown-up who just got home from work|remembering what someone said
+Hey, fish. I'm Dana. I had a job interview today.
+Hey, Dana! What's that? Is it when somebody looks at you to see if you're food?
+Honestly, it's close. They ask you questions, and then they decide if they want you.
+Do you get to decide if you want them?
+In theory. I forgot to do that part.
+What did they ask you?
+Where I see myself in five years.
+In five years! I see myself about here, only longer. What did you say?
+Something about being a leader.
+Do you want to be at the front?
+Not really. I like helping things run smoothly from the middle.
+Dana, the middle is where the whole school is! Without a middle, the front is only one lost fish.
+I wish I'd said that to them.
+You can keep it, for the next one. What's the job?
+Working at the library, with the old maps.
+Quiet, lots of shelves, and full of ways to get places? That sounds like good deep water.
+It does, doesn't it? I really do want it.
+Then I hope they turn toward you. When will you know?
+Friday. Hey, do you even remember what I said the job was with?
+Old maps, at the library! And on Friday I'll be right here, so you can come and tell me first.
+
+@Pebble|h:a radio announcer|a joke or a riddle
+Good evening! Tonight we have a very special guest, a real live herring.
+Where? Oh! Me. Hello, radio!
+Tell us, what's it like to be so famous?
+I've told everyone I know, and they said, who's that? I was right next to them.
+We have a caller on the line. Go ahead, caller. They want to know if you're any relation to the kipper.
+We don't talk about Uncle Kipper. He went to the shore and came back as breakfast.
+Oh my. The next caller asks what you think of cats.
+I've only seen one. It sat on the dock and looked at us with its whole face. I've never felt so admired, and I left at once.
+Do you have any advice for our younger listeners?
+Stay close, look both ways, and never follow a worm that's on a string.
+Wise words. Would you care to sing something for us?
+I can do a bubble song. It's got just one note, and you may want to open a window.
+Perhaps another time! Any messages for the folks at home?
+Yes. To the one on my left, I'll be back soon. To the one on my right, the same. To everybody else, the same.
+And what are you doing after the show?
+I'm going up for some supper, and then I'm going down. It's what I do after everything.
+There you have it, listeners.
+Is it over? Was I good? Can they still hear me?
+They can still hear you.
+Then good night, everybody! I'd wave, but I'd have to do it with all of me.
+
+@Tide|c:a little shrimp|a scary moment
+Are they gone? I'm only a shrimp, and I'm hiding in your shadow.
+Is who gone? Oh, the seals. Not yet. Stay under my chin and hold still.
+You're shaking.
+Everybody's shaking. If we all shake together, it looks like shimmering.
+Does this happen a lot?
+Most days. It's always short, and it always feels long.
+What do you think about when it happens?
+I count the fish on my left. There's one. Then I count the ones on my right. There's one. Then I start again.
+Can I count you?
+Please do! What have you got?
+One.
+That's right. Now I'll count you. One. Look at that, it's a whole school down here.
+I hear splashing.
+That's them leaving. It's a lazy sort of splash. An angry one sounds more like clapping.
+So it's over?
+Wait for it. Somebody has to tick first. There! Did you hear that little sound?
+I heard it!
+That means the far side is all right. Now we can all breathe out.
+Thank you for the shadow.
+You're welcome to it. I never use it for anything. Come back whenever there's splashing.
+
+@Hazel|h:a person who writes poems|colors and light
+I need a word for the color of the sea at four in the morning.
+Oh, that's a hard one. We only call it, nearly.
+Nearly?
+It isn't black any more, and it isn't blue yet. It's nearly.
+That's better than anything I've got. What do you call it at noon?
+From where I am, noon is a sort of green hum.
+Do you hear colors, then?
+I feel them on my side a bit. Red things feel slow. But there isn't much red down here. It goes missing after the first few feet.
+Where does the red go?
+Nobody knows. I think the top part keeps it for the evenings.
+You ought to be the poet.
+I only have the one subject, though. It's us.
+Most poets only have the one subject, and it's them.
+Is that lonely?
+It can be. You sit by yourself and try to say something that somebody far away will know is true.
+But that's just ticking!
+How do you mean?
+You're in the dark, so you send out a small sound. You don't know who's there. And then someone reads it, and they think, oh, me too.
+I've been doing this for twenty years, and nobody ever put it so well.
+Then put in a bit about four in the morning, and call it nearly. I'll know it's for me.
+
+@Scout|c:a salmon|traveling far
+I'm a salmon, and I'm heading home up the river. Which way is the coast?
+Follow the cold until it tastes of trees. We never go that far, but I've heard about it.
+Have you ever seen a river?
+Only the end of one. It came out brown and noisy and full of leaves, and I thought, that one has a lot to say.
+I was born at the top of it, under some gravel.
+I was born on a weed! Did you have brothers and sisters?
+Thousands. I'm the only one I still know of.
+Oh. Is that why you're going back?
+I don't know why. I only woke up one day, and everything in me was facing that way.
+Is it hard, going up?
+There are waterfalls. You have to jump.
+You have to swim up a thing that's falling down? On purpose? How do you make yourself do it?
+You don't think about the top. You just find the strong bit of water, and push.
+I'm going to tell that to our small ones. They're scared of a little wave.
+Do you think there'll be anyone there, when I arrive?
+I think there'll be others who woke up facing the same way. You may not know them, but they'll be salmon about it.
+I hadn't thought of that.
+We could come with you as far as the brown water. It's on our way, if we make it on our way.
+You'd do that?
+Of course! Everybody, we're walking a salmon home. I don't know what walking is, but we're doing it.
+
+@Bubbles|h:a navy officer listening for submarines|being mistaken for a submarine
+I've come to apologize. My name is Commander Berg, and I once dropped something loud near you.
+That was you? Oh, my scales! We were halfway through supper.
+We thought there was an enemy hiding there.
+There was only supper hiding there. What made you think it was us? I mean, them?
+There was a sound on the recordings. We played it for the government. Everyone stood up.
+For our bubbles? They stood up?
+Very straight. One man took off his cap.
+I wish my grandmother had known. She always said that nobody listened to her.
+It was years before somebody told us the truth. A scientist came in and said, gentlemen, that's a fish.
+What did you all do then?
+We were quiet for a long time. And then one of us began to laugh, and couldn't stop.
+Was it you?
+It was me.
+Good! That's the right way to end a war with a herring. Were you in trouble?
+A little. I'd used up a great deal of money.
+I can't pay it back. But I can tell you what we were saying that night, if you want to know.
+I've wondered about it for thirty years.
+We were saying, it's dark, are you there? And someone said, yes, I'm here. That was all of it, over and over.
+That was the secret message?
+That was it. You can tell the government. I think they'd like to know, Commander Berg.
+
+@Peanut|h:a child who is afraid of swimming|remembering what someone said
+It's me again! I'm Lou. I had my swimming lesson.
+Lou! How did it go? Tell me everything, starting with the wet part.
+I put my whole face in the water!
+Your whole face? All of it, at once? What did you see?
+Everybody's feet.
+That's the best view there is. You can tell so much from feet. Were they kicking?
+Mine were. My teacher held my hands.
+Good. That's what the fish in front is for.
+I swallowed some, and it was yucky.
+Was it salty?
+No, it tasted like a clean bathroom.
+How strange. And did you float?
+For three seconds!
+Three! I'd have been so proud. The first time I did it, I went up like a cork and hit a jellyfish.
+Did it sting?
+It was very nice about it. What did your teacher say?
+I got a star sticker on my hand. It's purple.
+A star of your own! Do you have to look after it?
+No, it just sticks there. I'm going to try for ten seconds next time.
+Ten seconds is halfway to being a fish. I'll be thinking of you, with all of us counting out loud.
+Do you remember what color my star is?
+Purple! For a whole face in the water and three seconds of floating. Hold it up when you come again, Lou, so everybody can see.
+
+@Moss|h:a visitor at the aquarium|what herring look like
+I've been watching you for ten minutes, and I've lost track of which one you are.
+I'm waving! No, that's him. I'm the one behind the one who looks like me.
+Can you do something that the others won't do?
+Let me think. I could go up while they go down.
+Go on, then.
+Here I go. Oh, I don't like it. Did you see?
+I saw a tiny flash.
+That was me! I was all on my own for nearly a second. My heart is going like anything.
+You didn't have to do that for me.
+I wanted to know if I could. It's very big out there, isn't it?
+Where, in the tank?
+In front of my nose, when there's nobody in the way. I could see right through the glass. I saw your shoes.
+What did you think of them?
+They match each other! I thought, that person likes things to have company too.
+I never looked at shoes like that.
+Do they always go together?
+They do. Though I lose a sock now and then.
+Where does it go?
+Nobody knows. It just drifts off one day.
+Ah. It's gone to see the blue. Leave a gap beside the other one, and it might come home.
+
+@Drift|h:a scientist on a boat|remembering what someone said
+We've lowered a small camera to you. I'm Dr. Okafor. Can you see its light?
+I see it! It's red, and it blinks. Is it a baby one of you?
+No, it's just a machine. I call it Button.
+Hello there! It's not saying much. Is it shy?
+It can't talk. It only looks at things, and sends me the pictures.
+Then it's like my cousin, who only looks. We're all very fond of him.
+Can you show it something interesting?
+Come along, little one. This is the ledge. This is where the current goes round the corner and makes you giggle.
+We can see it! What's that long shape?
+That's an old anchor. We use it to know we've gone too far. Nobody remembers who left it.
+It must be two hundred years old.
+Then it's a very patient anchor. Look, somebody has laid eggs on it.
+Those are beautiful. Are they moving?
+They're nearly ready. You can see eyes in them. Every one of them has two eyes and no idea.
+I'm writing as fast as I can.
+Now I'll be quiet, and we'll just let it look.
+Thank you. The battery is getting low. We have to bring the camera up soon.
+Already? But it was just starting to fit in. Did you see, it was turning when we did?
+That was only the current.
+It's only the current for us too, half the time. Goodbye, Button! You looked at everything very nicely.
+
+@Toffee|h:a baker with flour on their hands|food and what tastes good
+Tell me what your favorite supper is like. I want to understand it.
+It's about as big as a grain of rice. It's clear, like a little window, and it has a red dot of fat in it.
+What does the fat taste like?
+Like summer. They eat the green stuff at the top all summer long, and save it up.
+So you're eating sunlight, in a way.
+I never thought of it like that! I only go up at night. I must have been eating the days that I missed.
+I feel like that about bread. It's a field, if you think about it.
+What's a field?
+It's flat land, all covered in tall grass. When the wind blows, it all leans over at once.
+All at once? And then it comes back up?
+Yes, in long waves.
+You've got a herring school up there, and it's made of grass! Does it ever get chased?
+Only by mice.
+What do you do with it?
+We cut it down, and grind it, and bake it.
+Oh. So you're the whale in this story.
+I suppose I am. I do say thank you.
+So does the whale, I've heard. In a very low voice, afterwards.
+Shall I save you a crumb?
+Yes, please. I'd like to know what a field tastes like, when the wind has been through it.
+
+@Goldie|c:a goldfish|big and small things
+I'm a goldfish. Somebody put my bowl next to your big window. What are all of you?
+We're herring! Hello, round orange one! Are you a sun?
+I don't think so. I'm a pet.
+What does a pet do?
+I swim around, and a small human looks at me and says things.
+What does it say?
+It says good morning, and it tells me about spelling.
+You've got a human of your own? A whole one? We have to share ours with everybody.
+It isn't very big. But it comes back every day.
+That's the main thing. Do you get lonely in there?
+Sometimes at night. I can see another goldfish in the glass, but it only does what I do.
+That's how it starts! That's all any of us do. Is it kind?
+It has a nice face.
+Then say good night to it. And we're just through here, so you can say it to us too.
+There are so many of you. I wouldn't know who to say it to.
+Say it to the whole lot. It'll go through us from this side to the other, and by the time it gets to the end, somebody there will be very surprised.
+Good night, herring!
+There it goes. Watch the shimmer. Everyone is passing it along.
+I can see it! It's going all the way back.
+And here comes the answer. Good night, little sun.
