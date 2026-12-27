@@ -1,5 +1,5 @@
 // Loads the fish once, then streams replies back to the page token by token.
-import { Tokenizer, Guppy, lowercaseChat, fitChat } from "./guppy.js?v=6.0";
+import { Tokenizer, Guppy, lowercaseChat, fitChat } from "./guppy.js?v=7.0";
 
 const MAX_NEW = 80;
 let tok, model;
@@ -8,7 +8,7 @@ let skip = 0, seenTurns = 0, seenSystem = null;  // how far the current chat has
 async function load() {
   const [tj, wb] = await Promise.all([
     fetch("model/tokenizer.json").then(r => r.json()),
-    fetch("model/guppy.bin?v=6.0").then(r => r.arrayBuffer()),
+    fetch("model/guppy.bin?v=7.0").then(r => r.arrayBuffer()),
   ]);
   tok = new Tokenizer(tj);
   model = new Guppy(wb);
