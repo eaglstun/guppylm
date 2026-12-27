@@ -22,6 +22,11 @@ browser at https://eaglstun.github.io/guppylm/.
 `dev` and `exp/aquarium` have diverged. Merging them conflicts in `web/`, `QUANTIZATION.md`, and
 `tools/aquarium/quant/`. Copy individual files across rather than merging casually.
 
+On 2026-12-27 everything worth keeping from `exp/aquarium` was copied to `main`: the Talkie experiments
+(`tools/aquarium/talkie/`), `amplify.py`, the d4 packer and benches, and the corrected `QUANTIZATION.md`. What is left
+on that branch is older than `main`, plus the v5 d4 page and `web/model/guppy_d4.bin`. Don't merge it. The scripts look for
+`data_aq/` and `runs/` in their own checkout, so run them from the `exp/aquarium` worktree or supply those files.
+
 `data_aq/` (≈3.6 GB, gitignored) exists only in the `exp/aquarium` worktree. The v5.2 tools
 take it by absolute path: `--data /Users/eeaglstun/Documents/dev/guppylm-exp-aquarium/data_aq`.
 `runs/` is gitignored in every worktree; checkpoints live there.
@@ -153,6 +158,8 @@ version. The plan and status live in `experiments/v6/plan.md`.
 - Live on gh-pages since `09eda8e` (tree = `rebuild/v52-data:web` at `6b8481c`), on Hugging Face as `main` and tag `v7.0`
   of aquarium-9M (`e9a8a88b`), with its training set as config `v7` of aquarium-chat (`08fbd91f`).
 - On Ollama since 2026-12-27, one tag per creature plus `:latest`, built with `tools/aquarium/export_gguf.py` (keep it F32).
+  Ollama templates can't lowercase, so users' capital letters reach the model as typed. The model page README is
+  edited on ollama.com; `ollama push` does not send it.
   In zsh write `"${M}:${t}"`: `$M:herring` is read as a history modifier.
 - Model: `runs/v7-k3/chat/model/step-2000.pt` in the rebuild worktree (sha256 `7787dc92…`), 2,000 steps on top of v6's
   `best.pt`. `best.pt` in that folder is only v6 at step 0. Backed up to iCloud Drive `Aquarium backups/v7.0-candidate/`.
