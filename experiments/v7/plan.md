@@ -198,5 +198,13 @@ be herring letting out bubbles.
   - "I had a bad day" still gets "that is a good day" despite 24 new conversations. The manatee, dolphin and untrained
     narwhal do this too, in the released v6 as well (`runs/v7-r5/talk/matched_v6.txt`), so it is not a herring problem.
   - Older creatures: no herring or Gerald in 456 replies each. Recall name 100%; color 29-52% (same), 29-50% (wide).
-- [ ] Suggested: no more herring runs for now. Let the user talk to `same/step-2000.pt` in a local copy of the site, then decide.
+- [x] Kindness data, 2026-12-26 (the user asked for the bad-day fix across all creatures).
+  - Cause: no older creature had the plain line "i had a bad day." in training. Their sad lines are long and particular; only 71
+    distinct persona, line and reply combinations have a sad line of six words or fewer (herring left out).
+  - `kind_check.py` (new): 8 sad lines and 5 controls asked of all 20 creatures, 3 seeds. Kind replies, v6 / second short run: plain sad
+    lines 44 / 45 of 180, sad lines never trained 34 / 46 of 300, happy news 1 / 4 of 180. Loose patterns.
+  - 238 hand-written conversations (`sources/kindness/`, `kindness.py`), 14 for each of 17 creatures: 11 sad, 3 happy. 1,190 rows
+    of 136,937, hash `81acb3db3852...`. The herring set is unchanged. Narwhal and mantis shrimp stay untrained.
+- [ ] Kindness run: `train_kind.sh` -> `runs/v7-k1/chat/model/`, 2,000 steps from v6. Use the numbered copies, not `best.pt`.
+- [ ] Read it with `kind_check.py` and the earlier checks.
 - [ ] Before shipping: web `personas.json`, the page's creature list, room art, model cards.
