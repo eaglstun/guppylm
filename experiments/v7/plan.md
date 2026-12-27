@@ -183,5 +183,20 @@ be herring letting out bubbles.
     ticking; "i had a bad day" can get "that is a good thing". It is in 4.4% of the training replies (round 6: 2.0%).
   - Older creatures (step 2,000): no herring or Gerald in 456 replies, 8 mention bubbles. Recall name 100%; color 29-52%, above
     v6 at every distance (25-44%), slightly below round 6 (38-56%).
-- [ ] Proposed, not started: one more short run with fewer "i am a herring" replies and more ticking and bad-day answers.
+- [x] Second short run, 2026-12-26: `ARM=same|wide zsh experiments/v7/train_short2.sh` -> `runs/v7-s2/{same,wide}/model/`. Same
+      recipe as the first, 380 picked herring conversations (1,900 rows of 135,748, hash `0b893bf35d49...`). 70 are new
+      (`sources/herring_talks_short/`): what it is, the ticking, bad days. "I am a herring" is in 1.3% of training replies.
+  - `wide` is v6 with every feed-forward layer widened 768 -> 864 (`widen.py`, +442,944 parameters, 9,513,024 in all). It gives
+    the same outputs as v6 before training.
+- [x] Read both (transcripts in `runs/v7-s2/talk/`), step 2,000. As before, `best.pt` is only v6 at step 0.
+  - **The extra parameters made no visible difference in 2,000 steps.** Development 1.8365 (same) and 1.8364 (wide); 369 of 688
+    replies word for word identical. This does not show what a full-length training at that size would do.
+  - `fresh_check.py`, of 16, first short run -> same / wide: species 4 -> 8 / 10, bubbles 6 -> 9 / 9, noise 6 -> 12 / 10,
+    submarine 16 -> 13 / 13, school 12 -> 8 / 10, turning 6 -> 4 / 7, whale 14 -> 13 / 14, name 13 -> 14 / 14, item 16 -> 16 / 16.
+  - "I am a herring" twice or more: 13 -> 4 / 3 of 144. Not gone: one plain "hello! who are you?" still gets it three times.
+  - It mentions ticking more but still does not tell the story clearly, and it does not follow the navy conversation.
+  - "I had a bad day" still gets "that is a good day" despite 24 new conversations. The manatee, dolphin and untrained
+    narwhal do this too, in the released v6 as well (`runs/v7-r5/talk/matched_v6.txt`), so it is not a herring problem.
+  - Older creatures: no herring or Gerald in 456 replies each. Recall name 100%; color 29-52% (same), 29-50% (wide).
+- [ ] Suggested: no more herring runs for now. Let the user talk to `same/step-2000.pt` in a local copy of the site, then decide.
 - [ ] Before shipping: web `personas.json`, the page's creature list, room art, model cards.
